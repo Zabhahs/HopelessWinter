@@ -7,7 +7,7 @@ AI driven copy. This repo holds two skills and the BrightHire interview prep bui
 Before you finish any change that creates or substantially edits prose meant for people to read, run the `humanizer` skill on that prose in "edit files" mode, then re-check the result once.
 
 - Applies to: `README*`, `docs/**`, `*.md` and `*.mdx` guides, reports, proposals, release notes, PR descriptions, and emails or announcements you draft.
-- Skip: code, code comments, commit messages, config, generated files such as `index.html` and lockfiles, licence text, direct quotations, and chat replies.
+- Skip: code, code comments, commit messages, config, generated files such as `index.html` and lockfiles, license text, direct quotations, and chat replies.
 - Edit only prose. Never change code blocks, commands, paths, links or numbers.
 - The pass starts with structure (the skill's section G) and then moves to sentences. Swapping words does not fix a document that is built to a template.
 
