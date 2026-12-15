@@ -1,0 +1,122 @@
+{
+  "decks": [
+    {
+      "key": "products",
+      "name": "Product offerings",
+      "cards": [
+        {"id": "p-overview", "q": "What does BrightHire sell, in one sentence?", "a": "Three products that follow a candidate from application to hiring decision: <b>Inbound</b>, <b>Screen</b> and <b>Interview Intelligence</b>, with fraud detection built into each. It sits on top of the customer's ATS and video tool."},
+        {"id": "p-stages", "q": "Match each product to its hiring stage.", "a": "<ul><li><b>Inbound</b>: applications</li><li><b>Screen</b>: first-round screen</li><li><b>Interview Intelligence</b>: live interviews and debrief</li><li><b>Fraud detection</b>: every stage</li></ul>"},
+        {"id": "p-inbound-what", "q": "BrightHire Inbound: what is it?", "a": "An AI agent that scores every application against a rubric the team approves, shows the evidence for each requirement, and flags spam and fraud. Recruiters decide who advances."},
+        {"id": "p-inbound-pain", "q": "Inbound: what problem does it solve?", "a": "The application flood. \"Applications per role are up 2.7x\" (Gem, 2025), and teams still review with ATS keyword filters. The site's phrase: \"First come, first reviewed\"."},
+        {"id": "p-inbound-stat", "q": "Inbound: the number to quote?", "a": "\"Cut review time by 80%.\" The home page says \"by up to 80%\", so \"up to\" is the safe wording."},
+        {"id": "p-inbound-steps", "q": "Inbound: the four steps of how it works?", "a": "<ol><li>Build a rubric from the job description</li><li>Evaluate every application against it, with evidence</li><li>Rank the best fits and flag likely fraud and spam</li><li>Advance the best in the ATS, close out the rest</li></ol>"},
+        {"id": "p-inbound-ats", "q": "Inbound: which ATSs does it support?", "a": "Three so far: Greenhouse, Ashby and Workday, \"with more on the way\"."},
+        {"id": "p-inbound-guard", "q": "Inbound: does it reject candidates by itself?", "a": "No. \"Inbound never advances or rejects anyone on its own.\" It is independently audited for bias by Warden AI."},
+        {"id": "p-inbound-origin", "q": "Inbound: when did it launch, and what is it built on?", "a": "October 27, 2026. BrightHire says it is \"built on Covey's application review\"."},
+        {"id": "p-screen-what", "q": "BrightHire Screen: what is it?", "a": "An AI interviewer that runs structured, two-way voice or video first-round screens. Candidates take it any time on any device, with no app or login."},
+        {"id": "p-screen-how", "q": "Screen: who writes the questions, and how is it scored?", "a": "The AI drafts questions from the job description and rubric. The recruiter must approve them before any candidate is asked. Each interview is transcribed, summarized and scored against the team's own rubric."},
+        {"id": "p-screen-pain", "q": "Screen: what problem does it solve?", "a": "The screen bottleneck. \"Only 1 in 10 applicants gets a recruiter screen\", from a BrightHire study of 17,000 positions."},
+        {"id": "p-screen-replace", "q": "Screen: does it replace recruiters?", "a": "No. It replaces the phone screen and \"acts as an extension of your recruiting team\"."},
+        {"id": "p-screen-candidates", "q": "Screen: how do candidates rate it?", "a": "Included Health 4.7 out of 5, Overjet 4.4, Steer 4.3. About a third of Included Health's screens happen outside working hours."},
+        {"id": "p-screen-ats", "q": "Screen: which ATSs, and can it run without one?", "a": "Greenhouse, Ashby, Workday and SmartRecruiters. It also works standalone."},
+        {"id": "p-ii-what", "q": "Interview Intelligence: what is it?", "a": "The original product, for live interviews. It records on Zoom, Meet and Teams, gives the interviewer a guide, writes notes by competency, and fills the ATS scorecard for one-click submit."},
+        {"id": "p-ii-stats", "q": "Interview Intelligence: the three headline numbers?", "a": "<ul><li>27% fewer interviews per hire</li><li>Interviewers submit feedback 28% faster</li><li>19% reduction in candidate drop-offs</li></ul>From a study across 25,000+ candidates."},
+        {"id": "p-ii-pain", "q": "Interview Intelligence: the pain in the site's own words?", "a": "\"Never chase down interviewer feedback.\" \"Assess candidates on their merits, not your memories.\" Debriefs \"default to whoever speaks loudest\"."},
+        {"id": "p-assistant", "q": "What is the Interview Assistant?", "a": "A side panel only the interviewer sees, with the guide, structured questions and a notepad. It runs natively in Zoom with no bot joining the call. Elsewhere it is a Chrome extension."},
+        {"id": "p-notes", "q": "What do AI Interview Notes and scorecard auto-fill do?", "a": "Notes are organized by the competencies in the interview plan and mapped to the ATS scorecard fields. The interviewer reviews, adjusts and submits in one click."},
+        {"id": "p-plan", "q": "What is BrightHire Plan?", "a": "Interview planning. JD Creator and JD Optimizer write the job description. AI Interview Plans turns it into a hiring plan with competency-based questions in one click."},
+        {"id": "p-insights", "q": "What is in Insights?", "a": "<ul><li>Interview Quality Score, built from 10+ signals</li><li>Interviewer coaching tips and clips</li><li>Insights Explorer: plain-language questions across hundreds of interviews</li><li>BrightHire MCP: query interview data from Claude or ChatGPT</li></ul>"},
+        {"id": "p-iqs", "q": "Name four signals in the Interview Quality Score.", "a": "Whether interviews start on time, whether the interviewer set an agenda, talk-to-listen ratio, and whether candidates got time to ask questions."},
+        {"id": "p-fraud-what", "q": "Fraud detection: what does it catch?", "a": "Fake and spam applications, impersonation, deepfakes, AI-coached answers, multi-device cheating and masked locations. Flags go to human review. Nothing is auto-rejected."},
+        {"id": "p-fraud-zoom", "q": "Fraud detection: what is the Zoom edge, and what does it cost?", "a": "It is included in every product (for all customers since August 24, 2026). The identity, device and deepfake signals work only on Zoom. On Teams and Meet it runs with fewer signals."},
+        {"id": "p-fraud-stat", "q": "Fraud detection: which stats can you quote?", "a": "Gartner projects 1 in 4 candidate profiles could be fake by 2028 (a projection). Checkr, 2025: 35% of hiring managers have seen a proxy interviewee. Avoid the unsourced \"41%\" figure."},
+        {"id": "p-workflows", "q": "How do Inbound and Screen connect?", "a": "Workflows. Rules the customer sets advance qualified applicants from Inbound to a Screen interview, and from Screen to the next round, all synced to the ATS."},
+        {"id": "p-pricing", "q": "How is each product priced?", "a": "<ul><li>Inbound: by applicant volume</li><li>Screen: by interview volume</li><li>Interview Intelligence: by company size</li></ul>No prices are published. Each can be bought alone, and bundles are discounted."},
+        {"id": "p-setup", "q": "How long does setup take?", "a": "\"Most customers are set up in less than a day, with no extra fees for training or implementation.\""},
+        {"id": "p-integrations", "q": "What does it integrate with?", "a": "18 ATS and HR systems, including Greenhouse, Ashby, Workday, Lever, iCIMS and SmartRecruiters. Also Zoom, Google Meet, Microsoft Teams, Slack and single sign-on such as Okta."},
+        {"id": "p-security", "q": "Security and compliance: what can you say?", "a": "SOC 2 Type II, GDPR and CCPA. Candidates are told about recording and can opt out. Annual third-party bias audits. Customer data is never used to train third-party models."},
+        {"id": "p-decision", "q": "Does the AI make the hiring decision?", "a": "No. \"Nothing is auto-rejected on an AI score.\" Scores use only the criteria the customer's team defines."},
+        {"id": "p-need-zoom", "q": "Does a customer need Zoom to use BrightHire?", "a": "No. BrightHire is licensed separately, works with free Zoom accounts, and also runs on Google Meet and Microsoft Teams."},
+        {"id": "p-not", "q": "What does BrightHire not do?", "a": "Candidate sourcing and outreach. Its own comparison page concedes this to Metaview. It also publishes no prices."},
+        {"id": "p-languages", "q": "How many languages?", "a": "30+ languages, live and async. Customers hire with it across five continents."},
+        {"id": "p-careful", "q": "Which site numbers should you handle with care?", "a": "<ul><li>70% faster time to interview and 78% candidate preference come from an outside academic study</li><li>The interview dataset is given as 6M, 4M+ and 3M on different pages. Say \"millions\".</li><li>The 41% fraud figure has no named source</li></ul>"}
+      ]
+    },
+    {
+      "key": "proof",
+      "name": "Customer proof",
+      "cards": [
+        {"id": "c-toast", "q": "Toast: the result?", "a": "Scorecards submitted in an average of 18 hours against a 24-hour target. Interviews captured rose from 37% to 76% in a year. Restaurant software, 6,000+ employees."},
+        {"id": "c-onetrust", "q": "OneTrust: the result?", "a": "1,800+ hours returned in 2025, including 1,149 recruiter hours, \"roughly half the annual capacity of a full-time recruiter\". Software, about 2,000 employees."},
+        {"id": "c-included", "q": "Included Health: the result?", "a": "600+ AI screens in three months with Screen. Candidates rate it 4.7 out of 5. Surge hiring would otherwise have needed about five more recruiters. The $1M savings figure is a forecast."},
+        {"id": "c-steer", "q": "Steer: the result?", "a": "One recruiter. 800+ hours back and nearly a 4x return on Interview Intelligence. With Screen: 110 AI interviews in two months and an 80% pass-through at the hiring manager stage."},
+        {"id": "c-graham", "q": "Graham Healthcare: the result?", "a": "94% of interviews captured and 850+ hires in 15 months. Home health, 3,000+ employees, on Workday."},
+        {"id": "c-overjet", "q": "Overjet: the result?", "a": "9% month-over-month increase in SDR hires with no dedicated recruiter, and 30–35% less time from first interview to offer. Uses Screen for SDR roles."},
+        {"id": "c-clipboard", "q": "Clipboard: the result?", "a": "40,000+ interviews and 1,500+ hires over four years, on Ashby. Before BrightHire they used Loom and Zoom recordings."},
+        {"id": "c-zoom", "q": "Zoom: the result, and the caveat?", "a": "Post-interview documentation cut 94%, from about 18 minutes to under one. Feedback went from 2+ days to minutes. 825 hours back in about five months. Caveat: Zoom owns BrightHire, so say so."},
+        {"id": "c-salesloft", "q": "Salesloft: the result, and its age?", "a": "Recruiters ramped 40% faster and time to fill improved 11%. It is a 2021 story."},
+        {"id": "c-pick", "q": "Which customer fits which prospect?", "a": "<ul><li>Large tech, late feedback: Toast</li><li>Mid-size SaaS, capacity: OneTrust</li><li>High-volume hiring: Included Health</li><li>Tiny recruiting team: Steer</li><li>Healthcare or Workday: Graham</li><li>Sales hiring: Overjet</li><li>Ashby: Clipboard</li></ul>"}
+      ]
+    },
+    {
+      "key": "company",
+      "name": "Company and market",
+      "cards": [
+        {"id": "k-founders", "q": "Who founded BrightHire, and when?", "a": "Ben Sesser (CEO) and Teddy Chestnut, in New York in 2019."},
+        {"id": "k-teddy", "q": "What is Teddy Chestnut's background?", "a": "Six-plus years at LinkedIn, where he led the North America sales insights team. He hosted BrightHire's \"Masters of Sales Hiring\" series with CROs."},
+        {"id": "k-zoom", "q": "The Zoom deal: dates and price?", "a": "Announced November 13, 2025. Closed December 1, 2025, for $98.0M in cash. BrightHire runs as a standalone brand with the same leadership."},
+        {"id": "k-funding", "q": "Funding before Zoom?", "a": "About $36M. Series A of $12.5M led by Index Ventures (May 2021). Series B of $20.5M led by 01 Advisors with Zoom Apps Fund (October 2021)."},
+        {"id": "k-mission", "q": "The mission?", "a": "\"Give everyone the hiring experience they deserve.\""},
+        {"id": "k-values", "q": "The four values?", "a": "Put candidates first. Act with generosity. Operate like an owner. Invest in each other."},
+        {"id": "k-thesis", "q": "Where does BrightHire's founding idea come from?", "a": "Sales. Sales teams record and review calls to coach reps. BrightHire applies the same method to interviews."},
+        {"id": "k-launches", "q": "The 2026 launches, in order?", "a": "<ul><li>March 31: Screen updates</li><li>June 10: Insights Explorer and BrightHire MCP</li><li>June 24: fraud detection introduced</li><li>August 24: fraud detection included for all</li><li>October 27: Inbound</li></ul>"},
+        {"id": "k-market", "q": "Three market shifts that justify the call?", "a": "More applications per recruiter (2.7x, Gem). Fake candidates (35% of hiring managers have seen a proxy interviewee, Checkr). New AI hiring laws (NYC bias audits; Colorado duties from January 1, 2027)."},
+        {"id": "k-posting", "q": "What does the SDR job posting ask for?", "a": "\"You'll hit the phones having mastered and personalized our talk tracks and objection handling.\" Relentless, coachable, \"a voracious reader\" who loves to write. Tools: HubSpot, Salesloft, ZoomInfo, Sales Navigator."},
+        {"id": "k-shine", "q": "What is Shine?", "a": "BrightHire's free Slack community and annual conference for talent leaders. The May 2026 conference had speakers from OpenAI, Anthropic, LinkedIn, Zoom, HubSpot and Toast."}
+      ]
+    },
+    {
+      "key": "competitors",
+      "name": "Competitors",
+      "cards": [
+        {"id": "x-metaview", "q": "\"We use Metaview.\" What is the difference?", "a": "BrightHire gives the interviewer a live guide, coaching and fraud signals, and goes deeper on Workday, SmartRecruiters and iCIMS. Metaview does sourcing and outreach, which BrightHire does not."},
+        {"id": "x-ats", "q": "\"Greenhouse or Ashby already does this.\"", "a": "Those are built-in notetakers. BrightHire adds the interview plan, the live guide, coaching, and insight across interviews. The site calls ATS review \"keyword filters and bolted-on AI\"."},
+        {"id": "x-generic", "q": "\"Zoom, Gemini or Otter takes our notes.\"", "a": "\"My Notes captures what was said in a meeting. BrightHire captures what a candidate said about the things you're assessing them on.\" Generic tools hand back a transcript. The scorecard still gets written by hand."},
+        {"id": "x-ai-interviewers", "q": "\"We use HireVue or Paradox.\"", "a": "Screen feeds the same candidate record as the live interviews. Paradox handles scheduling and chat, and Zoom itself runs Paradox scheduling alongside BrightHire, so the two can coexist."}
+      ]
+    },
+    {
+      "key": "framework",
+      "name": "30MPC framework",
+      "cards": [
+        {"id": "f-line", "q": "The whole 30MPC framework in one line?", "a": "Open with context. Pitch the problem. Handle the reaction before the objection."},
+        {"id": "f-junk", "q": "Which two openers does 30MPC call junk?", "a": "\"How's your day?\" and \"Bad time?\""},
+        {"id": "f-heard", "q": "Heard The Name Tossed Around: the three steps?", "a": "<ol><li>Lead with context about them</li><li>Then introduce yourself</li><li>\"Heard the name tossed around?\"</li></ol>"},
+        {"id": "f-heard-no", "q": "They say they have not heard of you. Your line?", "a": "\"Ha! Guess I'm not as popular as I thought. Well, the reason for my call is…\""},
+        {"id": "f-heard-yes", "q": "They say they have heard of you. Your line?", "a": "\"Oh! Well, we'd normally be working with someone like you by now. I guess, what'd you hear?\" Do not pitch."},
+        {"id": "f-permission", "q": "Tailored Permission: the three steps?", "a": "<ol><li>Lead with context tied to the problem</li><li>Own the cold call: \"I'm gonna be honest, this is a cold call, but it is a well-researched one.\"</li><li>Get permission: ask for 30 seconds, and say the decision after is theirs</li></ol>"},
+        {"id": "f-prop", "q": "The three parts of a problem proposition?", "a": "<ol><li>Triggering problem, told like a movie scene</li><li>One-sentence solution: \"we do X so that the problem goes away\"</li><li>Interest-based call to action</li></ol>"},
+        {"id": "f-cta", "q": "The interest-based call to action, word for word?", "a": "\"And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?\""},
+        {"id": "f-why", "q": "Why do traditional value propositions fail?", "a": "Buzzwords trigger the telemarketer alarm. People act on pain more than benefit. Value has no context without a problem."},
+        {"id": "f-miyagi", "q": "The three Miyagi moves?", "a": "<ol><li>Agree with the objection</li><li>Incentivize conversation: \"Just so no one calls you again, is it A or B?\"</li><li>Sell the test drive, not the product</li></ol>"},
+        {"id": "f-machine", "q": "\"How to be a machine\": which metrics does the map name?", "a": "Connect rates, set rates and show rates. Also best time to dial, structuring your calendar, and hitting 40 dials in 1 hour."},
+        {"id": "f-stages", "q": "The six stages of the call, and where each comes from?", "a": "<ol><li>Opener (30MPC)</li><li>Problem proposition (30MPC)</li><li>Objection (30MPC)</li><li>Short discovery (One Call Close)</li><li>Recap and meeting ask (One Call Close)</li><li>Lock it (One Call Close)</li></ol>"}
+      ]
+    },
+    {
+      "key": "objections",
+      "name": "Objection drill",
+      "cards": [
+        {"id": "o-budget", "q": "\"We don't have budget.\"", "a": "<ol><li>\"I hear ya. Nowadays, it's hard enough to keep your budget, let alone add something new.\"</li><li>\"Just so no one calls you again, is it that you're out of budget for this fiscal year or you get put through the wringer every time you try to buy something?\"</li><li>\"You're probably not gonna buy this thing now. But if budget ever frees up, the people that get it at least have a directional sense of what they'd want. Open to taking a look, so you at least know what's out there?\"</li></ol>"},
+        {"id": "o-not-interested", "q": "\"Not interested.\"", "a": "<ol><li>\"That's fair. Nobody wakes up hoping a stranger calls about interview software.\"</li><li>\"Just so no one calls you again, is it that interviewing runs fine today, or is it that the timing is wrong?\"</li><li>\"You're probably not changing anything this quarter. The teams who take a look at least know what same-day scorecards look like. Open to seeing it, so you know what's out there?\"</li></ol>"},
+        {"id": "o-notetaker", "q": "\"We already have a notetaker.\"", "a": "<ol><li>\"Makes sense. Most teams I call have something recording interviews by now.\"</li><li>\"Just so no one bothers you again, do those notes land in the Greenhouse scorecard by competency, or does the interviewer still copy them over?\"</li><li>\"I wouldn't rip out something that works. A general notetaker hands back a transcript, and the scorecard still gets written by hand. Open to seeing the two side by side?\"</li></ol>"},
+        {"id": "o-email", "q": "\"Just send me an email.\"", "a": "<ol><li>\"Happy to. You get a hundred of these, so I'd like to send the one page that fits.\"</li><li>\"So I send the right thing and nobody chases you, is the bigger headache late scorecards, or the size of the applicant pile?\"</li><li>\"I'll send the Toast story, it's a two-minute read. If it lands, is it worth 20 minutes next week to see it on your own setup?\"</li></ol>"},
+        {"id": "o-not-hiring", "q": "\"We're barely hiring right now.\"", "a": "<ol><li>\"I hear you. A lot of teams are running lean on reqs.\"</li><li>\"Just so no one calls again, is hiring frozen, or did the recruiting team get smaller and each person carries more?\"</li><li>\"Then you're probably not buying anything today. Lean teams get the most from it. Steer runs on one recruiter and got 800 hours back. Open to a look, so it's ready when reqs open up?\"</li></ol>"},
+        {"id": "o-legal", "q": "\"AI in hiring makes our legal team nervous.\"", "a": "<ol><li>\"It should. Recording candidates and letting AI near a hiring decision is exactly where legal ought to be careful.\"</li><li>\"Just so no one calls again, is the concern candidates consenting to be recorded, or AI scoring people?\"</li><li>\"Candidates are told and can opt out, the AI never makes the decision, and an outside firm audits it for bias every year. Open to a look with your legal lead in the room?\"</li></ol>"},
+        {"id": "o-meeting", "q": "\"I'm walking into a meeting.\"", "a": "<ol><li>\"Of course, I caught you between things.\"</li><li>\"One question and I'll let you go: is chasing scorecards after interviews a real headache for you, or not really?\"</li><li>If yes: \"Then it's worth ten minutes when you're not running. Is Thursday at 2 or Friday morning better?\" If no: \"Then I'll leave you alone. Thanks for picking up.\"</li></ol>"},
+        {"id": "o-price", "q": "\"How much is it?\"", "a": "A question, so answer it. \"It depends on which piece. Interview notes are priced by company size, and the AI screening by volume. There's no setup fee and most teams are live in under a day. The 30 minutes with my AE is where you'd get a real number.\""},
+        {"id": "o-hesitate", "q": "They hesitate at the meeting ask.", "a": "\"I get it. Usually when people pause here, it's one of three things: they're not convinced it will work with their setup, they're concerned about cost, or the timing is wrong. Which is it for you?\" (One Call Close, Part 6.) Then run the three Miyagi moves on their answer."}
+      ]
+    }
+  ]
+}

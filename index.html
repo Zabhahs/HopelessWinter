@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrightHire SDR prep</title>
+<meta name="claude:search" content="A study page for a sales development interview at BrightHire. It holds a guide to the company and its products, a cold call script with each line tagged by its source framework, and click-through flashcards with progress tracking. Quiet text-only layout with tabs, a section list and keyboard controls. A revision deck and call sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<style>
+:root {
+  /* Layout: a quiet call sheet. Fixed tab bar, section list on the left, one reading column. */
+  --bg: #f3f4f7;
+  --surface: #ffffff;
+  --ink: #18202b;
+  --muted: #5a6473;
+  --line: #dde1e8;
+  --accent: #4a3bc4;
+  --accent-soft: #ecebfa;
+  --t-30mpc: #1c7046;
+  --t-30mpc-bg: #e3f3ea;
+  --t-occ: #9c2b2b;
+  --t-occ-bg: #f8e6e4;
+  --t-bh: #4a3bc4;
+  --t-bh-bg: #ecebfa;
+  --t-new: #4d5868;
+  --t-new-bg: #e8ebf0;
+  --good: #1c7046;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151b; --surface: #1a1f28; --ink: #e6e9ef; --muted: #99a3b2; --line: #2b323e;
+    --accent: #a597ff; --accent-soft: #262346;
+    --t-30mpc: #6fd3a0; --t-30mpc-bg: #17322a; --t-occ: #f09a94; --t-occ-bg: #3a2020;
+    --t-bh: #b3a8ff; --t-bh-bg: #262346; --t-new: #aab3c1; --t-new-bg: #2a303b; --good: #6fd3a0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12151b; --surface: #1a1f28; --ink: #e6e9ef; --muted: #99a3b2; --line: #2b323e;
+  --accent: #a597ff; --accent-soft: #262346;
+  --t-30mpc: #6fd3a0; --t-30mpc-bg: #17322a; --t-occ: #f09a94; --t-occ-bg: #3a2020;
+  --t-bh: #b3a8ff; --t-bh-bg: #262346; --t-new: #aab3c1; --t-new-bg: #2a303b; --good: #6fd3a0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--font-body); }
+a { color: var(--accent); text-underline-offset: 2px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 1120px; margin: 0 auto; padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
+.brand { font: 600 19px/1.2 var(--font-display); margin: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.tab { border: 1px solid transparent; background: none; padding: 6px 12px; border-radius: 6px; color: var(--muted); font-weight: 500; }
+.tab:hover { color: var(--ink); background: var(--bg); }
+.tab[aria-selected="true"] { color: var(--accent); background: var(--accent-soft); }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 80px; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; }
+.toc { position: sticky; top: 76px; align-self: start; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.toc-label { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px 10px; }
+.toc button { text-align: left; border: 0; background: none; padding: 5px 10px; border-radius: 6px; color: var(--muted); line-height: 1.35; }
+.toc button:hover { color: var(--ink); background: var(--surface); }
+.view[hidden] { display: none; }
+.view { min-width: 0; }
+.wrap.no-toc { grid-template-columns: minmax(0, 1fr); }
+.wrap.no-toc .toc { display: none; }
+
+.prose { max-width: 760px; }
+.prose section { margin-bottom: 44px; }
+.prose h2 { font: 600 28px/1.2 var(--font-display); margin: 0 0 12px; text-wrap: balance; }
+.prose h3 { font: 600 17px/1.3 var(--font-body); margin: 28px 0 8px; text-wrap: balance; }
+.prose p { margin: 0 0 12px; }
+.prose ul, .prose ol { margin: 0 0 14px; padding-left: 22px; }
+.prose li { margin-bottom: 6px; }
+.prose blockquote { margin: 0 0 14px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; }
+.prose blockquote p:last-child { margin-bottom: 0; }
+.table-wrap { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; font-size: 12.5px; color: var(--muted); background: var(--bg); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { min-width: 120px; }
+
+.tag { display: inline-block; font: 500 11px/1 var(--font-mono); padding: 3px 6px; border-radius: 4px; white-space: nowrap; vertical-align: 1px; }
+.tag-30mpc { color: var(--t-30mpc); background: var(--t-30mpc-bg); }
+.tag-occ { color: var(--t-occ); background: var(--t-occ-bg); }
+.tag-bh { color: var(--t-bh); background: var(--t-bh-bg); }
+.tag-new { color: var(--t-new); background: var(--t-new-bg); }
+
+.filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 24px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+.filter span.lbl { color: var(--muted); margin-right: 4px; }
+.chip { border: 1px solid var(--line); background: var(--surface); padding: 5px 11px; border-radius: 999px; font-size: 13.5px; }
+.chip:hover { border-color: var(--muted); }
+.chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+#script[data-filter] [data-tags] { opacity: .28; }
+#script[data-filter="30mpc"] [data-tags~="30mpc"],
+#script[data-filter="occ"] [data-tags~="occ"],
+#script[data-filter="bh"] [data-tags~="bh"],
+#script[data-filter="new"] [data-tags~="new"] { opacity: 1; }
+
+.drill { list-style: none; padding: 0 !important; }
+.drill li { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.drill input { margin-top: 5px; accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
+.drill input:checked + label { color: var(--muted); text-decoration: line-through; }
+
+/* Flashcards */
+.cards { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.cards h2 { font: 600 28px/1.2 var(--font-display); margin: 0; }
+.cards .sub { color: var(--muted); margin: -8px 0 0; font-size: 15px; }
+.decks { display: flex; flex-wrap: wrap; gap: 8px; }
+.deck-count { font: 500 11px/1 var(--font-mono); color: var(--muted); margin-left: 6px; }
+.meter { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--good); border-radius: 3px; transition: width .2s; }
+.status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.card { display: flex; flex-direction: column; width: 100%; min-height: 300px; text-align: left; padding: 26px 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.card:hover { border-color: var(--muted); }
+.card .side { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; display: flex; justify-content: space-between; gap: 12px; }
+.card .side b { font-weight: 500; }
+.card .known { color: var(--good); }
+.card .q { font: 500 25px/1.3 var(--font-display); text-wrap: balance; margin: auto 0; }
+.card.back .q { font: 500 15px/1.4 var(--font-body); color: var(--muted); margin: 0 0 12px; }
+.card .a { font-size: 17px; line-height: 1.55; }
+.card .a ul, .card .a ol { margin: 6px 0 0; padding-left: 22px; }
+.card .a li { margin-bottom: 6px; }
+.card .hint { margin-top: auto; padding-top: 18px; font-size: 13px; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row .grow { flex: 1; }
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 9px 16px; border-radius: 8px; font-weight: 500; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.btn.good { border-color: var(--good); color: var(--good); }
+.btn[disabled] { opacity: .4; cursor: default; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
+.check input { accent-color: var(--accent); }
+.keys { font-size: 13px; color: var(--muted); }
+kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+.empty { padding: 40px 20px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; }
+
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 16px; }
+  .toc { position: static; flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 6px; }
+  .toc-label { display: none; }
+  .toc button { white-space: nowrap; border: 1px solid var(--line); background: var(--surface); }
+  .prose h2 { font-size: 24px; }
+  .card { padding: 20px; min-height: 260px; }
+  .card .q { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .meter i { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <h1 class="brand">BrightHire SDR prep</h1>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" role="tab" data-view="guide" id="tab-guide">Study guide</button>
+      <button class="tab" role="tab" data-view="script" id="tab-script">Call script</button>
+      <button class="tab" role="tab" data-view="cards" id="tab-cards">Flashcards</button>
+      <button class="tab" role="tab" data-view="practice" id="tab-practice">Practice</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" id="wrap">
+  <nav class="toc" id="toc" aria-label="Sections"></nav>
+
+  <main>
+    <div class="view prose" id="guide" role="tabpanel" aria-labelledby="tab-guide">
+<section id="s-what-the-mock-call-tests">
+<h2>What the mock call tests</h2>
+<p>Ian screens every candidate with a mock cold call, and only those who nail it move on. He called cold call ability "basically Teddy's number one metric".</p>
+<p>Ian named three things to prepare:</p>
+<ol>
+<li>Study BrightHire's offering "up and down".</li>
+<li>Run mock cold calls with a friend, or record yourself.</li>
+<li>Study cold call best practices. 30 Minutes to President's Club (30MPC) is their go-to framework.</li>
+</ol>
+<p>This doc covers all three. The first half is the offering: what BrightHire sells, who buys it, the proof and the competitors. The second half is the call: a script built on the 30MPC framework, with One Call Close filling the parts 30MPC leaves open.</p>
+<p>Every scripted line carries a source tag. A fourth tag, <span class="tag tag-new">New</span>, marks a line written for this doc where neither framework has one:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tag tag-30mpc">30MPC</span></td>
+<td><a rel="noopener" href="https://www.30mpc.com/newsletter/the-ultimate-30mpc-cold-calling-framework">The Ultimate 30MPC Cold Calling Framework</a>, Armand Farrokh</td>
+</tr>
+<tr>
+<td><span class="tag tag-occ">OCC</span></td>
+<td>The One Call Close System, your bootcamp files</td>
+</tr>
+<tr>
+<td><span class="tag tag-bh">BH</span></td>
+<td>BrightHire facts from the research in this doc</td>
+</tr>
+</tbody>
+</table></div>
+<p>Where the two frameworks disagree, 30MPC wins, because it is the one Ian's team grades against. The clearest case is the opener. One Call Close opens with "How's your day going so far?", and 30MPC calls that opener "complete junk" on a cold call.</p>
+</section>
+<section id="s-brighthire-at-a-glance">
+<h2>BrightHire at a glance</h2>
+<p>BrightHire is a hiring software company founded in New York in 2019 and owned by Zoom since December 2025. It still runs as its own brand with the same leadership, and it does not require a Zoom license (<a rel="noopener" href="https://brighthire.com/blog/brighthire-joins-zoom">acquisition post</a>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Detail</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Founders</td>
+<td>Ben Sesser, co-founder and CEO. Teddy Chestnut, co-founder.</td>
+<td>Read on brighthire.com</td>
+</tr>
+<tr>
+<td>Teddy's background</td>
+<td>Six-plus years at LinkedIn, where he led the North America sales insights team. He hosted BrightHire's "Masters of Sales Hiring" series with CROs.</td>
+<td>Search summary of an Inc. article; series on <a rel="noopener" href="https://brighthire.com/blog/building-a-strong-sales-and-recruiting-partnership">brighthire.com</a></td>
+</tr>
+<tr>
+<td>Funding before Zoom</td>
+<td>About $36M: a $12.5M Series A led by Index Ventures (May 2021) and a $20.5M Series B led by 01 Advisors with Zoom Apps Fund (October 2021)</td>
+<td>Read on brighthire.com</td>
+</tr>
+<tr>
+<td>Zoom deal</td>
+<td>Announced November 13, 2025. Closed December 1, 2025, for $98.0M in cash.</td>
+<td>Announcement read; price from a search summary of Zoom's 10-K</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>Roughly 40 to 75 people. Third-party trackers disagree.</td>
+<td>Search summaries</td>
+</tr>
+<tr>
+<td>Mission</td>
+<td>"Give everyone the hiring experience they deserve."</td>
+<td><a rel="noopener" href="https://brighthire.com/about">About page</a></td>
+</tr>
+<tr>
+<td>Values</td>
+<td>Put candidates first. Act with generosity. Operate like an owner. Invest in each other.</td>
+<td>About page</td>
+</tr>
+<tr>
+<td>Advisors</td>
+<td>Adam Grant, and Lynne Oldham, former Chief People Officer of Zoom, among others</td>
+<td>About page</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Why sales matters to the founders</h3>
+<p>BrightHire's founding idea is borrowed from sales. Sales teams record and review calls to coach reps, and BrightHire applies the same method to interviews (<a rel="noopener" href="https://brighthire.com/blog/in-the-race-to-hire-top-talent-leaders-are-looking-to-sales-teams-for-inspiration">blog</a>). Teddy came from sales insights at LinkedIn. That is the likely reason cold calling is his top metric for this role.</p>
+<h3>What the Zoom ownership changes for an SDR</h3>
+<ul>
+<li>The name opens doors. "We're part of Zoom" is context most prospects recognize.</li>
+<li>The Account Executive posting describes "greenfield and cross-sell opportunities within Zoom's install base" (<a rel="noopener" href="https://brighthire.com/careers/6282368004">posting</a>).</li>
+<li>The strongest fraud signals work only on Zoom. On Meet and Teams the product still works, with fewer signals.</li>
+<li>It also creates an objection: "Zoom already takes notes for us." The answer is in the competitors section.</li>
+</ul>
+<h3>Product launches in the last 14 months</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Launch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>October 27, 2026</td>
+<td><a rel="noopener" href="https://brighthire.com/blog/introducing-brighthire-inbound-and-the-ai-native-top-of-funnel">BrightHire Inbound</a>, AI application review, "built on Covey's application review"</td>
+</tr>
+<tr>
+<td>August 24, 2026</td>
+<td><a rel="noopener" href="https://brighthire.com/blog/candidate-fraud-detection-now-available-in-brighthire-interviews">Fraud detection</a> included for every customer</td>
+</tr>
+<tr>
+<td>June 24, 2026</td>
+<td>Candidate fraud detection introduced, with deepfake detection powered by Zoom</td>
+</tr>
+<tr>
+<td>June 10, 2026</td>
+<td><a rel="noopener" href="https://brighthire.com/blog/a-new-level-of-hiring-insights-wherever-you-work">Insights Explorer and BrightHire MCP</a>, which lets teams query interview data from Claude or ChatGPT</td>
+</tr>
+<tr>
+<td>March 31, 2026</td>
+<td>Screen updates: practice round, hiring-manager intro video</td>
+</tr>
+<tr>
+<td>Late 2025</td>
+<td>BrightHire Screen, the AI interviewer. BrightHire's own posts give both October and November.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="s-what-brighthire-sells">
+<h2>What BrightHire sells</h2>
+<p>BrightHire sells three products that follow a candidate from application to hiring decision, with fraud detection built into each. It sits on top of the customer's applicant tracking system (ATS) and video tool. The site's headline is "The AI-native hiring platform for the world's most ambitious companies" (<a rel="noopener" href="https://brighthire.com/">home</a>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Hiring stage</th>
+<th>What it does</th>
+<th>Priced by</th>
+<th>Number to quote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a rel="noopener" href="https://brighthire.com/product/application-review">BrightHire Inbound</a></td>
+<td>Applications</td>
+<td>An AI agent scores every application against a rubric the team approves, and flags spam and fraud. Recruiters decide who advances.</td>
+<td>Applicant volume</td>
+<td>"cut review time by 80%"</td>
+</tr>
+<tr>
+<td><a rel="noopener" href="https://brighthire.com/product/ai-interviewer">BrightHire Screen</a></td>
+<td>First-round screen</td>
+<td>An AI interviewer runs two-way voice or video screens at any hour. The recruiter approves the questions, and each interview is scored against the team's rubric.</td>
+<td>Interview volume</td>
+<td>"only 1 in 10 applicants gets a recruiter screen" (BrightHire study, 17,000 positions)</td>
+</tr>
+<tr>
+<td><a rel="noopener" href="https://brighthire.com/product/ai-interview-notes">Interview Intelligence</a></td>
+<td>Live interviews</td>
+<td>Records interviews on Zoom, Meet and Teams. Gives the interviewer a guide, writes notes by competency, and fills the ATS scorecard for one-click submit.</td>
+<td>Company size</td>
+<td>"27% fewer interviews per hire", "Interviewers submit feedback 28% faster"</td>
+</tr>
+<tr>
+<td><a rel="noopener" href="https://brighthire.com/solutions/candidate-fraud">Candidate fraud detection</a></td>
+<td>Every stage</td>
+<td>Flags fake applications, impersonation, deepfakes and AI-coached answers. Flags go to human review. The identity, device and deepfake signals are Zoom-only.</td>
+<td>Included</td>
+<td>"1 in 4 candidate profiles will be fake by 2028" (Gartner)</td>
+</tr>
+</tbody>
+</table></div>
+<p>No prices are published. Each product can be bought alone, and bundles are discounted (<a rel="noopener" href="https://brighthire.com/pricing">pricing</a>).</p>
+<h3>Inside Interview Intelligence</h3>
+<p>Interview Intelligence is the original product and has four parts worth knowing by name.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a rel="noopener" href="https://brighthire.com/product/plan">Plan</a></td>
+<td>Writes the job description and turns it into an interview plan with competency-based questions.</td>
+</tr>
+<tr>
+<td>Interview Assistant</td>
+<td>A side panel only the interviewer sees, with the guide, questions and a notepad. It runs natively in Zoom with no bot joining the call.</td>
+</tr>
+<tr>
+<td>AI Interview Notes and scorecard auto-fill</td>
+<td>Notes organized by the competencies in the plan, mapped to the ATS scorecard fields. The interviewer reviews and submits.</td>
+</tr>
+<tr>
+<td><a rel="noopener" href="https://brighthire.com/product/insights">Insights</a></td>
+<td>An Interview Quality Score built from 10+ signals, interviewer coaching, and plain-language questions across hundreds of interviews.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>How a candidate moves through it</h3>
+<ol>
+<li><strong>Application.</strong> Inbound ranks applicants against the rubric with evidence for each requirement.</li>
+<li><strong>Screen.</strong> Rules the customer sets can advance qualified applicants from Inbound to a Screen interview.</li>
+<li><strong>Live interviews.</strong> Interview Intelligence guides the interviewer and captures the conversation.</li>
+<li><strong>Debrief.</strong> The team decides from notes and clips, with the scorecards already in the ATS.</li>
+</ol>
+<p>The AI never makes the hiring decision. The site says "Nothing is auto-rejected on an AI score" (<a rel="noopener" href="https://brighthire.com/product/ai-in-hiring">AI in hiring</a>).</p>
+<h3>Facts that answer common questions</h3>
+<ul>
+<li><strong>Setup:</strong> "Most customers are set up in less than a day, with no extra fees for training or implementation."</li>
+<li><strong>ATS integrations:</strong> 18, including Greenhouse, Ashby, Workday, Lever, iCIMS and SmartRecruiters. Inbound supports only Greenhouse, Ashby and Workday so far (<a rel="noopener" href="https://brighthire.com/integrations">integrations</a>).</li>
+<li><strong>Zoom:</strong> BrightHire is "a Zoom company" but is licensed separately, and it works with free Zoom accounts. It also runs on Google Meet and Microsoft Teams.</li>
+<li><strong>Security:</strong> SOC 2 Type II, GDPR and CCPA. Candidates are told about recording and can opt out (<a rel="noopener" href="https://brighthire.com/product/compliance-and-security">compliance</a>).</li>
+<li><strong>Bias:</strong> annual third-party bias audits. Customer data is never used to train third-party models.</li>
+<li><strong>Languages:</strong> 30+ languages, live and async.</li>
+</ul>
+<h3>Numbers to handle with care</h3>
+<ul>
+<li>The "70% faster time to interview" and "78% of candidates prefer AI-led interviews" figures come from an outside academic study, not BrightHire customer results.</li>
+<li>The 28% figure carries different labels on different pages. Use "interviewers submit feedback 28% faster".</li>
+<li>The site gives the interview dataset as 6 million, 4M+ and 3 million on different pages. Say "millions of interviews".</li>
+<li>The "41% of enterprises have hired a fraudulent candidate" figure has no named source on the site.</li>
+</ul>
+</section>
+<section id="s-who-buys-it-and-the-problems-they-feel">
+<h2>Who buys it and the problems they feel</h2>
+<p>The person an SDR calls is usually a talent acquisition leader: a Head of Talent, VP of Talent Acquisition, Director of Recruiting or recruiting operations lead. Each product maps to one problem that person already feels, and the cold call works by describing that problem before naming the product.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Buyer</th>
+<th>What they answer for</th>
+<th>What BrightHire promises them</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Head of Talent or TA leader</td>
+<td>Quality of hire, and proof of it to executives</td>
+<td>One Interview Quality Score, 27% fewer interviews per hire, "a powerful bird's-eye view for executive conversations"</td>
+</tr>
+<tr>
+<td>Recruiter or recruiting manager</td>
+<td>Capacity: more reqs and more applicants per person</td>
+<td>"Consider more candidates without more resources", no chasing feedback</td>
+</tr>
+<tr>
+<td>Hiring manager or interviewer</td>
+<td>Running a good interview while doing their real job</td>
+<td>No note-taking, a plan written for them, one-click scorecard</td>
+</tr>
+<tr>
+<td>Recruiting operations</td>
+<td>Process adoption, clean ATS data, reporting</td>
+<td>Scorecards filled in the ATS, set up "in less than a day"</td>
+</tr>
+<tr>
+<td>Security, IT and legal</td>
+<td>Fake candidates, audit trail, vendor risk</td>
+<td>Fraud signals with evidence, SOC 2 Type II, audit-ready records</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The five problems, as scenes</h3>
+<p>30MPC asks for a problem described "as if you were describing a movie scene". These five come from the pain statements on BrightHire's own pages. Each is the raw material for a triggering problem line in the script.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>The scene</th>
+<th>Site's words</th>
+<th>Product</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application flood</td>
+<td>A req opens Monday. By Wednesday there are 600 applicants, half the resumes read the same, and the recruiter reviews the first 100 because that is all the time there is.</td>
+<td>"Applications per role are up 2.7x"; "First come, first reviewed"</td>
+<td>Inbound</td>
+</tr>
+<tr>
+<td>Screen bottleneck</td>
+<td>The recruiter can phone-screen ten people a week per role. The other applicants never get a conversation, and the best one may be among them.</td>
+<td>"only 1 in 10 applicants gets a recruiter screen"</td>
+<td>Screen</td>
+</tr>
+<tr>
+<td>Feedback from memory</td>
+<td>The onsite was Thursday. On Monday the recruiter is still chasing two interviewers for scorecards, and what arrives is three lines written from memory.</td>
+<td>"Never chase down interviewer feedback"; "Assess candidates on their merits, not your memories"</td>
+<td>Interview Intelligence</td>
+</tr>
+<tr>
+<td>Loudest voice wins</td>
+<td>In the debrief, nobody has notes. The decision follows the most senior or most recent opinion in the room.</td>
+<td>"debriefs default to whoever speaks loudest or remembers the most recent conversation"</td>
+<td>Interview Intelligence, Insights</td>
+</tr>
+<tr>
+<td>The fake candidate</td>
+<td>The person who shows up on day one is not the person who interviewed. Or the candidate on video pauses before every answer while something off-screen feeds it to them.</td>
+<td>"An ID check can't stop a different person from joining the call, or AI from coaching answers in real time"</td>
+<td>Fraud detection</td>
+</tr>
+</tbody>
+</table></div>
+<p>The scenes are written for this doc from the site's pain statements. The quoted phrases are BrightHire's.</p>
+</section>
+<section id="s-proof-to-quote-on-a-call">
+<h2>Proof to quote on a call</h2>
+<p>BrightHire's site carries 22 customer stories, and seven current ones have numbers strong enough to say out loud. Pick the one closest to the prospect's industry and size.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Customer</th>
+<th>Who they are</th>
+<th>Before</th>
+<th>Result</th>
+<th>Use it with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a rel="noopener" href="https://brighthire.com/customers/toast">Toast</a></td>
+<td>Restaurant software, 6,000+ employees</td>
+<td>Interviewers "come back hours later trying to reconstruct what had been said from memory"</td>
+<td>Scorecards submitted in an average of 18 hours against a 24-hour target. Interviews captured rose from 37% to 76% in a year.</td>
+<td>Large tech, late feedback</td>
+</tr>
+<tr>
+<td><a rel="noopener" href="https://brighthire.com/customers/onetrust">OneTrust</a></td>
+<td>Software, about 2,000 employees</td>
+<td>"Decisions too often relied on gut feel rather than structured, objective data."</td>
+<td>1,800+ hours returned in 2025, including 1,149 recruiter hours, "roughly half the annual capacity of a full-time recruiter"</td>
+<td>Mid-size SaaS, recruiter capacity</td>
+</tr>
+<tr>
+<td><a rel="noopener" href="https://brighthire.com/customers/included-health">Included Health</a></td>
+<td>Healthcare, about 2,000 employees</td>
+<td>Surge hiring of 30 to 90 people a month would have needed about five more recruiters</td>
+<td>600+ AI screens in three months. Candidates rate it 4.7 out of 5. A third of screens happen outside working hours.</td>
+<td>High-volume hiring, Screen</td>
+</tr>
+<tr>
+<td><a rel="noopener" href="https://brighthire.com/customers/steer-screen">Steer</a></td>
+<td>Software, 120+ employees, one recruiter</td>
+<td>"Our hiring volume was scaling faster than a single recruiter could manage"</td>
+<td>110 AI screens in two months, 80% pass-through at the hiring manager stage. On the core product: 800+ hours back and nearly a 4x return.</td>
+<td>Small teams, lean recruiting</td>
+</tr>
+<tr>
+<td><a rel="noopener" href="https://brighthire.com/customers/graham-healthcare">Graham Healthcare</a></td>
+<td>Home health, 3,000+ employees, Workday</td>
+<td>No way "to go back and verify what had been said when accounts differed"</td>
+<td>94% of interviews captured. 850+ hires in 15 months.</td>
+<td>Healthcare, Workday shops</td>
+</tr>
+<tr>
+<td><a rel="noopener" href="https://brighthire.com/customers/overjet">Overjet</a></td>
+<td>AI dental tech, 100+ employees</td>
+<td>Open SDR reqs with no dedicated recruiter</td>
+<td>9% month-over-month increase in SDR hires. 30–35% less time from first interview to offer.</td>
+<td>Sales hiring, startups</td>
+</tr>
+<tr>
+<td><a rel="noopener" href="https://brighthire.com/customers/clipboard">Clipboard</a></td>
+<td>Marketplace, 1,000+ people, Ashby</td>
+<td>Used Loom and Zoom recordings, which "weren't built for interviewing at scale"</td>
+<td>40,000+ interviews and 1,500+ hires over four years</td>
+<td>Ashby shops, generic-recorder objection</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The Zoom story</h3>
+<p><a rel="noopener" href="https://brighthire.com/customers/zoom">Zoom</a> cut post-interview documentation by 94%, from about 18 minutes per recruiter screen to under one. Feedback that took more than two days now takes minutes, and Zoom got 825 hours back in about five months. Zoom owns BrightHire, so present this as the parent company using its own product.</p>
+<h3>Other names</h3>
+<ul>
+<li><strong>Named in case studies or videos:</strong> Zapier, Instacart, Canva, Tekion, Sourcegraph, Superhuman, Devoted Health, Charlie Health, Salesloft, Angi, Array, Esusu.</li>
+<li><strong>Named in BrightHire job postings:</strong> OpenAI, Anthropic, Ramp, HubSpot, SAP and HCA Healthcare.</li>
+<li><strong>Older stories (2021):</strong> Salesloft ramped recruiters 40% faster. Angi moved 9x more candidates to onsite.</li>
+</ul>
+<h3>Site-wide numbers</h3>
+<ul>
+<li>27% fewer interviews per hire and a 19% reduction in candidate drop-offs, "based on a study across 25,000+ candidates" (<a rel="noopener" href="https://brighthire.com/">home</a>).</li>
+<li>4.9 stars on G2 on most pages. One page says 4.7 across 182 reviews.</li>
+</ul>
+<h3>Cautions</h3>
+<ul>
+<li>Included Health's "$1 million in net savings" is a forecast, not a realized result.</li>
+<li>Toast's "13,500+ hours saved" tile has no explanation in the story. Use the 18-hour scorecard figure instead.</li>
+<li>The Salesloft page shows both 40% and 49% for ramp time. The story text says 40%.</li>
+</ul>
+</section>
+<section id="s-competitors-and-how-brighthire-differs">
+<h2>Competitors and how BrightHire differs</h2>
+<p>A prospect who says "we already have something" usually means one of four things: Metaview, the notetaker built into their ATS, a general meeting notetaker, or an AI interviewer from another vendor. BrightHire's answer to all four is the same: one record from application to decision, with notes that land in the scorecard and fraud signals at every stage.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>They say</th>
+<th>What it is</th>
+<th>BrightHire's difference</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"We use Metaview."</td>
+<td>The main rival. An AI notetaker that expanded into sourcing and screening, with about $110M raised.</td>
+<td>BrightHire gives the interviewer a live guide, coaching and fraud signals, and goes deeper on Workday, SmartRecruiters and iCIMS. Metaview does sourcing and outreach. BrightHire does not.</td>
+<td><a rel="noopener" href="https://brighthire.com/compare/brighthire-vs-metaview">BrightHire compare page</a>; funding from search summaries</td>
+</tr>
+<tr>
+<td>"Greenhouse or Ashby does this."</td>
+<td>Notetakers built into the ATS. Both also added fraud checks in 2026.</td>
+<td>The site calls ATS review "keyword filters and bolted-on AI". BrightHire adds the interview plan, the live guide, coaching and insight across interviews.</td>
+<td>Search summaries; <a rel="noopener" href="https://brighthire.com/product/application-review">Inbound page</a></td>
+</tr>
+<tr>
+<td>"Zoom, Gemini or Otter takes notes."</td>
+<td>General meeting notetakers, cheap or free</td>
+<td>"My Notes captures what was said in a meeting. BrightHire captures what a candidate said about the things you're assessing them on."</td>
+<td><a rel="noopener" href="https://brighthire.com/integrations/zoom">Zoom integration page</a></td>
+</tr>
+<tr>
+<td>"We use HireVue, Paradox or another AI interviewer."</td>
+<td>HireVue launched a voice AI interviewer in June 2026. Paradox, now owned by Workday, handles scheduling and candidate chat.</td>
+<td>Screen feeds the same candidate record as the live interviews. Zoom itself runs Paradox scheduling alongside BrightHire, so the two can coexist.</td>
+<td>Search summaries; <a rel="noopener" href="https://brighthire.com/customers/zoom">Zoom story</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3>What BrightHire concedes</h3>
+<ul>
+<li>It has no candidate sourcing or outreach.</li>
+<li>It publishes no prices. Metaview does.</li>
+<li>Inbound supports three ATSs so far: Greenhouse, Ashby and Workday.</li>
+</ul>
+<h3>What reviewers say</h3>
+<p>G2 shows 4.7 to 4.9 stars depending on the page. Reviewers praise the Greenhouse and Zoom integrations and the time saved on notes. The complaints are a clunky interface, transcription errors on jargon and non-English speech, and interviewers who are slow to adopt it. These come from search summaries of G2, which could not be opened from this session.</p>
+</section>
+<section id="s-news-media-and-market-context">
+<h2>News, media and market context</h2>
+<p>Three market shifts give an SDR a reason to call a talent leader in late 2026: more applications per recruiter, fake candidates, and new AI hiring laws. BrightHire's own blog covers all three, and those posts were read in full.</p>
+<h3>Market facts for conversation</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Theme</th>
+<th>Fact</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application flood</td>
+<td>Recruiters get 2.7x the applications of a few years ago (Gem, 2025 benchmarks)</td>
+<td><a rel="noopener" href="https://brighthire.com/blog/introducing-brighthire-inbound-and-the-ai-native-top-of-funnel">Inbound launch post</a></td>
+</tr>
+<tr>
+<td>Screen bottleneck</td>
+<td>About 1 in 10 applicants gets a recruiter screen, from a BrightHire study of 17,000 positions</td>
+<td><a rel="noopener" href="https://brighthire.com/blog/7-takeaways-from-the-shine-executive-summit">Shine summit post</a></td>
+</tr>
+<tr>
+<td>Lean teams</td>
+<td>Talent teams are 14% leaner than in 2021, and recruiters carry 43% more reqs (Gem, 2026)</td>
+<td>Search summary</td>
+</tr>
+<tr>
+<td>Fraud</td>
+<td>35% of hiring managers have seen a proxy interviewee, and 31% have interviewed a fake identity (Checkr, 2025)</td>
+<td><a rel="noopener" href="https://brighthire.com/blog/candidate-fraud-statistics-2026">Fraud statistics post</a></td>
+</tr>
+<tr>
+<td>Fraud</td>
+<td>Gartner projects 1 in 4 candidate profiles could be fake by 2028. It is a projection, not a measurement.</td>
+<td>Fraud statistics post</td>
+</tr>
+<tr>
+<td>Regulation</td>
+<td>New York City requires an annual independent bias audit for AI hiring tools. Colorado's employer duties start January 1, 2027.</td>
+<td><a rel="noopener" href="https://brighthire.com/blog/ai-interview-compliance">Compliance post</a></td>
+</tr>
+<tr>
+<td>Candidate trust</td>
+<td>Only 8% of job seekers think AI makes hiring fairer (Greenhouse, 2026)</td>
+<td>Compliance post</td>
+</tr>
+</tbody>
+</table></div>
+<p>One counter-trend: Greenhouse data suggests applications per hire fell about 20% during 2026 (search summary). Avoid claiming the flood is still growing.</p>
+<h3>Press coverage</h3>
+<p>Coverage clusters around the Zoom deal and the fraud launch. All of it comes from search summaries.</p>
+<ul>
+<li><strong>UNLEASH, November 2025:</strong> "Zoom buys BrightHire to transform the future of hiring."</li>
+<li><strong>Newsweek, November 2025:</strong> an analyst noted that BrightHire overlaps with Zoom's own meeting notes. Expect that objection.</li>
+<li><strong>Biometric Update, June 2026:</strong> the fraud product combines deepfake detection with location, answer timing and tab switching.</li>
+<li><strong>NBC News, 2025:</strong> Ben Sesser quoted that fraudulent candidates have "ramped up massively".</li>
+<li><strong>Zoom's CEO at BrightHire's Shine 2026 conference:</strong> after a hire fails, "you can't connect the dots" on who interviewed them and why (<a rel="noopener" href="https://brighthire.com/blog/shine-2026-zooms-ceos-3-rules-for-hiring-in-the-ai-era">post</a>).</li>
+</ul>
+<h3>LinkedIn</h3>
+<p>LinkedIn could not be opened from this session, so these are search summaries. The company page has roughly 7,000 to 8,000 followers. Recent post themes are candidate fraud detection, the Inbound launch and the MCP integration. Before the interview, read the last month of posts from <a rel="noopener" href="https://www.linkedin.com/in/benjaminsesser/">Ben Sesser</a> and <a rel="noopener" href="https://www.linkedin.com/in/tchestnut/">Teddy Chestnut</a> yourself, and look up Ian.</p>
+<h3>Shine</h3>
+<p>BrightHire runs Shine, a free Slack community and an annual conference for talent leaders. The May 2026 conference had speakers from OpenAI, Anthropic, LinkedIn, Zoom, HubSpot and Toast (<a rel="noopener" href="https://brighthire.com/blog/where-talent-comes-together-7-takeaways-from-shine-2026">recap</a>). It is a usable context line: "A few talent leaders from your space spoke at our conference in May."</p>
+</section>
+<section id="s-sources-and-gaps">
+<h2>Sources and gaps</h2>
+<p>BrightHire's website was downloaded and read in full on December 15, 2026: 117 pages, including every product, solution, customer and careers page, plus 12 blog posts. Facts from other sites come from search summaries, because this session could not open those sites.</p>
+<h3>Read in full</h3>
+<ul>
+<li><a rel="noopener" href="https://brighthire.com/">brighthire.com</a>: home, <a rel="noopener" href="https://brighthire.com/pricing">pricing</a>, <a rel="noopener" href="https://brighthire.com/integrations">integrations</a>, <a rel="noopener" href="https://brighthire.com/about">about</a>, <a rel="noopener" href="https://brighthire.com/careers">careers</a>, <a rel="noopener" href="https://brighthire.com/customers">customers</a>, the <a rel="noopener" href="https://brighthire.com/compare/brighthire-vs-metaview">Metaview comparison</a>, and all product and solution pages</li>
+<li><a rel="noopener" href="https://www.30mpc.com/newsletter/the-ultimate-30mpc-cold-calling-framework">The Ultimate 30MPC Cold Calling Framework</a>, from the text and images you shared</li>
+<li>The One Call Close System, from the four pages you shared</li>
+</ul>
+<h3>From search summaries only</h3>
+<ul>
+<li>The $98.0M price and December 1, 2025 closing date, from Zoom's annual report</li>
+<li>Teddy Chestnut's and Ben Sesser's earlier careers</li>
+<li>Competitor funding and product details</li>
+<li>G2 review themes and ratings</li>
+<li>LinkedIn follower and headcount estimates</li>
+<li>UNLEASH, Newsweek, NBC News and Biometric Update coverage</li>
+</ul>
+<h3>Not found or not verified</h3>
+<ul>
+<li><strong>LinkedIn itself.</strong> It blocks automated access. Read the company page and the founders' recent posts yourself.</li>
+<li><strong>Ian and Andres.</strong> Neither appears on brighthire.com or in search results. Look them up on LinkedIn.</li>
+<li><strong>Who leads sales.</strong> No VP of Sales or CRO is named anywhere public.</li>
+<li><strong>Teddy's current title.</strong> BrightHire pages say co-founder. Crunchbase says COO.</li>
+<li><strong>Quota, pay and reporting line for the SDR role.</strong> The posting gives none.</li>
+<li><strong>A March 2026 funding round.</strong> One tracker lists it. It is almost certainly the 2021 Series B with a wrong date, since Zoom already owned the company. Do not mention it.</li>
+<li><strong>The Instagram reel</strong> you linked earlier could not be opened.</li>
+</ul>
+</section>
+    </div>
+
+    <div class="view prose" id="script" role="tabpanel" aria-labelledby="tab-script" hidden>
+      <div class="filter" role="group" aria-label="Highlight lines by source">
+        <span class="lbl">Highlight lines from</span>
+        <button class="chip" data-filter="" aria-pressed="true">All sources</button>
+        <button class="chip" data-filter="30mpc" aria-pressed="false"><span class="tag tag-30mpc">30MPC</span> 30 Minutes to President's Club</button>
+        <button class="chip" data-filter="occ" aria-pressed="false"><span class="tag tag-occ">OCC</span> One Call Close</button>
+        <button class="chip" data-filter="bh" aria-pressed="false"><span class="tag tag-bh">BH</span> BrightHire facts</button>
+        <button class="chip" data-filter="new" aria-pressed="false"><span class="tag tag-new">New</span> Written for this page</button>
+      </div>
+<section id="s-cold-call-script">
+<h2>Cold call script</h2>
+<p>The call has six stages. 30MPC supplies the first three, which are the ones Ian's mock call will test hardest. One Call Close supplies the stretch between "sure, tell me more" and a booked meeting, which the 30MPC article leaves open.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What happens</th>
+<th>Time</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Opener</td>
+<td>Lead with context about them, then your name</td>
+<td>10 seconds</td>
+<td><span class="tag tag-30mpc">30MPC</span></td>
+</tr>
+<tr>
+<td>2. Problem proposition</td>
+<td>Triggering problem, one-sentence solution, interest-based ask</td>
+<td>30 seconds</td>
+<td><span class="tag tag-30mpc">30MPC</span></td>
+</tr>
+<tr>
+<td>3. Objection, if one comes</td>
+<td>Agree, incentivize conversation, sell the test drive</td>
+<td>30–60 seconds</td>
+<td><span class="tag tag-30mpc">30MPC</span></td>
+</tr>
+<tr>
+<td>4. Short discovery</td>
+<td>A frame, then two or three questions</td>
+<td>2 minutes</td>
+<td><span class="tag tag-occ">OCC</span> Parts 1 and 3</td>
+</tr>
+<tr>
+<td>5. Recap and meeting ask</td>
+<td>Repeat their words back, tie the meeting to them, offer two times</td>
+<td>45 seconds</td>
+<td><span class="tag tag-occ">OCC</span> Parts 4, 5 and 6</td>
+</tr>
+<tr>
+<td>6. Lock it</td>
+<td>Send the invite while still on the phone</td>
+<td>30 seconds</td>
+<td><span class="tag tag-occ">OCC</span> Part 8</td>
+</tr>
+</tbody>
+</table></div>
+<p>The example prospect below is Dana, Head of Talent at a 2,000-person software company that uses Greenhouse. Swap in the real name, company and ATS.</p>
+<h3>Stage 1: the opener</h3>
+<p>30MPC gives two openers. Both start with context about the prospect before you say who you are. Never open with "How's your day?" or "Is this a bad time?".</p>
+<p><strong>Opener A: Heard The Name Tossed Around.</strong> Use it when you know a customer or peer the prospect will recognize.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Hey Dana, we work with the talent teams at Toast and OneTrust."</td>
+<td>Lead with context</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-bh">BH</span> customers</td>
+</tr>
+<tr>
+<td>"It's Shahbaz from BrightHire, we're part of Zoom…"</td>
+<td>Then introduce yourself</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-bh">BH</span></td>
+</tr>
+<tr>
+<td>"Heard the name tossed around?"</td>
+<td>Ask the question</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>If they say no, which is most common: "Ha! Guess I'm not as popular as I thought. Well, the reason for my call is…" <span class="tag tag-30mpc">30MPC</span> verbatim. Go to stage 2.</li>
+<li>If they say yes: "Oh! Well, we'd normally be working with someone like you by now. I guess, what'd you hear?" <span class="tag tag-30mpc">30MPC</span> verbatim. Do not pitch. Listen.</li>
+</ul>
+<p>Context lines to rotate, all <span class="tag tag-bh">BH</span>:</p>
+<ul>
+<li>Same ATS: "We work with a few other talent teams running Workday, like Graham Healthcare."</li>
+<li>Same industry: "We work with the recruiting teams at Included Health and Devoted Health."</li>
+<li>Zoom: "Your team runs interviews on Zoom, and we're the hiring company Zoom bought last year."</li>
+</ul>
+<p><strong>Opener B: Tailored Permission.</strong> Use it when you found a trigger: open roles, funding, a new office, a recruiter job posting.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Dana, I just counted 14 open sales roles on your careers page."</td>
+<td>Lead with context</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure</td>
+</tr>
+<tr>
+<td>"I'm gonna be honest, this is a cold call, but it is a well-researched one."</td>
+<td>Own the cold call</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+<tr>
+<td>"Can I get 30 seconds to tell you why those roles prompted me to call you specifically, then you can tell me whether or not it makes sense for us to speak?"</td>
+<td>Get permission to pitch</td>
+<td><span class="tag tag-30mpc">30MPC</span>, one phrase changed</td>
+</tr>
+</tbody>
+</table></div>
+<p>The context in Opener B must connect to the problem you pitch next. Open roles lead into the application flood or the screen bottleneck. A new recruiting hire leads into ramp time.</p>
+<h3>Stage 2: the problem proposition</h3>
+<p>Pick one problem per call. Each version has the three parts 30MPC specifies: a triggering problem told as a scene, a one-sentence solution in the form "we do X so the problem goes away", and a small ask.</p>
+<p><strong>Version 1: feedback from memory (Interview Intelligence).</strong> The default for a Head of Talent.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Say</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Triggering problem</td>
+<td>"The reason I'm calling is most heads of talent I speak with are tired of chasing hiring managers for scorecards. The onsite was Thursday, it's now Monday, and what finally lands in Greenhouse is three lines written from memory. So the debrief goes to whoever talks loudest."</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-bh">BH</span> pain</td>
+</tr>
+<tr>
+<td>One-sentence solution</td>
+<td>"We helped Toast get scorecards in within a day by writing the interview notes for the interviewer and filling in the Greenhouse scorecard, so all they do is review and submit."</td>
+<td><span class="tag tag-30mpc">30MPC</span> formula, <span class="tag tag-bh">BH</span> Toast, 18 hours</td>
+</tr>
+<tr>
+<td>Interest-based ask</td>
+<td>"And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?"</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Version 2: the application flood (Inbound and Screen).</strong> Use it when they have many open roles or high-volume hiring.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Say</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Triggering problem</td>
+<td>"The reason I'm calling is most recruiting leaders tell me a req that used to pull 200 applicants now pulls over 500. Half the resumes are AI-written and read the same, and the recruiter gets through the first hundred before the hiring manager asks where the shortlist is."</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-bh">BH</span> 2.7x applications</td>
+</tr>
+<tr>
+<td>One-sentence solution</td>
+<td>"We helped Included Health run over 600 first-round interviews in three months with an AI interviewer that asks your questions and scores against your rubric, so recruiters only spend live time on the strongest people."</td>
+<td><span class="tag tag-30mpc">30MPC</span> formula, <span class="tag tag-bh">BH</span> Included Health</td>
+</tr>
+<tr>
+<td>Interest-based ask</td>
+<td>"And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?"</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Version 3: the fake candidate (fraud detection).</strong> Use it for remote engineering hiring, or with security-minded buyers.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Say</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Triggering problem</td>
+<td>"The reason I'm calling is talent leaders hiring remote engineers keep telling me the same story. Someone interviews well on video, then a different person shows up on day one. Or the candidate pauses before every answer while something off-screen feeds them the lines."</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-bh">BH</span> pain</td>
+</tr>
+<tr>
+<td>One-sentence solution</td>
+<td>"We flag identity, device and deepfake signals during the Zoom interview itself, so a person on your team checks it before an offer goes out."</td>
+<td><span class="tag tag-30mpc">30MPC</span> formula, <span class="tag tag-bh">BH</span></td>
+</tr>
+<tr>
+<td>Interest-based ask</td>
+<td>"And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?"</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What to leave out of the first 60 seconds</h3>
+<p>30MPC warns that buzzwords trigger "every telemarketer alarm". BrightHire's own site uses several that should stay off the call: "AI-native hiring platform", "category-leading interview intelligence", "system of action". Say what the product does to the scorecard, the screen or the applicant pile.</p>
+<p>One Call Close's Authority Anchor ("We're the #1 [category] in the [niche] space") is left out for the same reason. Its proof element survives as the customer names in the opener.</p>
+</section>
+<section id="s-objections-the-mr-miyagi-method">
+<h2>Objections: the Mr. Miyagi method</h2>
+<p>Every objection gets the same three moves from 30MPC: agree with it, get them talking, then sell a look instead of the product. The premise is that most objections on a cold call are "reactions to the interruption itself", so you handle the reaction first.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Move</th>
+<th>What it does</th>
+<th>The pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Agree with the objection</td>
+<td>Stops the fight. "It feels really dumb to keep fighting someone who isn't fighting you."</td>
+<td>Say why their objection is reasonable.</td>
+</tr>
+<tr>
+<td>2. Incentivize conversation</td>
+<td>Gets you the real reason</td>
+<td>"Just so no one calls you again, is it A or B?" Offer two plausible reasons.</td>
+</tr>
+<tr>
+<td>3. Sell the test drive</td>
+<td>Lowers the ask</td>
+<td>"You're probably not gonna buy this now. Open to taking a look, so you at least know what's out there?"</td>
+</tr>
+</tbody>
+</table></div>
+<p>The structure of every answer below is <span class="tag tag-30mpc">30MPC</span>. The "no budget" answer is 30MPC's own wording. The rest are <span class="tag tag-new">New</span> wording on that structure, with <span class="tag tag-bh">BH</span> facts in move 3.</p>
+<h3>"We don't have budget."</h3>
+<ol>
+<li>"I hear ya. Nowadays, it's hard enough to keep your budget, let alone add something new." <span class="tag tag-30mpc">30MPC</span> verbatim</li>
+<li>"Just so no one calls you again, is it that you're out of budget for this fiscal year or you get put through the wringer every time you try to buy something?" <span class="tag tag-30mpc">30MPC</span> verbatim</li>
+<li>"Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if budget ever frees up, the people that get it at least have a directional sense of what they'd want. Open to taking a look, so you at least know what's out there?" <span class="tag tag-30mpc">30MPC</span> verbatim</li>
+</ol>
+<h3>"Not interested."</h3>
+<ol>
+<li>"That's fair. Nobody wakes up hoping a stranger calls about interview software."</li>
+<li>"Just so no one calls you again, is it that interviewing runs fine today, or is it that the timing is wrong?"</li>
+<li>"Thanks for telling me. You're probably not changing anything this quarter. The teams who take a look at least know what same-day scorecards look like. Open to seeing it, so you know what's out there?"</li>
+</ol>
+<h3>"We already have a notetaker."</h3>
+<p>They may name Metaview, Zoom AI Companion, Gemini notes, Otter, or the AI built into Greenhouse or Ashby.</p>
+<ol>
+<li>"Makes sense. Most teams I call have something recording interviews by now."</li>
+<li>"Just so no one bothers you again, do those notes land in the Greenhouse scorecard by competency, or does the interviewer still copy them over?"</li>
+<li>"Thanks. I wouldn't rip out something that works. The gap teams usually find is that a general notetaker hands back a transcript, and the scorecard still gets written by hand. Open to seeing the two side by side, so you know what's out there?" <span class="tag tag-bh">BH</span>: "Generic tools produce transcripts. BrightHire structures notes by competency"</li>
+</ol>
+<h3>"Just send me an email."</h3>
+<ol>
+<li>"Happy to. You get a hundred of these, so I'd like to send the one page that fits."</li>
+<li>"So I send the right thing and nobody chases you, is the bigger headache late scorecards, or the size of the applicant pile?"</li>
+<li>"Got it. I'll send the Toast story, it's a two-minute read. If it lands, is it worth 20 minutes next week to see it on your own setup?" <span class="tag tag-bh">BH</span>: Toast</li>
+</ol>
+<h3>"We're barely hiring right now."</h3>
+<ol>
+<li>"I hear you. A lot of teams are running lean on reqs."</li>
+<li>"Just so no one calls again, is hiring frozen, or did the recruiting team get smaller and each person carries more?"</li>
+<li>"Thanks. Then you're probably not buying anything today. Lean teams get the most from it, though. Steer runs on one recruiter and got 800 hours back. Open to a look, so it's ready when reqs open up?" <span class="tag tag-bh">BH</span>: Steer</li>
+</ol>
+<h3>"AI in hiring makes our legal team nervous."</h3>
+<ol>
+<li>"It should. Recording candidates and letting AI near a hiring decision is exactly where legal ought to be careful."</li>
+<li>"Just so no one calls again, is the concern candidates consenting to be recorded, or AI scoring people?"</li>
+<li>"Appreciate that. For what it's worth, candidates are told and can opt out, the AI never makes the decision, and an outside firm audits it for bias every year. Open to a look with your legal lead in the room, so you know where the lines are?" <span class="tag tag-bh">BH</span>: compliance page</li>
+</ol>
+<h3>"I'm walking into a meeting."</h3>
+<ol>
+<li>"Of course, I caught you between things."</li>
+<li>"One question and I'll let you go: is chasing scorecards after interviews a real headache for you, or not really?"</li>
+<li>If yes: "Then it's worth ten minutes when you're not running. Is Thursday at 2 or Friday morning better?" If no: "Then I'll leave you alone. Thanks for picking up."</li>
+</ol>
+<h3>"How much is it?"</h3>
+<p>This is a question, not an objection, so answer it. "It depends on which piece. Interview notes are priced by company size, and the AI screening by volume. There's no setup fee and most teams are live in under a day. The 30 minutes with my AE is where you'd get a real number." <span class="tag tag-bh">BH</span>: pricing page</p>
+<h3>Rules for the mock call</h3>
+<ul>
+<li>Never skip move 1. Ian will throw an objection to see whether you fight it.</li>
+<li>Ask move 2 and then stop talking. The silence is the technique.</li>
+<li>One Call Close teaches challenge questions such as "When has life not been busy for you?". On a cold call these come across as fighting the objection. Use Miyagi first, every time.</li>
+</ul>
+</section>
+<section id="s-after-they-show-interest-qualify-and-book">
+<h2>After they show interest: qualify and book</h2>
+<p>Once the prospect says "sure" or "what is it?", the 30MPC article only says to "shoot your shot on booking the meeting". One Call Close fills that gap. Its parts are shrunk to fit a cold call, where the close is a calendar invite and the whole stretch takes about three minutes.</p>
+<h3>Stage 4: short discovery</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Say</th>
+<th>Purpose</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Appreciate that. So I don't waste your time, can I ask two quick questions about how interviews run today? If it sounds like a fit, we find 30 minutes with my account executive. If not, I leave you alone. Does that sound fair?"</td>
+<td>Set the frame and the agreed ending</td>
+<td><span class="tag tag-occ">OCC</span> Part 1, shortened. "Does that sound fair?" is verbatim.</td>
+</tr>
+<tr>
+<td>"Can you walk me through what's happening right now between an interview ending and the scorecard landing in Greenhouse?"</td>
+<td>Current state</td>
+<td><span class="tag tag-occ">OCC</span> Part 3 step 1, with <span class="tag tag-bh">BH</span> filled in</td>
+</tr>
+<tr>
+<td>"When did this start becoming a real concern for you?"</td>
+<td>Find the trigger</td>
+<td><span class="tag tag-occ">OCC</span> Part 3 step 1, verbatim</td>
+</tr>
+<tr>
+<td>"What does that actually cost you every month this continues? Slower offers, or candidates you lose while the debrief waits?"</td>
+<td>Consequence</td>
+<td><span class="tag tag-occ">OCC</span> Part 3 step 2, verbatim first sentence</td>
+</tr>
+<tr>
+<td>"If you could wave a magic wand and fix this perfectly, what would that look like?"</td>
+<td>Their goal, in their words. Optional if time is short.</td>
+<td><span class="tag tag-occ">OCC</span> Part 3 step 3, verbatim</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ask two or three of these, not all five. One Call Close's rule applies: they talk 80% of the time, you talk 20%. Write down their exact words, because stage 5 repeats them.</p>
+<p>Questions by product, all <span class="tag tag-occ">OCC</span> Part 3 structure with <span class="tag tag-bh">BH</span> content:</p>
+<ul>
+<li><strong>Inbound:</strong> "Walk me through what happens right now when a req gets 500 applicants in the first week."</li>
+<li><strong>Screen:</strong> "Of the people who apply, roughly how many get a conversation with a recruiter today?"</li>
+<li><strong>Fraud:</strong> "Has anyone on your team had an interview where something felt off about who was on the other end?"</li>
+</ul>
+<h3>Stage 5: recap and meeting ask</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Say</th>
+<th>Purpose</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"So right now scorecards take three or four days, it's slowing your offers, and you'd like feedback in the same day. That gap is the reason we're talking, would you agree?"</td>
+<td>Confirm the gap with their words</td>
+<td><span class="tag tag-occ">OCC</span> Part 4, verbatim frame</td>
+</tr>
+<tr>
+<td>"Based on what you've told me, here's what I'd have my account executive show you. You said scorecards take days, so they'll show how Toast got to 18 hours. You mentioned hiring managers resist new tools, so they'll show the panel that sits inside Zoom."</td>
+<td>Tie the meeting agenda to what they said</td>
+<td><span class="tag tag-occ">OCC</span> Part 5 steps 1 and 2, aimed at the meeting. <span class="tag tag-30mpc">30MPC</span> "sell the test drive". <span class="tag tag-bh">BH</span> Toast.</td>
+</tr>
+<tr>
+<td>"Given what we've covered, do you feel that's worth 30 minutes?"</td>
+<td>Direct ask</td>
+<td><span class="tag tag-occ">OCC</span> Part 6, adapted</td>
+</tr>
+<tr>
+<td>"Perfect. Is Tuesday at 10 or Thursday at 2 better?"</td>
+<td>Either-or close</td>
+<td><span class="tag tag-occ">OCC</span> Part 6. Two time slots replace "card or ACH".</td>
+</tr>
+</tbody>
+</table></div>
+<p>If they hesitate:</p>
+<blockquote>
+<p>"I get it. Usually when people pause here, it's one of three things: they're not convinced it will work with their setup, they're concerned about cost, or the timing is wrong. Which is it for you?" <span class="tag tag-occ">OCC</span> Part 6, lightly adapted</p>
+</blockquote>
+<p>Then run the Miyagi method on whichever they pick. The One Call Close hesitation line works as Miyagi's second move, because it gets them talking.</p>
+<h3>Stage 6: lock it</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Say</th>
+<th>Purpose</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"What's the best email? I'm sending the invite now. Tell me when it lands."</td>
+<td>The invite is the deposit</td>
+<td><span class="tag tag-occ">OCC</span> Part 8</td>
+</tr>
+<tr>
+<td>"Who else feels this? Should your recruiting ops lead be in the room?"</td>
+<td>A second attendee raises the show rate</td>
+<td><span class="tag tag-new">New</span></td>
+</tr>
+<tr>
+<td>"I'll send the Toast story today, and I'll check in Monday to confirm."</td>
+<td>Follow-up locked inside 48 hours</td>
+<td><span class="tag tag-occ">OCC</span> Part 8</td>
+</tr>
+</tbody>
+</table></div>
+<h3>One Call Close parts left out, and why</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Why it is out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Part 1 opening: "Can you hear me okay?" and "How's your day going so far?"</td>
+<td>30MPC lists "How's your day?" as a junk opener</td>
+</tr>
+<tr>
+<td>Part 2: the Authority Anchor</td>
+<td>"We're the #1 [category]" is the buzzword pitch 30MPC warns against</td>
+</tr>
+<tr>
+<td>Part 4: "How important is it to you to make that change today?"</td>
+<td>Same-day urgency is pressure. An SDR is booking a meeting.</td>
+</tr>
+<tr>
+<td>Part 5 step 3: future pacing</td>
+<td>The account executive does this on the demo</td>
+</tr>
+<tr>
+<td>Part 7: "When has life not been busy for you?"</td>
+<td>It challenges before agreeing. Miyagi agrees first.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="s-gatekeepers-and-voicemails">
+<h2>Gatekeepers and voicemails</h2>
+<p>The 30MPC framework map names three tools here: the Gatekeeper Slideby, Double Tap Voicemails and follow-up email templates. The article you shared does not spell them out, so the lines below are <span class="tag tag-new">New</span>, written in the same spirit. If Ian asks about them, say you know the names from the map and ask how his team runs them.</p>
+<h3>Gatekeeper</h3>
+<p>Sound like someone who is expected. Use first names, give little, and ask for the transfer.</p>
+<blockquote>
+<p>"Hey, it's Shahbaz with BrightHire, part of Zoom. Can you put me through to Dana?" <span class="tag tag-new">New</span></p>
+</blockquote>
+<p>If asked what it concerns:</p>
+<blockquote>
+<p>"It's about how interview feedback gets into Greenhouse. Dana's team would know. Is she around?" <span class="tag tag-new">New</span></p>
+</blockquote>
+<h3>Voicemail</h3>
+<p>Call twice in a row before leaving anything. The idea behind a double tap is that two calls in a row look urgent, so the second is more likely to be answered. If there is still no answer, leave one short voicemail that points to an email.</p>
+<blockquote>
+<p>"Dana, Shahbaz from BrightHire, part of Zoom. We helped Toast get interview scorecards in within a day. I'll send a two-line email with the subject 'scorecards'. No need to call back." <span class="tag tag-new">New</span>, with <span class="tag tag-bh">BH</span> Toast</p>
+</blockquote>
+<h3>Follow-up email</h3>
+<p>Send it within a minute of the voicemail, so the two arrive together.</p>
+<blockquote>
+<p>Subject: scorecards</p>
+<p>Dana, I just left you a voicemail. Most heads of talent I speak with spend Mondays chasing scorecards from last week's interviews. Toast got theirs to an 18-hour average by having the notes and the Greenhouse scorecard written for the interviewer. Open to hearing how?</p>
+<p>Shahbaz</p>
+</blockquote>
+<p>The email follows the 30MPC problem proposition: a triggering problem, a one-sentence solution and an interest-based ask. <span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-bh">BH</span> Toast.</p>
+<h3>The numbers Ian's team will watch</h3>
+<p>The third part of the 30MPC map is called "How to be a machine". It names connect rates, set rates and show rates, and a target of 40 dials in an hour. Use those terms in the interview. Stage 6 of the script, the invite sent while on the phone, exists to protect the show rate.</p>
+</section>
+    </div>
+
+    <div class="view" id="cards" role="tabpanel" aria-labelledby="tab-cards" hidden>
+      <div class="cards">
+        <h2>Flashcards</h2>
+        <p class="sub">Click the card to turn it over, then mark whether you had it. Progress is saved in this browser.</p>
+        <div class="decks" id="decks" role="group" aria-label="Decks"></div>
+        <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+        <div class="status"><span id="pos"></span><span id="got"></span></div>
+        <button class="card" id="card" aria-live="polite"></button>
+        <div class="empty" id="empty" hidden>You have marked every card in this deck as known. Untick the filter below, or reset the deck, to go through it again.</div>
+        <div class="row">
+          <button class="btn" id="prev">Previous</button>
+          <button class="btn" id="next">Next</button>
+          <span class="grow"></span>
+          <button class="btn" id="again">Still learning</button>
+          <button class="btn good" id="know">Got it</button>
+        </div>
+        <div class="row">
+          <label class="check" for="only-open"><input type="checkbox" id="only-open"> Show only cards I am still learning</label>
+          <span class="grow"></span>
+          <button class="btn" id="shuffle">Shuffle</button>
+          <button class="btn" id="reset">Reset this deck</button>
+        </div>
+        <p class="keys"><kbd>Space</kbd> turn over &nbsp; <kbd>←</kbd> <kbd>→</kbd> previous and next &nbsp; <kbd>1</kbd> still learning &nbsp; <kbd>2</kbd> got it</p>
+      </div>
+    </div>
+
+    <div class="view prose" id="practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
+<section id="s-practice-plan-and-interview-talking-points">
+<h2>Practice plan and interview talking points</h2>
+<p>The mock call is won in the first 60 seconds and at the first objection, so most practice time goes there. Record yourself, as Ian suggested, and listen for the points below.</p>
+<h3>Drills</h3>
+<ul class="drill">
+<li><input type="checkbox" id="practice-plan-and-interview-talking-points-drill-1"><label for="practice-plan-and-interview-talking-points-drill-1">Say Opener A and Opener B out loud ten times each, until neither sounds read.</label></li>
+<li><input type="checkbox" id="practice-plan-and-interview-talking-points-drill-2"><label for="practice-plan-and-interview-talking-points-drill-2">Record all three problem propositions. Each should run under 30 seconds.</label></li>
+<li><input type="checkbox" id="practice-plan-and-interview-talking-points-drill-3"><label for="practice-plan-and-interview-talking-points-drill-3">Have a friend throw the eight objections in random order. Answer with all three Miyagi moves every time.</label></li>
+<li><input type="checkbox" id="practice-plan-and-interview-talking-points-drill-4"><label for="practice-plan-and-interview-talking-points-drill-4">After each "Just so no one calls you again" question, stay silent until the other person speaks.</label></li>
+<li><input type="checkbox" id="practice-plan-and-interview-talking-points-drill-5"><label for="practice-plan-and-interview-talking-points-drill-5">Run the full six-stage call twice, start to booked meeting, in under six minutes.</label></li>
+<li><input type="checkbox" id="practice-plan-and-interview-talking-points-drill-6"><label for="practice-plan-and-interview-talking-points-drill-6">Explain each product in one sentence without the words "platform", "AI-native" or "solution".</label></li>
+<li><input type="checkbox" id="practice-plan-and-interview-talking-points-drill-7"><label for="practice-plan-and-interview-talking-points-drill-7">Recite five customer results from memory: Toast, OneTrust, Included Health, Steer, Zoom.</label></li>
+</ul>
+<h3>What to listen for on the recording</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Did the first sentence contain something about them?</td>
+<td>30MPC: context comes before your name</td>
+</tr>
+<tr>
+<td>Did you say "How are you?" out of habit?</td>
+<td>It is the opener 30MPC rejects, and the one One Call Close trained into you</td>
+</tr>
+<tr>
+<td>Could a stranger picture the problem you described?</td>
+<td>30MPC: "I should be able to visualize the problem"</td>
+</tr>
+<tr>
+<td>Did you agree before you answered the objection?</td>
+<td>Miyagi move 1</td>
+</tr>
+<tr>
+<td>Who talked more after the prospect showed interest?</td>
+<td>One Call Close: they talk 80%</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Habits from One Call Close to adjust</h3>
+<p>Your 39% one-call close rate at Farmers Insurance came from a call the customer expected. A cold call interrupts someone, which changes three things.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>One Call Close habit</th>
+<th>On this call</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warm up with rapport</td>
+<td>Open with context. Rapport comes from being relevant.</td>
+</tr>
+<tr>
+<td>Establish authority early</td>
+<td>Let the customer names in the opener carry it</td>
+</tr>
+<tr>
+<td>Close today</td>
+<td>The close is a meeting. Pushing harder loses it.</td>
+</tr>
+</tbody>
+</table></div>
+<p>What carries over unchanged: the excavation questions, repeating their words back, the either-or ask, and isolating the real objection. Those are the strongest parts of stages 4 and 5.</p>
+<h3>What the SDR job posting asks for</h3>
+<p>The <a rel="noopener" href="https://brighthire.com/careers/5750017004">posting</a> gives you the words to echo.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Posting says</th>
+<th>Your evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"You'll hit the phones having mastered and personalized our talk tracks and objection handling."</td>
+<td>You arrive with their framework already applied to their product</td>
+</tr>
+<tr>
+<td>"You're relentless, confident, hard working and won't take no for an answer."</td>
+<td>39% one-call close rate at Farmers</td>
+</tr>
+<tr>
+<td>"You're coachable, and receive feedback well."</td>
+<td>You rebuilt your call around 30MPC. Ask Ian for feedback after the mock call, then offer to run it again.</td>
+</tr>
+<tr>
+<td>"You're a voracious reader and love to write creatively. A must have."</td>
+<td>Bring a written cold email. The one in this doc is a start.</td>
+</tr>
+<tr>
+<td>"Operate like an owner"</td>
+<td>You researched the company before being asked</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tools the posting names: HubSpot, Salesloft, ZoomInfo, LinkedIn Sales Navigator, Loom and Notion. Ian's Slack status showed a Nooks room, which suggests the team dials in Nooks, a parallel dialer.</p>
+<h3>Questions to ask Ian</h3>
+<ul>
+<li>"What do your best SDRs do in the first ten seconds that the average ones don't?"</li>
+<li>"Which problem proposition is booking the most meetings right now: scorecards, the application flood, or fraud?"</li>
+<li>"How much of the territory is Zoom's existing customers versus cold accounts?"</li>
+<li>"What connect rate and set rate does a ramped SDR hit?"</li>
+<li>"Inbound is built on Covey. Did that team join BrightHire?"</li>
+</ul>
+</section>
+    </div>
+  </main>
+</div>
+
+<script id="card-data" type="application/json">{"decks": [{"key": "products", "name": "Product offerings", "cards": [{"id": "p-overview", "q": "What does BrightHire sell, in one sentence?", "a": "Three products that follow a candidate from application to hiring decision: <b>Inbound<\/b>, <b>Screen<\/b> and <b>Interview Intelligence<\/b>, with fraud detection built into each. It sits on top of the customer's ATS and video tool."}, {"id": "p-stages", "q": "Match each product to its hiring stage.", "a": "<ul><li><b>Inbound<\/b>: applications<\/li><li><b>Screen<\/b>: first-round screen<\/li><li><b>Interview Intelligence<\/b>: live interviews and debrief<\/li><li><b>Fraud detection<\/b>: every stage<\/li><\/ul>"}, {"id": "p-inbound-what", "q": "BrightHire Inbound: what is it?", "a": "An AI agent that scores every application against a rubric the team approves, shows the evidence for each requirement, and flags spam and fraud. Recruiters decide who advances."}, {"id": "p-inbound-pain", "q": "Inbound: what problem does it solve?", "a": "The application flood. \"Applications per role are up 2.7x\" (Gem, 2025), and teams still review with ATS keyword filters. The site's phrase: \"First come, first reviewed\"."}, {"id": "p-inbound-stat", "q": "Inbound: the number to quote?", "a": "\"Cut review time by 80%.\" The home page says \"by up to 80%\", so \"up to\" is the safe wording."}, {"id": "p-inbound-steps", "q": "Inbound: the four steps of how it works?", "a": "<ol><li>Build a rubric from the job description<\/li><li>Evaluate every application against it, with evidence<\/li><li>Rank the best fits and flag likely fraud and spam<\/li><li>Advance the best in the ATS, close out the rest<\/li><\/ol>"}, {"id": "p-inbound-ats", "q": "Inbound: which ATSs does it support?", "a": "Three so far: Greenhouse, Ashby and Workday, \"with more on the way\"."}, {"id": "p-inbound-guard", "q": "Inbound: does it reject candidates by itself?", "a": "No. \"Inbound never advances or rejects anyone on its own.\" It is independently audited for bias by Warden AI."}, {"id": "p-inbound-origin", "q": "Inbound: when did it launch, and what is it built on?", "a": "October 27, 2026. BrightHire says it is \"built on Covey's application review\"."}, {"id": "p-screen-what", "q": "BrightHire Screen: what is it?", "a": "An AI interviewer that runs structured, two-way voice or video first-round screens. Candidates take it any time on any device, with no app or login."}, {"id": "p-screen-how", "q": "Screen: who writes the questions, and how is it scored?", "a": "The AI drafts questions from the job description and rubric. The recruiter must approve them before any candidate is asked. Each interview is transcribed, summarized and scored against the team's own rubric."}, {"id": "p-screen-pain", "q": "Screen: what problem does it solve?", "a": "The screen bottleneck. \"Only 1 in 10 applicants gets a recruiter screen\", from a BrightHire study of 17,000 positions."}, {"id": "p-screen-replace", "q": "Screen: does it replace recruiters?", "a": "No. It replaces the phone screen and \"acts as an extension of your recruiting team\"."}, {"id": "p-screen-candidates", "q": "Screen: how do candidates rate it?", "a": "Included Health 4.7 out of 5, Overjet 4.4, Steer 4.3. About a third of Included Health's screens happen outside working hours."}, {"id": "p-screen-ats", "q": "Screen: which ATSs, and can it run without one?", "a": "Greenhouse, Ashby, Workday and SmartRecruiters. It also works standalone."}, {"id": "p-ii-what", "q": "Interview Intelligence: what is it?", "a": "The original product, for live interviews. It records on Zoom, Meet and Teams, gives the interviewer a guide, writes notes by competency, and fills the ATS scorecard for one-click submit."}, {"id": "p-ii-stats", "q": "Interview Intelligence: the three headline numbers?", "a": "<ul><li>27% fewer interviews per hire<\/li><li>Interviewers submit feedback 28% faster<\/li><li>19% reduction in candidate drop-offs<\/li><\/ul>From a study across 25,000+ candidates."}, {"id": "p-ii-pain", "q": "Interview Intelligence: the pain in the site's own words?", "a": "\"Never chase down interviewer feedback.\" \"Assess candidates on their merits, not your memories.\" Debriefs \"default to whoever speaks loudest\"."}, {"id": "p-assistant", "q": "What is the Interview Assistant?", "a": "A side panel only the interviewer sees, with the guide, structured questions and a notepad. It runs natively in Zoom with no bot joining the call. Elsewhere it is a Chrome extension."}, {"id": "p-notes", "q": "What do AI Interview Notes and scorecard auto-fill do?", "a": "Notes are organized by the competencies in the interview plan and mapped to the ATS scorecard fields. The interviewer reviews, adjusts and submits in one click."}, {"id": "p-plan", "q": "What is BrightHire Plan?", "a": "Interview planning. JD Creator and JD Optimizer write the job description. AI Interview Plans turns it into a hiring plan with competency-based questions in one click."}, {"id": "p-insights", "q": "What is in Insights?", "a": "<ul><li>Interview Quality Score, built from 10+ signals<\/li><li>Interviewer coaching tips and clips<\/li><li>Insights Explorer: plain-language questions across hundreds of interviews<\/li><li>BrightHire MCP: query interview data from Claude or ChatGPT<\/li><\/ul>"}, {"id": "p-iqs", "q": "Name four signals in the Interview Quality Score.", "a": "Whether interviews start on time, whether the interviewer set an agenda, talk-to-listen ratio, and whether candidates got time to ask questions."}, {"id": "p-fraud-what", "q": "Fraud detection: what does it catch?", "a": "Fake and spam applications, impersonation, deepfakes, AI-coached answers, multi-device cheating and masked locations. Flags go to human review. Nothing is auto-rejected."}, {"id": "p-fraud-zoom", "q": "Fraud detection: what is the Zoom edge, and what does it cost?", "a": "It is included in every product (for all customers since August 24, 2026). The identity, device and deepfake signals work only on Zoom. On Teams and Meet it runs with fewer signals."}, {"id": "p-fraud-stat", "q": "Fraud detection: which stats can you quote?", "a": "Gartner projects 1 in 4 candidate profiles could be fake by 2028 (a projection). Checkr, 2025: 35% of hiring managers have seen a proxy interviewee. Avoid the unsourced \"41%\" figure."}, {"id": "p-workflows", "q": "How do Inbound and Screen connect?", "a": "Workflows. Rules the customer sets advance qualified applicants from Inbound to a Screen interview, and from Screen to the next round, all synced to the ATS."}, {"id": "p-pricing", "q": "How is each product priced?", "a": "<ul><li>Inbound: by applicant volume<\/li><li>Screen: by interview volume<\/li><li>Interview Intelligence: by company size<\/li><\/ul>No prices are published. Each can be bought alone, and bundles are discounted."}, {"id": "p-setup", "q": "How long does setup take?", "a": "\"Most customers are set up in less than a day, with no extra fees for training or implementation.\""}, {"id": "p-integrations", "q": "What does it integrate with?", "a": "18 ATS and HR systems, including Greenhouse, Ashby, Workday, Lever, iCIMS and SmartRecruiters. Also Zoom, Google Meet, Microsoft Teams, Slack and single sign-on such as Okta."}, {"id": "p-security", "q": "Security and compliance: what can you say?", "a": "SOC 2 Type II, GDPR and CCPA. Candidates are told about recording and can opt out. Annual third-party bias audits. Customer data is never used to train third-party models."}, {"id": "p-decision", "q": "Does the AI make the hiring decision?", "a": "No. \"Nothing is auto-rejected on an AI score.\" Scores use only the criteria the customer's team defines."}, {"id": "p-need-zoom", "q": "Does a customer need Zoom to use BrightHire?", "a": "No. BrightHire is licensed separately, works with free Zoom accounts, and also runs on Google Meet and Microsoft Teams."}, {"id": "p-not", "q": "What does BrightHire not do?", "a": "Candidate sourcing and outreach. Its own comparison page concedes this to Metaview. It also publishes no prices."}, {"id": "p-languages", "q": "How many languages?", "a": "30+ languages, live and async. Customers hire with it across five continents."}, {"id": "p-careful", "q": "Which site numbers should you handle with care?", "a": "<ul><li>70% faster time to interview and 78% candidate preference come from an outside academic study<\/li><li>The interview dataset is given as 6M, 4M+ and 3M on different pages. Say \"millions\".<\/li><li>The 41% fraud figure has no named source<\/li><\/ul>"}]}, {"key": "proof", "name": "Customer proof", "cards": [{"id": "c-toast", "q": "Toast: the result?", "a": "Scorecards submitted in an average of 18 hours against a 24-hour target. Interviews captured rose from 37% to 76% in a year. Restaurant software, 6,000+ employees."}, {"id": "c-onetrust", "q": "OneTrust: the result?", "a": "1,800+ hours returned in 2025, including 1,149 recruiter hours, \"roughly half the annual capacity of a full-time recruiter\". Software, about 2,000 employees."}, {"id": "c-included", "q": "Included Health: the result?", "a": "600+ AI screens in three months with Screen. Candidates rate it 4.7 out of 5. Surge hiring would otherwise have needed about five more recruiters. The $1M savings figure is a forecast."}, {"id": "c-steer", "q": "Steer: the result?", "a": "One recruiter. 800+ hours back and nearly a 4x return on Interview Intelligence. With Screen: 110 AI interviews in two months and an 80% pass-through at the hiring manager stage."}, {"id": "c-graham", "q": "Graham Healthcare: the result?", "a": "94% of interviews captured and 850+ hires in 15 months. Home health, 3,000+ employees, on Workday."}, {"id": "c-overjet", "q": "Overjet: the result?", "a": "9% month-over-month increase in SDR hires with no dedicated recruiter, and 30–35% less time from first interview to offer. Uses Screen for SDR roles."}, {"id": "c-clipboard", "q": "Clipboard: the result?", "a": "40,000+ interviews and 1,500+ hires over four years, on Ashby. Before BrightHire they used Loom and Zoom recordings."}, {"id": "c-zoom", "q": "Zoom: the result, and the caveat?", "a": "Post-interview documentation cut 94%, from about 18 minutes to under one. Feedback went from 2+ days to minutes. 825 hours back in about five months. Caveat: Zoom owns BrightHire, so say so."}, {"id": "c-salesloft", "q": "Salesloft: the result, and its age?", "a": "Recruiters ramped 40% faster and time to fill improved 11%. It is a 2021 story."}, {"id": "c-pick", "q": "Which customer fits which prospect?", "a": "<ul><li>Large tech, late feedback: Toast<\/li><li>Mid-size SaaS, capacity: OneTrust<\/li><li>High-volume hiring: Included Health<\/li><li>Tiny recruiting team: Steer<\/li><li>Healthcare or Workday: Graham<\/li><li>Sales hiring: Overjet<\/li><li>Ashby: Clipboard<\/li><\/ul>"}]}, {"key": "company", "name": "Company and market", "cards": [{"id": "k-founders", "q": "Who founded BrightHire, and when?", "a": "Ben Sesser (CEO) and Teddy Chestnut, in New York in 2019."}, {"id": "k-teddy", "q": "What is Teddy Chestnut's background?", "a": "Six-plus years at LinkedIn, where he led the North America sales insights team. He hosted BrightHire's \"Masters of Sales Hiring\" series with CROs."}, {"id": "k-zoom", "q": "The Zoom deal: dates and price?", "a": "Announced November 13, 2025. Closed December 1, 2025, for $98.0M in cash. BrightHire runs as a standalone brand with the same leadership."}, {"id": "k-funding", "q": "Funding before Zoom?", "a": "About $36M. Series A of $12.5M led by Index Ventures (May 2021). Series B of $20.5M led by 01 Advisors with Zoom Apps Fund (October 2021)."}, {"id": "k-mission", "q": "The mission?", "a": "\"Give everyone the hiring experience they deserve.\""}, {"id": "k-values", "q": "The four values?", "a": "Put candidates first. Act with generosity. Operate like an owner. Invest in each other."}, {"id": "k-thesis", "q": "Where does BrightHire's founding idea come from?", "a": "Sales. Sales teams record and review calls to coach reps. BrightHire applies the same method to interviews."}, {"id": "k-launches", "q": "The 2026 launches, in order?", "a": "<ul><li>March 31: Screen updates<\/li><li>June 10: Insights Explorer and BrightHire MCP<\/li><li>June 24: fraud detection introduced<\/li><li>August 24: fraud detection included for all<\/li><li>October 27: Inbound<\/li><\/ul>"}, {"id": "k-market", "q": "Three market shifts that justify the call?", "a": "More applications per recruiter (2.7x, Gem). Fake candidates (35% of hiring managers have seen a proxy interviewee, Checkr). New AI hiring laws (NYC bias audits; Colorado duties from January 1, 2027)."}, {"id": "k-posting", "q": "What does the SDR job posting ask for?", "a": "\"You'll hit the phones having mastered and personalized our talk tracks and objection handling.\" Relentless, coachable, \"a voracious reader\" who loves to write. Tools: HubSpot, Salesloft, ZoomInfo, Sales Navigator."}, {"id": "k-shine", "q": "What is Shine?", "a": "BrightHire's free Slack community and annual conference for talent leaders. The May 2026 conference had speakers from OpenAI, Anthropic, LinkedIn, Zoom, HubSpot and Toast."}]}, {"key": "competitors", "name": "Competitors", "cards": [{"id": "x-metaview", "q": "\"We use Metaview.\" What is the difference?", "a": "BrightHire gives the interviewer a live guide, coaching and fraud signals, and goes deeper on Workday, SmartRecruiters and iCIMS. Metaview does sourcing and outreach, which BrightHire does not."}, {"id": "x-ats", "q": "\"Greenhouse or Ashby already does this.\"", "a": "Those are built-in notetakers. BrightHire adds the interview plan, the live guide, coaching, and insight across interviews. The site calls ATS review \"keyword filters and bolted-on AI\"."}, {"id": "x-generic", "q": "\"Zoom, Gemini or Otter takes our notes.\"", "a": "\"My Notes captures what was said in a meeting. BrightHire captures what a candidate said about the things you're assessing them on.\" Generic tools hand back a transcript. The scorecard still gets written by hand."}, {"id": "x-ai-interviewers", "q": "\"We use HireVue or Paradox.\"", "a": "Screen feeds the same candidate record as the live interviews. Paradox handles scheduling and chat, and Zoom itself runs Paradox scheduling alongside BrightHire, so the two can coexist."}]}, {"key": "framework", "name": "30MPC framework", "cards": [{"id": "f-line", "q": "The whole 30MPC framework in one line?", "a": "Open with context. Pitch the problem. Handle the reaction before the objection."}, {"id": "f-junk", "q": "Which two openers does 30MPC call junk?", "a": "\"How's your day?\" and \"Bad time?\""}, {"id": "f-heard", "q": "Heard The Name Tossed Around: the three steps?", "a": "<ol><li>Lead with context about them<\/li><li>Then introduce yourself<\/li><li>\"Heard the name tossed around?\"<\/li><\/ol>"}, {"id": "f-heard-no", "q": "They say they have not heard of you. Your line?", "a": "\"Ha! Guess I'm not as popular as I thought. Well, the reason for my call is…\""}, {"id": "f-heard-yes", "q": "They say they have heard of you. Your line?", "a": "\"Oh! Well, we'd normally be working with someone like you by now. I guess, what'd you hear?\" Do not pitch."}, {"id": "f-permission", "q": "Tailored Permission: the three steps?", "a": "<ol><li>Lead with context tied to the problem<\/li><li>Own the cold call: \"I'm gonna be honest, this is a cold call, but it is a well-researched one.\"<\/li><li>Get permission: ask for 30 seconds, and say the decision after is theirs<\/li><\/ol>"}, {"id": "f-prop", "q": "The three parts of a problem proposition?", "a": "<ol><li>Triggering problem, told like a movie scene<\/li><li>One-sentence solution: \"we do X so that the problem goes away\"<\/li><li>Interest-based call to action<\/li><\/ol>"}, {"id": "f-cta", "q": "The interest-based call to action, word for word?", "a": "\"And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?\""}, {"id": "f-why", "q": "Why do traditional value propositions fail?", "a": "Buzzwords trigger the telemarketer alarm. People act on pain more than benefit. Value has no context without a problem."}, {"id": "f-miyagi", "q": "The three Miyagi moves?", "a": "<ol><li>Agree with the objection<\/li><li>Incentivize conversation: \"Just so no one calls you again, is it A or B?\"<\/li><li>Sell the test drive, not the product<\/li><\/ol>"}, {"id": "f-machine", "q": "\"How to be a machine\": which metrics does the map name?", "a": "Connect rates, set rates and show rates. Also best time to dial, structuring your calendar, and hitting 40 dials in 1 hour."}, {"id": "f-stages", "q": "The six stages of the call, and where each comes from?", "a": "<ol><li>Opener (30MPC)<\/li><li>Problem proposition (30MPC)<\/li><li>Objection (30MPC)<\/li><li>Short discovery (One Call Close)<\/li><li>Recap and meeting ask (One Call Close)<\/li><li>Lock it (One Call Close)<\/li><\/ol>"}]}, {"key": "objections", "name": "Objection drill", "cards": [{"id": "o-budget", "q": "\"We don't have budget.\"", "a": "<ol><li>\"I hear ya. Nowadays, it's hard enough to keep your budget, let alone add something new.\"<\/li><li>\"Just so no one calls you again, is it that you're out of budget for this fiscal year or you get put through the wringer every time you try to buy something?\"<\/li><li>\"You're probably not gonna buy this thing now. But if budget ever frees up, the people that get it at least have a directional sense of what they'd want. Open to taking a look, so you at least know what's out there?\"<\/li><\/ol>"}, {"id": "o-not-interested", "q": "\"Not interested.\"", "a": "<ol><li>\"That's fair. Nobody wakes up hoping a stranger calls about interview software.\"<\/li><li>\"Just so no one calls you again, is it that interviewing runs fine today, or is it that the timing is wrong?\"<\/li><li>\"You're probably not changing anything this quarter. The teams who take a look at least know what same-day scorecards look like. Open to seeing it, so you know what's out there?\"<\/li><\/ol>"}, {"id": "o-notetaker", "q": "\"We already have a notetaker.\"", "a": "<ol><li>\"Makes sense. Most teams I call have something recording interviews by now.\"<\/li><li>\"Just so no one bothers you again, do those notes land in the Greenhouse scorecard by competency, or does the interviewer still copy them over?\"<\/li><li>\"I wouldn't rip out something that works. A general notetaker hands back a transcript, and the scorecard still gets written by hand. Open to seeing the two side by side?\"<\/li><\/ol>"}, {"id": "o-email", "q": "\"Just send me an email.\"", "a": "<ol><li>\"Happy to. You get a hundred of these, so I'd like to send the one page that fits.\"<\/li><li>\"So I send the right thing and nobody chases you, is the bigger headache late scorecards, or the size of the applicant pile?\"<\/li><li>\"I'll send the Toast story, it's a two-minute read. If it lands, is it worth 20 minutes next week to see it on your own setup?\"<\/li><\/ol>"}, {"id": "o-not-hiring", "q": "\"We're barely hiring right now.\"", "a": "<ol><li>\"I hear you. A lot of teams are running lean on reqs.\"<\/li><li>\"Just so no one calls again, is hiring frozen, or did the recruiting team get smaller and each person carries more?\"<\/li><li>\"Then you're probably not buying anything today. Lean teams get the most from it. Steer runs on one recruiter and got 800 hours back. Open to a look, so it's ready when reqs open up?\"<\/li><\/ol>"}, {"id": "o-legal", "q": "\"AI in hiring makes our legal team nervous.\"", "a": "<ol><li>\"It should. Recording candidates and letting AI near a hiring decision is exactly where legal ought to be careful.\"<\/li><li>\"Just so no one calls again, is the concern candidates consenting to be recorded, or AI scoring people?\"<\/li><li>\"Candidates are told and can opt out, the AI never makes the decision, and an outside firm audits it for bias every year. Open to a look with your legal lead in the room?\"<\/li><\/ol>"}, {"id": "o-meeting", "q": "\"I'm walking into a meeting.\"", "a": "<ol><li>\"Of course, I caught you between things.\"<\/li><li>\"One question and I'll let you go: is chasing scorecards after interviews a real headache for you, or not really?\"<\/li><li>If yes: \"Then it's worth ten minutes when you're not running. Is Thursday at 2 or Friday morning better?\" If no: \"Then I'll leave you alone. Thanks for picking up.\"<\/li><\/ol>"}, {"id": "o-price", "q": "\"How much is it?\"", "a": "A question, so answer it. \"It depends on which piece. Interview notes are priced by company size, and the AI screening by volume. There's no setup fee and most teams are live in under a day. The 30 minutes with my AE is where you'd get a real number.\""}, {"id": "o-hesitate", "q": "They hesitate at the meeting ask.", "a": "\"I get it. Usually when people pause here, it's one of three things: they're not convinced it will work with their setup, they're concerned about cost, or the timing is wrong. Which is it for you?\" (One Call Close, Part 6.) Then run the three Miyagi moves on their answer."}]}]}</script>
+<script>
+(function () {
+  var VIEWS = ['guide', 'script', 'cards', 'practice'];
+  var KEY = 'bhprep.v1';
+  var state = { known: {}, drills: {}, deck: 'products', onlyOpen: false };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) for (var k in saved) state[k] = saved[k]; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+
+  /* Views and section list */
+  var wrap = $('wrap'), toc = $('toc');
+  function show(view) {
+    if (VIEWS.indexOf(view) < 0) view = 'guide';
+    VIEWS.forEach(function (v) {
+      $(v).hidden = v !== view;
+      $('tab-' + v).setAttribute('aria-selected', v === view ? 'true' : 'false');
+    });
+    var heads = $(view).querySelectorAll('.prose section > h2, section > h2');
+    toc.innerHTML = '';
+    wrap.classList.toggle('no-toc', view === 'cards' || heads.length < 2);
+    if (heads.length >= 2 && view !== 'cards') {
+      var lbl = document.createElement('p'); lbl.className = 'toc-label'; lbl.textContent = 'Sections'; toc.appendChild(lbl);
+      heads.forEach(function (h) {
+        var b = document.createElement('button');
+        b.textContent = h.textContent;
+        b.addEventListener('click', function () { h.parentNode.scrollIntoView({ block: 'start' }); });
+        toc.appendChild(b);
+      });
+    }
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () { location.hash = t.dataset.view; });
+  });
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+
+  /* Script source filter */
+  var script = $('script');
+  script.querySelectorAll('tr, li, blockquote, p').forEach(function (el) {
+    if (el.closest('.filter')) return;
+    var tags = [];
+    el.querySelectorAll('.tag').forEach(function (t) {
+      var m = t.className.match(/tag-(\w+)/); if (m && tags.indexOf(m[1]) < 0) tags.push(m[1]);
+    });
+    if (tags.length && !(el.tagName === 'P' && el.closest('blockquote, li, td'))) el.setAttribute('data-tags', tags.join(' '));
+  });
+  script.querySelectorAll('.chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      script.querySelectorAll('.chip').forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
+      if (c.dataset.filter) script.setAttribute('data-filter', c.dataset.filter); else script.removeAttribute('data-filter');
+    });
+  });
+
+  /* Practice checklist */
+  document.querySelectorAll('.drill input').forEach(function (box) {
+    box.checked = !!state.drills[box.id];
+    box.addEventListener('change', function () { state.drills[box.id] = box.checked; save(); });
+  });
+
+  /* Flashcards */
+  var DECKS = JSON.parse($('card-data').textContent).decks;
+  var order = [], idx = 0, flipped = false;
+  var cardEl = $('card');
+  function deck() { return DECKS.filter(function (d) { return d.key === state.deck; })[0] || DECKS[0]; }
+  function knownCount(d) { return d.cards.filter(function (c) { return state.known[c.id]; }).length; }
+  function buildOrder(shuffle) {
+    var cards = deck().cards.filter(function (c) { return !state.onlyOpen || !state.known[c.id]; });
+    if (shuffle) for (var i = cards.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = cards[i]; cards[i] = cards[j]; cards[j] = t; }
+    order = cards; idx = Math.min(idx, Math.max(0, order.length - 1)); flipped = false;
+  }
+  function renderDecks() {
+    var box = $('decks'); box.innerHTML = '';
+    DECKS.forEach(function (d) {
+      var b = document.createElement('button');
+      b.className = 'chip'; b.setAttribute('aria-pressed', d.key === deck().key ? 'true' : 'false');
+      b.innerHTML = d.name + '<span class="deck-count">' + knownCount(d) + '/' + d.cards.length + '</span>';
+      b.addEventListener('click', function () { state.deck = d.key; idx = 0; save(); buildOrder(false); render(); });
+      box.appendChild(b);
+    });
+  }
+  function render() {
+    renderDecks();
+    var d = deck(), n = knownCount(d), has = order.length > 0;
+    $('meter').style.width = (d.cards.length ? Math.round(100 * n / d.cards.length) : 0) + '%';
+    $('got').textContent = n + ' of ' + d.cards.length + ' marked as known';
+    $('pos').textContent = has ? 'Card ' + (idx + 1) + ' of ' + order.length : '';
+    cardEl.hidden = !has; $('empty').hidden = has;
+    ['prev', 'next', 'again', 'know', 'shuffle'].forEach(function (id) { $(id).disabled = !has; });
+    $('only-open').checked = !!state.onlyOpen;
+    if (!has) return;
+    var c = order[idx], k = state.known[c.id];
+    cardEl.className = 'card' + (flipped ? ' back' : '');
+    cardEl.innerHTML =
+      '<span class="side"><b>' + d.name + ' · ' + (flipped ? 'Answer' : 'Question') + '</b>' + (k ? '<b class="known">Known</b>' : '') + '</span>' +
+      '<span class="q">' + c.q + '</span>' +
+      (flipped ? '<span class="a">' + c.a + '</span>' : '<span class="hint">Click to see the answer</span>');
+  }
+  function go(step) { if (!order.length) return; idx = (idx + step + order.length) % order.length; flipped = false; render(); }
+  function mark(v) {
+    if (!order.length) return;
+    var c = order[idx]; if (v) state.known[c.id] = true; else delete state.known[c.id]; save();
+    if (state.onlyOpen && v) { order.splice(idx, 1); if (idx >= order.length) idx = 0; flipped = false; render(); }
+    else go(1);
+  }
+  cardEl.addEventListener('click', function () { flipped = !flipped; render(); });
+  $('prev').addEventListener('click', function () { go(-1); });
+  $('next').addEventListener('click', function () { go(1); });
+  $('know').addEventListener('click', function () { mark(true); });
+  $('again').addEventListener('click', function () { mark(false); });
+  $('shuffle').addEventListener('click', function () { idx = 0; buildOrder(true); render(); });
+  $('reset').addEventListener('click', function () { deck().cards.forEach(function (c) { delete state.known[c.id]; }); save(); idx = 0; buildOrder(false); render(); });
+  $('only-open').addEventListener('change', function (e) { state.onlyOpen = e.target.checked; save(); idx = 0; buildOrder(false); render(); });
+  document.addEventListener('keydown', function (e) {
+    if ($('cards').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target.tagName; if (t === 'INPUT') return;
+    if (e.key === 'ArrowRight') { go(1); }
+    else if (e.key === 'ArrowLeft') { go(-1); }
+    else if (e.key === '1') { mark(false); }
+    else if (e.key === '2') { mark(true); }
+    else if (e.key === ' ' && t !== 'BUTTON') { flipped = !flipped; render(); }
+    else return;
+    e.preventDefault();
+  });
+
+  buildOrder(false); render();
+  show(location.hash.slice(1) || 'guide');
+})();
+</script>
+</body>
+</html>

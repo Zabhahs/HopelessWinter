@@ -1,0 +1,31 @@
+# HopelessWinter
+
+AI driven copy. This repo holds two skills and the BrightHire interview prep built with them.
+
+## Writing pass for human-facing docs
+
+Before you finish any change that creates or substantially edits prose meant for people to read, run the `humanizer` skill on that prose in "edit files" mode, then re-check the result once.
+
+- Applies to: `README*`, `docs/**`, `*.md` and `*.mdx` guides, reports, proposals, release notes, PR descriptions, and emails or announcements you draft.
+- Skip: code, code comments, commit messages, config, generated files such as `index.html` and lockfiles, licence text, direct quotations, and chat replies.
+- Edit only prose. Never change code blocks, commands, paths, links or numbers.
+- The pass starts with structure (the skill's section G) and then moves to sentences. Swapping words does not fix a document that is built to a template.
+
+## Call scripts and sales copy
+
+Use the `call-script` skill for any cold call script, talk track, objection response, voicemail or cold outreach copy.
+
+- 30MPC comes first. One Call Close fills only what 30MPC leaves open. Company facts come from the fact file in the skill's `references/`.
+- Tag every scripted line with its source: `[30MPC]`, `[OCC]`, the company's initials, or `[New]`.
+- Script lines are speech. Do not run the humanizer over them. Run it over the prose around them, with the lines protected as quotations.
+- Never invent a statistic or a customer. If the fact file lacks it, leave it out and say what to look up.
+
+## The study page
+
+`index.html` is generated. Edit `docs/brighthire-prep.md` or `site/cards.json`, then run `python3 site/build.py` (needs `pip install markdown`). Do not edit `index.html` by hand.
+
+The page must stay silent: no audio, no video, nothing that plays or moves without a click.
+
+## Private material
+
+`.claude/skills/call-script/references/one-call-close.md` is paid course material kept for the owner's use. Keep this repo private, and do not copy that file's contents into anything published.
