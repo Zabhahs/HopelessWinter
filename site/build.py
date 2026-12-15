@@ -39,6 +39,8 @@ def render(md_text, sec_id):
     for label, cls in TAGS.items():
         chip = f'<span class="tag tag-{cls}">{label}</span>'
         html = html.replace(f"<strong>[{label}]</strong>", chip)
+        # <strong>[OCC] Part 1</strong> -> chip, then "Part 1" in plain text.
+        html = re.sub(rf"<strong>\[{label}\]\s*([^<]*)</strong>", lambda m: f"{chip} {m.group(1)}", html)
         html = re.sub(rf"(?<![\w>])\[{label}\](?!\()", chip, html)
     html = html.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
     # Task lists become checkboxes that the page remembers.
@@ -85,8 +87,10 @@ def version_html(versions):
              '<span class="lbl">Version</span>']
     blocks = []
     for v in versions:
-        who = v["meta"].get("Originator", v["file"]).split(". ")[0].rstrip(".")
-        chips.append(f'<button class="chip vchip" data-version="{v["id"]}" aria-pressed="false">'
+        # Short label from the file name: v2-call-script-skill.md -> "Call script skill".
+        who = re.sub(r"^v\d+-?", "", v["file"][:-3]).replace("-", " ").capitalize() or v["id"]
+        full = html.escape(v["meta"].get("Originator", who), quote=True)
+        chips.append(f'<button class="chip vchip" data-version="{v["id"]}" aria-pressed="false" title="{full}">'
                      f'<b>{v["id"].upper()}</b> {html.escape(who)}</button>')
         rows = "".join(f"<div><dt>{html.escape(k)}</dt><dd>{html.escape(val)}</dd></div>"
                        for k, val in v["meta"].items())

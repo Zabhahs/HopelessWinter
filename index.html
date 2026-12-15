@@ -733,7 +733,8 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     <div class="view prose" id="script" role="tabpanel" aria-labelledby="tab-script" hidden>
 <div class="filter versions" role="group" aria-label="Script version">
 <span class="lbl">Version</span>
-<button class="chip vchip" data-version="v1" aria-pressed="false"><b>V1</b> Claude, written by hand</button>
+<button class="chip vchip" data-version="v1" aria-pressed="false" title="Claude, written by hand. The call-script skill did not exist yet."><b>V1</b> Claude by hand</button>
+<button class="chip vchip" data-version="v2" aria-pressed="false" title="call-script skill v1.0.0, run by a fresh Claude agent that had not seen v1"><b>V2</b> Call script skill</button>
 </div>
       <div class="filter" role="group" aria-label="Highlight lines by source">
         <span class="lbl">Highlight lines from</span>
@@ -1204,6 +1205,923 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
 <p>The email follows the 30MPC problem proposition: a triggering problem, a one-sentence solution and an interest-based ask. <span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-bh">BH</span> Toast.</p>
 <h3>The numbers Ian's team will watch</h3>
 <p>The third part of the 30MPC map is called "How to be a machine". It names connect rates, set rates and show rates, and a target of 40 dials in an hour. Use those terms in the interview. Stage 6 of the script, the invite sent while on the phone, exists to protect the show rate.</p>
+</section>
+</div>
+<div class="version" data-version="v2" hidden>
+<dl class="vmeta"><div><dt>Version</dt><dd>v2</dd></div><div><dt>Originator</dt><dd>call-script skill v1.0.0, run by a fresh Claude agent that had not seen v1</dd></div><div><dt>Date</dt><dd>2026-12-15</dd></div><div><dt>Basis</dt><dd>Skill instructions plus its three reference files only</dd></div><div><dt>Status</dt><dd>Submitted for review</dd></div><div><dt>File</dt><dd><code>scripts/v2-call-script-skill.md</code></dd></div></dl>
+<section id="s-v2-stage-1-the-opener">
+<h2>Stage 1: the opener</h2>
+<p>Use Opener 2 while the careers page still shows the roles. It puts the trigger in the first sentence, and 30MPC requires the problem proposition to connect back to that context, which the default in Stage 2 does. Opener 1 is for a second attempt, or for the day the postings come down.</p>
+<h3>Opener 1: Heard The Name Tossed Around</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Hey Dana, your team runs interviews on Zoom, and we're the hiring company Zoom bought last year."</td>
+<td>Lead with context</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-bh">BH</span> Zoom context line</td>
+</tr>
+<tr>
+<td>"It's Shahbaz from BrightHire…"</td>
+<td>Then the name</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim, names changed</td>
+</tr>
+<tr>
+<td>"Heard the name tossed around?"</td>
+<td>Heard the name?</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+<tr>
+<td><em>(wait for an answer)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"Ha! Guess I'm not as popular as I thought. Well, the reason for my call is…"</td>
+<td>If no. Carry on into Stage 2 from the word "most".</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+<tr>
+<td>"Oh! Well, we'd normally be working with someone like you by now. I guess, what'd you hear?"</td>
+<td>If yes. Don't pitch.</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+<tr>
+<td><em>(wait, and let her finish)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"Good to know. Well, the reason for my call is…"</td>
+<td>Bridge after the yes branch. Carry on into Stage 2 from the word "most".</td>
+<td><span class="tag tag-new">New</span>, closing phrase <span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Last year" is true until December 31, 2026. From January, say "at the end of 2025".</p>
+<h3>Opener 2: Tailored Permission</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Dana, I just finished reading your careers page, and you've got 14 sales roles open."</td>
+<td>Lead with context</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, trigger from the request</td>
+</tr>
+<tr>
+<td>"It's Shahbaz from BrightHire."</td>
+<td>Then the name</td>
+<td><span class="tag tag-new">New</span> placement. The 30MPC lines for this opener have no name, and the skill wants it second.</td>
+</tr>
+<tr>
+<td>"I'm gonna be honest, this is a cold call, but it is a well-researched one."</td>
+<td>Own the cold call</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+<tr>
+<td>"Can I get 30 seconds to tell you why those 14 roles prompted me to call you specifically, then you can tell me whether or not it makes sense for us to speak?"</td>
+<td>Get permission to pitch</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim, trigger changed</td>
+</tr>
+<tr>
+<td><em>(wait for an answer)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"Appreciate it."</td>
+<td>If yes. Go to Stage 2 and start at "The reason I'm calling you is".</td>
+<td><span class="tag tag-new">New</span></td>
+</tr>
+<tr>
+<td>No line of its own.</td>
+<td>If no. Treat it as an objection. "Not interested" is answer 2 in Stage 3, "I'm busy" is answer 7.</td>
+<td><span class="tag tag-new">New</span> routing. 30MPC gives this opener no "no" branch.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="s-v2-stage-2-the-problem-proposition">
+<h2>Stage 2: the problem proposition</h2>
+<p>Three versions follow. Pick one before dialing and stay on it for the whole call.</p>
+<p>The default for Dana is A, feedback written from memory. Fourteen open sales roles tell us one thing for certain: a lot of interview loops are running, most of them with sales managers as interviewers, and each one ends in a scorecard somebody has to chase. The careers page says nothing about how many people applied, so B rests on a guess about volume. Nothing in the research points to fraud, so C would arrive with no context behind it. The proof also fits best on A, because the fact file files Toast under large tech with late feedback.</p>
+<p>Switch to B if Dana says her problem is the number of applicants or the phone screens. Use C only if she brings up fake candidates herself.</p>
+<h3>A. Feedback from memory (Interview Intelligence), the default</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"The reason I'm calling you is most of the heads of talent filling more than a dozen sales roles think it's ridiculous that they have to chase interviewers for feedback."</td>
+<td>Triggering problem</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim frame, <span class="tag tag-bh">BH</span> "Never chase down interviewer feedback", trigger from the request</td>
+</tr>
+<tr>
+<td>"The onsite was Thursday. On Monday the recruiter's still chasing scorecards, and what shows up is three lines written from memory."</td>
+<td>Triggering problem, the scene</td>
+<td><span class="tag tag-bh">BH</span> scene: feedback from memory</td>
+</tr>
+<tr>
+<td>"We help talent teams like Toast get scorecards back in 18 hours on average, by recording the interview and filling in the scorecard so the interviewer just clicks submit."</td>
+<td>One-sentence solution</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-bh">BH</span> Toast, Interview Intelligence</td>
+</tr>
+<tr>
+<td>"And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?"</td>
+<td>Interest-based ask</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+<tr>
+<td><em>(wait for an answer)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>B. Top of funnel (Screen)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"The reason I'm calling you is most of the heads of talent filling more than a dozen sales roles think it's ridiculous that they have to pass on people they never spoke to."</td>
+<td>Triggering problem</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim frame, trigger from the request</td>
+</tr>
+<tr>
+<td>"A recruiter can phone-screen about ten people a week for each role. Everyone else who applied never gets a conversation."</td>
+<td>Triggering problem, the scene</td>
+<td><span class="tag tag-bh">BH</span> scene: screen bottleneck</td>
+</tr>
+<tr>
+<td>"We helped Included Health run over 600 first screens in three months, with an AI interviewer that works at any hour and asks the questions the recruiter approved."</td>
+<td>One-sentence solution</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-bh">BH</span> Included Health, Screen</td>
+</tr>
+<tr>
+<td>"And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?"</td>
+<td>Interest-based ask</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+<tr>
+<td><em>(wait for an answer)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>If Dana's problem turns out to be the pile of applications and not the screens, swap in these two rows and keep the same ask. Inbound runs on Greenhouse. The fact file has no customer result for it, so the solution line carries none.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"A req that used to pull 200 applicants pulls over 500. Half the resumes read the same, and the recruiter reviews the first hundred."</td>
+<td>Triggering problem, the scene (Inbound swap)</td>
+<td><span class="tag tag-bh">BH</span> scene: application flood</td>
+</tr>
+<tr>
+<td>"We score every application against a rubric your team approves and flag the spam, so the recruiter picks from all of them and still decides who moves on."</td>
+<td>One-sentence solution (Inbound swap)</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-bh">BH</span> Inbound</td>
+</tr>
+</tbody>
+</table></div>
+<h3>C. The fake candidate (Fraud detection)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"The reason I'm calling you is most of the heads of talent hiring over video think it's ridiculous that they have to wonder whether the candidate is real."</td>
+<td>Triggering problem</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim frame</td>
+</tr>
+<tr>
+<td>"The candidate pauses before every answer while something off-screen feeds the lines. Or a different person shows up on day one."</td>
+<td>Triggering problem, the scene</td>
+<td><span class="tag tag-bh">BH</span> scene: the fake candidate</td>
+</tr>
+<tr>
+<td>"We flag fake applications, impersonation and deepfakes at every stage, and a person on your team reviews each flag, so you see it before the offer and not on day one."</td>
+<td>One-sentence solution</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-bh">BH</span> Fraud detection</td>
+</tr>
+<tr>
+<td>"And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?"</td>
+<td>Interest-based ask</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+<tr>
+<td><em>(wait for an answer)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"Since you're on Zoom, you'd get the identity, device and deepfake checks. Those only run on Zoom."</td>
+<td>Only if she asks how it works</td>
+<td><span class="tag tag-bh">BH</span> Fraud detection, Zoom-only signals</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fact file has no customer result for fraud, so C names none. If a number is wanted, the only usable one is "Gartner projects that one in four candidate profiles will be fake by 2028", and it has to keep the word "projects".</p>
+</section>
+<section id="s-v2-stage-3-objections">
+<h2>Stage 3: objections</h2>
+<p>Jump here from anywhere in the call. Each answer makes the three Miyagi moves in order: agree, ask a question with two plausible answers, sell a look.</p>
+<p>A yes to the look counts as interest. Go to the frame in Stage 4 if she has a few minutes, or straight to the two time slots in Stage 5 if she is rushed. If the either/or question brings back a real no, thank her, end the call and take her off the list. Five of these answers promise that no one will call again, and the promise has to be kept.</p>
+<h3>1. "We have no budget."</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"I hear ya. Nowadays, it's hard enough to keep your budget, let alone add something new."</td>
+<td>Agree</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+<tr>
+<td>"Just so no one calls you again, is it that you're out of budget for this fiscal year or you get put through the wringer every time you try to buy something?"</td>
+<td>Incentivize conversation</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+<tr>
+<td><em>(wait for an answer)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if budget ever frees up, the people that get it at least have a directional sense of what they'd want. Open to taking a look, so you at least know what's out there?"</td>
+<td>Sell the test drive</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2. "Not interested."</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"I hear ya. I called out of the blue, so there's no reason you would be."</td>
+<td>Agree</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, "I hear ya" verbatim</td>
+</tr>
+<tr>
+<td>"Just so no one calls you again, is it that scorecards already come back on time, or is it that this isn't a priority with 14 roles to fill?"</td>
+<td>Incentivize conversation</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim frame, trigger from the request</td>
+</tr>
+<tr>
+<td><em>(wait for an answer)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if feedback ever turns into a priority, the people that get it at least have a directional sense of what they'd want. Open to taking a look, so you at least know what's out there?"</td>
+<td>Sell the test drive</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim, problem changed</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3. "We already have a notetaker."</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Makes sense. If the notes are already getting taken, why add another tool."</td>
+<td>Agree</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-new">New</span> wording</td>
+</tr>
+<tr>
+<td>"Just so no one calls you again, is it that those notes already land in the scorecard, or is it that interviewers get a transcript and still write the scorecard themselves?"</td>
+<td>Incentivize conversation</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim frame, <span class="tag tag-bh">BH</span> notetaker facts</td>
+</tr>
+<tr>
+<td><em>(wait for an answer)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. A notetaker captures what was said in the meeting. We capture what the candidate said about the things you're assessing them on, and that fills in the scorecard. Open to taking a look at the two side by side, so you at least know what's out there?"</td>
+<td>Sell the test drive</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim frame, <span class="tag tag-bh">BH</span> notetaker quotation, adapted</td>
+</tr>
+<tr>
+<td>"Fair. They do sourcing and outreach, and we don't. Where we go further is the live guide for the interviewer and the fraud signals."</td>
+<td>Only if she names Metaview. Say it before the test drive.</td>
+<td><span class="tag tag-bh">BH</span> Metaview comparison</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4. "Just send me an email."</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Sure, happy to."</td>
+<td>Agree</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-new">New</span> wording</td>
+</tr>
+<tr>
+<td>"Just so I don't send you a brochure, is it the late scorecards you'd want to read about, or more the top of the funnel, the applications and phone screens?"</td>
+<td>Incentivize conversation</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-new">New</span> wording</td>
+</tr>
+<tr>
+<td><em>(wait for an answer)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"Got it, thanks. It'll be in your inbox within the hour. Look, you're probably not gonna buy this thing off an email. Open to holding 30 minutes for a look as well, and if the email doesn't earn it, you cancel?"</td>
+<td>Sell the test drive</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure and "Look, you're probably not gonna buy this thing" verbatim, <span class="tag tag-new">New</span> for the rest</td>
+</tr>
+</tbody>
+</table></div>
+<h3>5. "We're barely hiring right now."</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"I hear ya. If there aren't many interviews, there's not much to fix."</td>
+<td>Agree</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, "I hear ya" verbatim</td>
+</tr>
+<tr>
+<td>"Just so no one calls you again, is it that the sales roles on your careers page are old postings, or is it that sales is the one team still hiring?"</td>
+<td>Incentivize conversation</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim frame, trigger from the request</td>
+</tr>
+<tr>
+<td><em>(wait for an answer)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if hiring ever picks back up, the people that get it at least have a directional sense of what they'd want. And most customers are set up in less than a day, so there's no need to start early. Open to taking a look, so you at least know what's out there?"</td>
+<td>Sell the test drive</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim, problem changed, <span class="tag tag-bh">BH</span> setup time</td>
+</tr>
+</tbody>
+</table></div>
+<p>If she says sales is still hiring, skip the test drive line and go to the frame in Stage 4.</p>
+<h3>6. "AI in hiring makes legal nervous."</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"They should be. I'd be nervous too if software were deciding who gets hired."</td>
+<td>Agree</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-new">New</span> wording</td>
+</tr>
+<tr>
+<td>"Just so no one calls you again, is it that they worry about AI making the call on a candidate, or about candidates being recorded and where that data goes?"</td>
+<td>Incentivize conversation</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim frame, <span class="tag tag-new">New</span> for the two reasons</td>
+</tr>
+<tr>
+<td><em>(wait for an answer)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"Thanks, that helps. Nothing is auto-rejected on an AI score. A person on your team makes every call, and an outside firm audits it for bias every year."</td>
+<td>If it's the decision</td>
+<td><span class="tag tag-bh">BH</span> legal and AI facts</td>
+</tr>
+<tr>
+<td>"Thanks, that helps. Candidates are told up front and they can opt out. And your data never trains third-party models."</td>
+<td>If it's the recording or the data</td>
+<td><span class="tag tag-bh">BH</span> legal and AI facts</td>
+</tr>
+<tr>
+<td>"Look, I'm not gonna settle legal's questions on a cold call. Open to taking a look with [AE], so legal has something concrete to react to?"</td>
+<td>Sell the test drive</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-new">New</span> wording</td>
+</tr>
+<tr>
+<td>"SOC 2 Type II, and we're covered on GDPR and CCPA."</td>
+<td>Only if she asks about security or privacy</td>
+<td><span class="tag tag-bh">BH</span> legal and AI facts</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7. "I'm walking into a meeting."</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Go, I won't make you late."</td>
+<td>Agree</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-new">New</span> wording</td>
+</tr>
+<tr>
+<td>"Quick one before you do: is later today better for a two-minute call back, or tomorrow morning?"</td>
+<td>Incentivize conversation</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-new">New</span> wording</td>
+</tr>
+<tr>
+<td><em>(wait for an answer)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"Done, I'll call you then. It's about the 14 sales roles on your careers page. All I'm after is whether a look makes sense, and if it doesn't, you tell me and that's that."</td>
+<td>Sell the test drive</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-new">New</span> wording, trigger from the request</td>
+</tr>
+</tbody>
+</table></div>
+<p>Send the follow-up email as soon as she hangs up, so the name is familiar on the call back.</p>
+<h3>8. "How much is it?"</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Fair question. I'd want a number before I gave up 30 minutes too."</td>
+<td>Agree</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-new">New</span> wording</td>
+</tr>
+<tr>
+<td>"I'm gonna be honest, I don't have one to quote you. The interview piece is priced by company size, and the screening pieces by volume."</td>
+<td>Answer what can be answered</td>
+<td><span class="tag tag-bh">BH</span> pricing, "I'm gonna be honest" <span class="tag tag-30mpc">30MPC</span> verbatim</td>
+</tr>
+<tr>
+<td>"Just so I point you the right way, is it that you need a ballpark to see if it's even in range, or is there a budget cycle you'd be timing it against?"</td>
+<td>Incentivize conversation</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-new">New</span> wording</td>
+</tr>
+<tr>
+<td><em>(wait for an answer)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"Thanks, that helps. Look, you're probably not gonna buy this thing now. [AE] can put a real number on it for a company your size, and there's no extra fee for setup or training. Open to taking a look, so you at least know what's out there and what it costs?"</td>
+<td>Sell the test drive</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim frame, <span class="tag tag-bh">BH</span> pricing and setup</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="s-v2-stages-4-to-6-qualify-ask-and-lock">
+<h2>Stages 4 to 6: qualify, ask and lock</h2>
+<p>Dana has said yes to the interest-based ask, or yes to a look. From here she should be talking about 80% of the time. Write down her exact words, because Stage 5 repeats them back to her.</p>
+<h3>Stage 4: short discovery</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Thanks, Dana. Two or three quick questions, so I get clear on how feedback works today. If I believe we can help, I'll suggest a time with an account executive. If not, that's fine too. Does that sound fair?"</td>
+<td>Frame with an agreed ending</td>
+<td><span class="tag tag-occ">OCC</span> Part 1, set context and decision expectation, 15-second version</td>
+</tr>
+<tr>
+<td><em>(wait for a yes)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"Can you walk me through what's happening right now with scorecards after a sales interview?"</td>
+<td>Current state</td>
+<td><span class="tag tag-occ">OCC</span> Part 3, step 1</td>
+</tr>
+<tr>
+<td><em>(wait, and write down her words)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"How's that impacting those 14 sales roles?"</td>
+<td>Problem and consequence</td>
+<td><span class="tag tag-occ">OCC</span> Part 3, step 2, trigger from the request</td>
+</tr>
+<tr>
+<td><em>(wait, and write down her words)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"If you could wave a magic wand and fix this perfectly, what would that look like?"</td>
+<td>Future vision</td>
+<td><span class="tag tag-occ">OCC</span> Part 3, step 3</td>
+</tr>
+<tr>
+<td><em>(wait, and write down her words)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>If she is short on time, drop the third question. Never ask a fourth. On proposition B, the first question ends "with applicants before the first phone screen". On C, it ends "when an interviewer suspects a candidate isn't who they say they are".</p>
+<h3>Stage 5: recap and ask</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"So right now you're dealing with [her words for the problem], it's costing you [her words for the cost], and your goal is to [her words for the fix]. That gap is the reason we're talking, would you agree?"</td>
+<td>Recap in her words</td>
+<td><span class="tag tag-occ">OCC</span> Part 4, first line</td>
+</tr>
+<tr>
+<td><em>(wait for a yes)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"Based on what you've told me, here's how I'd use 30 minutes with [AE], one of our account executives."</td>
+<td>Bridge to the meeting</td>
+<td><span class="tag tag-occ">OCC</span> Part 5, opening line</td>
+</tr>
+<tr>
+<td>"You'd watch one interview go from the recording to a filled-in scorecard."</td>
+<td>The outcome of the meeting in one line</td>
+<td><span class="tag tag-occ">OCC</span> Part 5, step 1, <span class="tag tag-bh">BH</span> Interview Intelligence</td>
+</tr>
+<tr>
+<td>"You said [her first problem], so [AE] will show you how the scorecard gets written without the chasing. You mentioned [her second point], so they'll cover that too."</td>
+<td>Tie the agenda to her words</td>
+<td><span class="tag tag-occ">OCC</span> Part 5, step 2</td>
+</tr>
+<tr>
+<td>"Given what we've covered, do you feel a look like that is the right next step for you?"</td>
+<td>Commitment ask</td>
+<td><span class="tag tag-occ">OCC</span> Part 6</td>
+</tr>
+<tr>
+<td><em>(wait for an answer)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"Perfect. Let's get it on the calendar now. Would [slot 1] work, or is [slot 2] better?"</td>
+<td>If yes. Two time slots.</td>
+<td><span class="tag tag-occ">OCC</span> Part 6, yes branch, two slots in place of card or ACH</td>
+</tr>
+<tr>
+<td>"I get it. Usually when people pause here, it's one of three things, they're not fully convinced it will work, they're concerned about the investment, or they're not ready to make the change right now. Which is it for you?"</td>
+<td>If she hesitates</td>
+<td><span class="tag tag-occ">OCC</span> Part 6, hesitation line as written</td>
+</tr>
+<tr>
+<td><em>(wait for an answer)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"That's fair, and I can't prove it on a cold call. That's what the 30 minutes is for. You'd see it run on a real interview and judge it yourself. Open to taking a look on those terms?"</td>
+<td>She isn't convinced it will work</td>
+<td><span class="tag tag-30mpc">30MPC</span> sell the test drive, <span class="tag tag-new">New</span> wording</td>
+</tr>
+<tr>
+<td>"Makes sense. Nobody's asking for a decision or a dollar. It's 30 minutes, and you'd leave with a real number for a company your size. Open to taking a look, so you at least know what it costs?"</td>
+<td>She is worried about the investment</td>
+<td><span class="tag tag-30mpc">30MPC</span> sell the test drive, <span class="tag tag-bh">BH</span> pricing by company size</td>
+</tr>
+<tr>
+<td>"Understood. Look, you're probably not gonna buy this thing now. But the people that get it at least have a directional sense of what they'd want. Open to taking a look, so you at least know what's out there?"</td>
+<td>She isn't ready right now</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim, budget clause removed</td>
+</tr>
+</tbody>
+</table></div>
+<p>After any of the last three, a yes goes back to the two time slots.</p>
+<h3>Stage 6: lock it</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"I'm sending the invite now, while we're on the phone. Is [Dana's email] the right address?"</td>
+<td>Send the invite on the call. The invite is the deposit.</td>
+<td><span class="tag tag-occ">OCC</span> Part 8</td>
+</tr>
+<tr>
+<td><em>(send it, then wait)</em></td>
+<td>Pause</td>
+<td></td>
+</tr>
+<tr>
+<td>"It should be in your inbox. Can you accept it while I've got you?"</td>
+<td>Confirm it landed</td>
+<td><span class="tag tag-occ">OCC</span> Part 8, <span class="tag tag-new">New</span> wording</td>
+</tr>
+<tr>
+<td>"Is there anyone who should be in the room with you, like whoever runs recruiting operations?"</td>
+<td>Add the second buyer</td>
+<td><span class="tag tag-new">New</span>, <span class="tag tag-bh">BH</span> who gets called</td>
+</tr>
+<tr>
+<td>"Tomorrow I'll send you a short note with what you told me today, so [AE] walks in already knowing it."</td>
+<td>Follow-up inside 48 hours</td>
+<td><span class="tag tag-occ">OCC</span> Part 8</td>
+</tr>
+<tr>
+<td>"Thanks, Dana. [AE] will see you [day]."</td>
+<td>Close clean</td>
+<td><span class="tag tag-occ">OCC</span> Part 8</td>
+</tr>
+<tr>
+<td>"No problem, let's not force it. Can I call you [a day inside the next 48 hours] once you've looked at your calendar?"</td>
+<td>If she wants the meeting and no slot works</td>
+<td><span class="tag tag-occ">OCC</span> Part 8, not resolved and high intent</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="s-v2-gatekeeper-voicemail-and-email">
+<h2>Gatekeeper, voicemail and email</h2>
+<p>30MPC names the Gatekeeper Slideby and Double Tap Voicemails on its map and gives no script for either, so the gatekeeper lines and the voicemail's opening and closing are written fresh.</p>
+<h3>Gatekeeper</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Hi, I'm calling for Dana about the 14 sales roles on your careers page. It's Shahbaz from BrightHire. Is she free?"</td>
+<td>Context, then the name, then the ask</td>
+<td><span class="tag tag-new">New</span>, trigger from the request</td>
+</tr>
+<tr>
+<td>"No, it's a first call. It's about the sales hiring, and it'll take her two minutes."</td>
+<td>If asked whether she's expecting the call</td>
+<td><span class="tag tag-new">New</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Voicemail</h3>
+<p>The voicemail is proposition A without its ask. It points Dana to the email and asks for nothing, so it gives no number to call back. It runs 96 words, about 38 seconds.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to say</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Dana, I'm calling about the 14 sales roles on your careers page. It's Shahbaz from BrightHire."</td>
+<td>Context, then the name</td>
+<td><span class="tag tag-30mpc">30MPC</span> opener structure, trigger from the request</td>
+</tr>
+<tr>
+<td>"Most of the heads of talent filling more than a dozen sales roles think it's ridiculous that they have to chase interviewers for feedback. The onsite was Thursday, and on Monday the recruiter's still chasing scorecards."</td>
+<td>Triggering problem</td>
+<td><span class="tag tag-30mpc">30MPC</span> verbatim frame, <span class="tag tag-bh">BH</span> scene: feedback from memory</td>
+</tr>
+<tr>
+<td>"We help talent teams like Toast get scorecards back in 18 hours on average, by recording the interview and filling in the scorecard."</td>
+<td>One-sentence solution</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-bh">BH</span> Toast</td>
+</tr>
+<tr>
+<td>"No need to call me back. I'm sending you an email right now. The subject line is 14 open sales roles."</td>
+<td>Point to the email</td>
+<td><span class="tag tag-new">New</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Follow-up email</h3>
+<p>Send it right after the voicemail. The body is 65 words with the greeting and the sign-off, and 69 with the subject line.</p>
+<blockquote>
+<p>Subject: 14 open sales roles</p>
+<p>Dana,</p>
+<p>I left a voicemail about your 14 sales roles.</p>
+<p>The onsite was Thursday. On Monday the recruiter is still chasing interviewers for scorecards, and what arrives is three lines from memory.</p>
+<p>We help teams like Toast get scorecards back in 18 hours on average, by recording the interview and filling in the scorecard so the interviewer clicks submit.</p>
+<p>Open to learning more?</p>
+<p>Shahbaz
+BrightHire</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sentence</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"I left a voicemail about your 14 sales roles."</td>
+<td>Context</td>
+<td><span class="tag tag-30mpc">30MPC</span> opener structure, trigger from the request</td>
+</tr>
+<tr>
+<td>"The onsite was Thursday" to "from memory."</td>
+<td>Triggering problem</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-bh">BH</span> scene: feedback from memory</td>
+</tr>
+<tr>
+<td>"We help teams like Toast" to "clicks submit."</td>
+<td>One-sentence solution</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure, <span class="tag tag-bh">BH</span> Toast, Interview Intelligence</td>
+</tr>
+<tr>
+<td>"Open to learning more?"</td>
+<td>Interest-based ask</td>
+<td><span class="tag tag-30mpc">30MPC</span> structure</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="s-v2-skill-check-results">
+<h2>Skill check results</h2>
+<p>Talk time is counted at 150 words per minute.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+<th>What was found and fixed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. First sentence mentions the prospect</td>
+<td>Pass</td>
+<td>Opener 1 uses the fact file's Zoom line, which starts with her team. The file's customer line, "We work with the talent teams at Toast and OneTrust", was rejected while drafting because it says nothing about Dana. Opener 2, the gatekeeper line, the voicemail and the email all start with her careers page.</td>
+</tr>
+<tr>
+<td>2. A stranger could picture the problem</td>
+<td>Pass</td>
+<td>Each proposition has a scene row with people, a time and a thing going wrong: Thursday's onsite and Monday's chasing, ten phone screens a week, the candidate pausing before every answer. The feeling comes from 30MPC's "think it's ridiculous".</td>
+</tr>
+<tr>
+<td>3. Every objection answer agrees first</td>
+<td>Pass</td>
+<td>All eight open with an agreement, and so does the hesitation line ("I get it"). The price answer says "Fair question" before it gives any pricing facts.</td>
+</tr>
+<tr>
+<td>4. Every number and customer is in the fact file, with its caution</td>
+<td>Pass, with three wordings corrected while drafting</td>
+<td>"Under a day" became "18 hours on average", because the Toast figure is an average. "Anybody else's models" became "third-party models". "Your Greenhouse scorecard" became "the scorecard", because the file never says Interview Intelligence writes to Greenhouse. The setup line keeps "most customers". The 14 roles, Greenhouse and Zoom come from the request. One claim has no source anywhere: "most of the heads of talent think it's ridiculous" is 30MPC's frame, and the fact file cannot back it.</td>
+</tr>
+<tr>
+<td>5. Every line has a tag, and every <span class="tag tag-occ">OCC</span> line follows the override table</td>
+<td>Pass after one fix</td>
+<td>Every spoken row has a tag, and pause rows have none. The Stage 4 frame came out at 43 words, about 17 seconds, against the override table's 15-second version, and was cut to 39 words. From One Call Close: Part 1's rapport opener is not used. Part 2 is not used, and its only trace is proof placed in context and solution lines. Part 3 gives three questions, one per step. Part 4 gives the first line only. Part 5 gives steps 1 and 2 and no future pacing. Part 6 gives the yes branch with two slots and the hesitation line as written. Part 7 is not used. Part 8 is used.</td>
+</tr>
+<tr>
+<td>6. Talk time before the first question is under 45 seconds</td>
+<td>Pass on two readings, fail on a third</td>
+<td>Opener 1 reaches "Heard the name tossed around?" after 21 words, about 8 seconds. Opener 2 reaches its permission question after 34 words, about 14 seconds. The longest stretch the caller talks without a reply runs from "Ha! Guess I'm not as popular" through proposition A and its ask: 111 words, about 44 seconds. After Opener 2 the same stretch is 103 words, about 41 seconds. Counted another way the check fails: every word from hello through the interest-based ask is 137 words (55 seconds) on Opener 1 and 170 words (68 seconds) on Opener 2. That cannot be brought under 45 seconds without cutting 30MPC's verbatim lines, so it is left as is and raised below.</td>
+</tr>
+<tr>
+<td>Written outreach rule: email under 70 words</td>
+<td>Pass after a fix</td>
+<td>The email first counted 70 words with its greeting and sign-off. It was trimmed to 65, or 69 with the subject line.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="s-v2-to-look-up-and-skill-feedback">
+<h2>To look up and skill feedback</h2>
+<h3>To look up</h3>
+<ul>
+<li>A named customer on Greenhouse, and confirmation that Interview Intelligence fills Greenhouse scorecards. The fact file names a Workday customer and an Ashby customer and nobody on Greenhouse, so the "same ATS" opener could not be used for Dana.</li>
+<li>A customer result for Inbound. The file's only number is "up to 80%", and it does not say 80% of what.</li>
+<li>A customer result for fraud detection.</li>
+<li>Which product produced Overjet's 9% month-over-month rise in SDR hires. It is the one sales-hiring result in the file and would suit this call, but it can't be attached to a solution line without knowing.</li>
+<li>Which products produced OneTrust's 1,800 hours.</li>
+<li>What "My Notes" is in the notetaker quotation. If it is Zoom's own notes feature, that matters for a Zoom customer like Dana.</li>
+<li>A source for the scene numbers "200 applicants, now over 500" and "ten phone screens a week per role".</li>
+<li>The account executive's name, two real open slots, Dana's email address, and whether Shahbaz joins the meeting.</li>
+<li>Whether the SOC 2 report and the bias audit can be sent to a prospect's legal team before a contract.</li>
+<li>Any price range an SDR is allowed to say out loud.</li>
+<li>Whether Shahbaz can keep "no one calls you again", meaning whether there is a do-not-call list that other reps respect.</li>
+<li>How many applicants Dana's sales roles pull, and whether the roles are remote. The first decides between A and B, and the second makes C more or less relevant.</li>
+</ul>
+<h3>Skill feedback</h3>
+<ol>
+<li>Check 6 doesn't say what "the first question" is. Both 30MPC openers ask a question within 15 seconds, so read literally the check can't fail. Read as "everything up to the interest-based ask", it can't pass: the Tailored Permission opener is 67 words on its own once the name is added. The check needs a definition, such as "the problem proposition runs under 30 seconds" or "no caller stretch over 45 seconds without a question".</li>
+<li>The Tailored Permission opener asks for "30 seconds". 30MPC's own example proposition is 87 words, about 35 seconds at 150 words per minute. Proposition A is 101 words, about 40 seconds. The skill should set a word budget for the proposition, or say that "30 seconds" is a figure of speech.</li>
+<li>The Tailored Permission lines in the reference never say who is calling. The skill's rule is "the caller's name comes second", so a name line had to be inserted between two verbatim lines.</li>
+<li>The reference gives yes and no branches for Heard The Name only. Tailored Permission has no "no" branch, and the Heard The Name "yes" branch ends on "what'd you hear?" with no line to get from her answer to the proposition.</li>
+<li>The written outreach section contradicts itself on voicemail. The body is "triggering problem, one-sentence solution, interest-based ask", and then "a voicemail points to the email and asks for nothing". The voicemail here drops the ask.</li>
+<li>Three rules pull against each other on the solution line: one sentence, name a customer and a number, and "short sentences, one breath each". The solution lines here run 28 to 31 words, and 30MPC's example runs 26. The skill should say which rule gives way, or allow the proof as a second sentence.</li>
+<li>The verbatim frame "most of the [title] think it's ridiculous that they have to…" is a claim about what most peers think, and the skill also says never to invent a statistic. Either the skill should say the frame is exempt, or the fact file should carry a sourced line to stand behind it.</li>
+<li>"Just so no one calls you again" is a promise the caller may not be able to keep, and the skill says nothing about what happens when the either/or question gets a real no. It also doesn't fit three of the eight objections here (send an email, walking into a meeting, how much is it), so a different incentive had to be written for those.</li>
+<li>The override table says to use the hesitation line "as written", and it offers three reasons. The skill's rule for the second move is "a question with two plausible answers". The line also talks about "the investment" and "the change", which fits a purchase and sounds odd when the ask is a 30-minute meeting. Its comma-joined middle is also hard to say in one breath.</li>
+<li>The override table for Part 4 skips "how important is it to change today" and is silent on the line before it, "Why make the change now instead of waiting 6 months?". It was left out.</li>
+<li>The interest-based ask ends "when I'm not completely calling you out of the blue", which asks for a later conversation. Stage 4 then starts asking questions on the same call. The frame line covers the join, but the skill should say so, and should say whether Stage 4 can be skipped when the prospect offers a time straight away.</li>
+<li>The skill doesn't say where to go after a yes to a test drive: into Stage 4, or straight to the two slots. This script lets the caller choose by how rushed she sounds.</li>
+<li>There is no tag for facts about the prospect that come from the caller's research, such as the 14 roles or Greenhouse. This script writes "from the request" beside the tag.</li>
+<li>The fact file's customer context line, "We work with the talent teams at Toast and OneTrust", breaks two skill rules. It puts two customer names in one sentence, and as a first sentence it doesn't mention the prospect.</li>
+<li>The skill says every fact in a company file carries its source URL. The BrightHire file has none, so no caution could be checked beyond what the file itself states.</li>
+<li>The skill gives no way to choose the problem from the trigger. The fact file's "fits" column matches proof to company type and says nothing about which trigger suggests which problem. The default here was reasoned from what 14 open roles does and doesn't show.</li>
+<li>The fact file's Zoom context line says "last year". That is true for 16 more days.</li>
+<li>Check 5 says "every line has a tag" and doesn't say whether pause rows and routing rows count. They are untagged here.</li>
+<li>The rule that the prospect talks 80% of the time after showing interest is not in the check list, so nothing tests Stages 4 to 6 for length.</li>
+<li>The skill says to run the humanizer over emails "with the scripted lines protected as quotations". An email built from the problem proposition is nothing but scripted lines, so there was nothing left for the pass to edit.</li>
+<li>Stage 6 says "follow-up inside 48 hours" and nothing about a meeting booked more than 48 hours out, where a reminder the day before would do more for the show rate. It also doesn't say whether the caller names the account executive or stays on the meeting.</li>
+<li>This script carries adapted One Call Close lines, and the hesitation line is word for word. CLAUDE.md says that material must not be published, so this file should stay off any public page unless those rows are rewritten.</li>
+</ol>
 </section>
 </div>
     </div>
