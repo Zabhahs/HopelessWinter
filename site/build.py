@@ -1,8 +1,9 @@
-"""Build index.html from docs/brighthire-prep.md and site/cards.json.
+"""Build index.html from docs/brighthire-prep.md, scripts/v*.md and site/cards.json.
 
 Run from the repo root:  python3 site/build.py
 Needs:  pip install markdown
 """
+import html
 import json
 import pathlib
 import re
@@ -13,6 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "docs" / "brighthire-prep.md"
 TEMPLATE = ROOT / "site" / "template.html"
 CARDS = ROOT / "site" / "cards.json"
+SCRIPTS = ROOT / "scripts"
 OUT = ROOT / "index.html"
 
 # Which view each "## " section of the doc goes to. Anything unlisted goes to the guide.
@@ -24,7 +26,7 @@ SCRIPT = {
 }
 PRACTICE = {"Practice plan and interview talking points"}
 
-TAGS = {"30MPC": "30mpc", "OCC": "occ", "BH": "bh", "New": "new"}
+TAGS = {"30MPC": "30mpc", "OCC": "occ", "BH": "bh", "New": "new", "You": "you"}
 
 
 def slug(text):
@@ -55,6 +57,46 @@ def render(md_text, sec_id):
     return html
 
 
+def load_versions():
+    """One entry per scripts/v<N>-<originator>.md, in version order."""
+    found = []
+    for path in SCRIPTS.glob("v[0-9]*.md"):
+        found.append((int(re.match(r"v(\d+)", path.name).group(1)), path))
+    versions = []
+    for number, path in sorted(found):
+        text = path.read_text(encoding="utf-8").replace("\\[", "[").replace("\\]", "]")
+        parts = re.split(r"^## (.+)$", text, flags=re.M)
+        meta = {}
+        for key, value in re.findall(r"^\|\s*([A-Za-z][\w ]*?)\s*\|\s*(.+?)\s*\|\s*$", parts[0], flags=re.M):
+            meta[key] = value
+        vid = f"v{number}"
+        sections = []
+        for title, body in zip(parts[1::2], parts[2::2]):
+            title = title.strip()
+            sid = f"{vid}-{slug(title)}"
+            sections.append(f'<section id="s-{sid}">\n<h2>{html.escape(title)}</h2>\n{render(body, sid)}\n</section>')
+        versions.append({"id": vid, "file": path.name, "meta": meta, "sections": sections})
+    return versions
+
+
+def version_html(versions):
+    """The version picker and one hidden block per version."""
+    chips = ['<div class="filter versions" role="group" aria-label="Script version">',
+             '<span class="lbl">Version</span>']
+    blocks = []
+    for v in versions:
+        who = v["meta"].get("Originator", v["file"]).split(". ")[0].rstrip(".")
+        chips.append(f'<button class="chip vchip" data-version="{v["id"]}" aria-pressed="false">'
+                     f'<b>{v["id"].upper()}</b> {html.escape(who)}</button>')
+        rows = "".join(f"<div><dt>{html.escape(k)}</dt><dd>{html.escape(val)}</dd></div>"
+                       for k, val in v["meta"].items())
+        rows += f'<div><dt>File</dt><dd><code>scripts/{html.escape(v["file"])}</code></dd></div>'
+        blocks.append(f'<div class="version" data-version="{v["id"]}" hidden>\n<dl class="vmeta">{rows}</dl>\n'
+                      + "\n".join(v["sections"]) + "\n</div>")
+    chips.append("</div>")
+    return "\n".join(chips), "\n".join(blocks)
+
+
 def main():
     text = SRC.read_text(encoding="utf-8").replace("\\[", "[").replace("\\]", "]")
     parts = re.split(r"^## (.+)$", text, flags=re.M)
@@ -66,16 +108,22 @@ def main():
         inner = render(body, sid)
         views[view].append(f'<section id="s-{sid}">\n<h2>{title}</h2>\n{inner}\n</section>')
 
+    # The script view shows every version in scripts/. Without any, it falls back to the doc's own script sections.
+    versions = load_versions()
+    picker, blocks = version_html(versions) if versions else ("", "\n".join(views["script"]))
+
     cards = json.loads(CARDS.read_text(encoding="utf-8"))
     page = TEMPLATE.read_text(encoding="utf-8")
     page = page.replace("<!--GUIDE-->", "\n".join(views["guide"]))
-    page = page.replace("<!--SCRIPT-->", "\n".join(views["script"]))
+    page = page.replace("<!--VERSIONS-->", picker)
+    page = page.replace("<!--SCRIPT-->", blocks)
     page = page.replace("<!--PRACTICE-->", "\n".join(views["practice"]))
     page = page.replace("<!--CARDS-->", json.dumps(cards, ensure_ascii=False).replace("</", "<\\/"))
     OUT.write_text(page, encoding="utf-8")
     n = sum(len(d["cards"]) for d in cards["decks"])
     print(f"wrote {OUT.relative_to(ROOT)}: {len(page) // 1024} KB, {n} cards, "
-          + ", ".join(f"{k} {len(v)} sections" for k, v in views.items()))
+          + ", ".join(f"{k} {len(v)} sections" for k, v in views.items() if k != "script" or not versions)
+          + "".join(f", script {v['id']} {len(v['sections'])} sections" for v in versions))
 
 
 if __name__ == "__main__":

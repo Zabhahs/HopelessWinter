@@ -22,7 +22,9 @@ Use the `call-script` skill for any cold call script, talk track, objection resp
 
 ## The study page
 
-`index.html` is generated. Edit `docs/brighthire-prep.md` or `site/cards.json`, then run `python3 site/build.py` (needs `pip install markdown`). Do not edit `index.html` by hand.
+`index.html` is generated. Edit `docs/brighthire-prep.md`, `scripts/v*.md` or `site/cards.json`, then run `python3 site/build.py` (needs `pip install markdown`). Do not edit `index.html` by hand.
+
+The Call script tab is built from `scripts/`, one file per version. Never edit a reviewed version in place. Save a change as the next numbered file with its own header, as `scripts/README.md` describes.
 
 The page must stay silent: no audio, no video, nothing that plays or moves without a click.
 

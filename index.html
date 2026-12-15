@@ -25,6 +25,8 @@
   --t-bh-bg: #ecebfa;
   --t-new: #4d5868;
   --t-new-bg: #e8ebf0;
+  --t-you: #7a5200;
+  --t-you-bg: #f8ecd0;
   --good: #1c7046;
   --font-display: "Newsreader", Georgia, "Times New Roman", serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -36,7 +38,7 @@
     --bg: #12151b; --surface: #1a1f28; --ink: #e6e9ef; --muted: #99a3b2; --line: #2b323e;
     --accent: #a597ff; --accent-soft: #262346;
     --t-30mpc: #6fd3a0; --t-30mpc-bg: #17322a; --t-occ: #f09a94; --t-occ-bg: #3a2020;
-    --t-bh: #b3a8ff; --t-bh-bg: #262346; --t-new: #aab3c1; --t-new-bg: #2a303b; --good: #6fd3a0;
+    --t-bh: #b3a8ff; --t-bh-bg: #262346; --t-new: #aab3c1; --t-new-bg: #2a303b; --t-you: #e8c46e; --t-you-bg: #3a2f14; --good: #6fd3a0;
     color-scheme: dark;
   }
 }
@@ -44,7 +46,7 @@
   --bg: #12151b; --surface: #1a1f28; --ink: #e6e9ef; --muted: #99a3b2; --line: #2b323e;
   --accent: #a597ff; --accent-soft: #262346;
   --t-30mpc: #6fd3a0; --t-30mpc-bg: #17322a; --t-occ: #f09a94; --t-occ-bg: #3a2020;
-  --t-bh: #b3a8ff; --t-bh-bg: #262346; --t-new: #aab3c1; --t-new-bg: #2a303b; --good: #6fd3a0;
+  --t-bh: #b3a8ff; --t-bh-bg: #262346; --t-new: #aab3c1; --t-new-bg: #2a303b; --t-you: #e8c46e; --t-you-bg: #3a2f14; --good: #6fd3a0;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -93,6 +95,14 @@ td:first-child { min-width: 120px; }
 .tag-occ { color: var(--t-occ); background: var(--t-occ-bg); }
 .tag-bh { color: var(--t-bh); background: var(--t-bh-bg); }
 .tag-new { color: var(--t-new); background: var(--t-new-bg); }
+.tag-you { color: var(--t-you); background: var(--t-you-bg); }
+.filter.versions { margin-bottom: 12px; }
+.vchip b { font: 500 12px/1 var(--font-mono); margin-right: 4px; }
+.vmeta { margin: 0 0 28px; padding: 4px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+.vmeta > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.vmeta > div:first-child { border-top: 0; }
+.vmeta dt { color: var(--muted); }
+.vmeta dd { margin: 0; overflow-wrap: anywhere; }
 
 .filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 24px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
 .filter span.lbl { color: var(--muted); margin-right: 4px; }
@@ -103,7 +113,8 @@ td:first-child { min-width: 120px; }
 #script[data-filter="30mpc"] [data-tags~="30mpc"],
 #script[data-filter="occ"] [data-tags~="occ"],
 #script[data-filter="bh"] [data-tags~="bh"],
-#script[data-filter="new"] [data-tags~="new"] { opacity: 1; }
+#script[data-filter="new"] [data-tags~="new"],
+#script[data-filter="you"] [data-tags~="you"] { opacity: 1; }
 
 .drill { list-style: none; padding: 0 !important; }
 .drill li { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
@@ -720,15 +731,22 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     </div>
 
     <div class="view prose" id="script" role="tabpanel" aria-labelledby="tab-script" hidden>
+<div class="filter versions" role="group" aria-label="Script version">
+<span class="lbl">Version</span>
+<button class="chip vchip" data-version="v1" aria-pressed="false"><b>V1</b> Claude, written by hand</button>
+</div>
       <div class="filter" role="group" aria-label="Highlight lines by source">
         <span class="lbl">Highlight lines from</span>
         <button class="chip" data-filter="" aria-pressed="true">All sources</button>
         <button class="chip" data-filter="30mpc" aria-pressed="false"><span class="tag tag-30mpc">30MPC</span> 30 Minutes to President's Club</button>
         <button class="chip" data-filter="occ" aria-pressed="false"><span class="tag tag-occ">OCC</span> One Call Close</button>
         <button class="chip" data-filter="bh" aria-pressed="false"><span class="tag tag-bh">BH</span> BrightHire facts</button>
-        <button class="chip" data-filter="new" aria-pressed="false"><span class="tag tag-new">New</span> Written for this page</button>
+        <button class="chip" data-filter="new" aria-pressed="false"><span class="tag tag-new">New</span> Written for this script</button>
+        <button class="chip" data-filter="you" aria-pressed="false"><span class="tag tag-you">You</span> Your hand edits</button>
       </div>
-<section id="s-cold-call-script">
+<div class="version" data-version="v1" hidden>
+<dl class="vmeta"><div><dt>Version</dt><dd>v1</dd></div><div><dt>Originator</dt><dd>Claude, written by hand. The call-script skill did not exist yet.</dd></div><div><dt>Date</dt><dd>2026-12-15</dd></div><div><dt>Basis</dt><dd>The 30MPC article, the One Call Close pages and the BrightHire research</dd></div><div><dt>Status</dt><dd>Submitted for review</dd></div><div><dt>File</dt><dd><code>scripts/v1-claude-by-hand.md</code></dd></div></dl>
+<section id="s-v1-cold-call-script">
 <h2>Cold call script</h2>
 <p>The call has six stages. 30MPC supplies the first three, which are the ones Ian's mock call will test hardest. One Call Close supplies the stretch between "sure, tell me more" and a booked meeting, which the 30MPC article leaves open.</p>
 <div class="table-wrap"><table>
@@ -934,7 +952,7 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
 <p>30MPC warns that buzzwords trigger "every telemarketer alarm". BrightHire's own site uses several that should stay off the call: "AI-native hiring platform", "category-leading interview intelligence", "system of action". Say what the product does to the scorecard, the screen or the applicant pile.</p>
 <p>One Call Close's Authority Anchor ("We're the #1 [category] in the [niche] space") is left out for the same reason. Its proof element survives as the customer names in the opener.</p>
 </section>
-<section id="s-objections-the-mr-miyagi-method">
+<section id="s-v1-objections-the-mr-miyagi-method">
 <h2>Objections: the Mr. Miyagi method</h2>
 <p>Every objection gets the same three moves from 30MPC: agree with it, get them talking, then sell a look instead of the product. The premise is that most objections on a cold call are "reactions to the interruption itself", so you handle the reaction first.</p>
 <div class="table-wrap"><table>
@@ -1016,7 +1034,7 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
 <li>One Call Close teaches challenge questions such as "When has life not been busy for you?". On a cold call these come across as fighting the objection. Use Miyagi first, every time.</li>
 </ul>
 </section>
-<section id="s-after-they-show-interest-qualify-and-book">
+<section id="s-v1-after-they-show-interest-qualify-and-book">
 <h2>After they show interest: qualify and book</h2>
 <p>Once the prospect says "sure" or "what is it?", the 30MPC article only says to "shoot your shot on booking the meeting". One Call Close fills that gap. Its parts are shrunk to fit a cold call, where the close is a calendar invite and the whole stretch takes about three minutes.</p>
 <h3>Stage 4: short discovery</h3>
@@ -1159,7 +1177,7 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
 </tbody>
 </table></div>
 </section>
-<section id="s-gatekeepers-and-voicemails">
+<section id="s-v1-gatekeepers-and-voicemails">
 <h2>Gatekeepers and voicemails</h2>
 <p>The 30MPC framework map names three tools here: the Gatekeeper Slideby, Double Tap Voicemails and follow-up email templates. The article you shared does not spell them out, so the lines below are <span class="tag tag-new">New</span>, written in the same spirit. If Ian asks about them, say you know the names from the map and ask how his team runs them.</p>
 <h3>Gatekeeper</h3>
@@ -1187,6 +1205,7 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
 <h3>The numbers Ian's team will watch</h3>
 <p>The third part of the 30MPC map is called "How to be a machine". It names connect rates, set rates and show rates, and a target of 40 dials in an hour. Use those terms in the interview. Stage 6 of the script, the invite sent while on the phone, exists to protect the show rate.</p>
 </section>
+</div>
     </div>
 
     <div class="view" id="cards" role="tabpanel" aria-labelledby="tab-cards" hidden>
@@ -1343,13 +1362,27 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
 
   /* Views and section list */
   var wrap = $('wrap'), toc = $('toc');
-  function show(view) {
+  var versions = [].slice.call(document.querySelectorAll('#script .version'));
+  function setVersion(want) {
+    if (!versions.length) return;
+    var ids = versions.map(function (d) { return d.dataset.version; });
+    if (ids.indexOf(want) < 0) want = ids[ids.length - 1];
+    versions.forEach(function (d) { d.hidden = d.dataset.version !== want; });
+    document.querySelectorAll('.vchip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.version === want ? 'true' : 'false'); });
+    if (state.version !== want) { state.version = want; save(); }
+  }
+  document.querySelectorAll('.vchip').forEach(function (c) {
+    c.addEventListener('click', function () { location.hash = 'script/' + c.dataset.version; });
+  });
+  function show(route) {
+    var bits = (route || '').split('/'), view = bits[0];
     if (VIEWS.indexOf(view) < 0) view = 'guide';
+    if (view === 'script') setVersion(bits[1] || state.version);
     VIEWS.forEach(function (v) {
       $(v).hidden = v !== view;
       $('tab-' + v).setAttribute('aria-selected', v === view ? 'true' : 'false');
     });
-    var heads = $(view).querySelectorAll('.prose section > h2, section > h2');
+    var heads = [].filter.call($(view).querySelectorAll('section > h2'), function (h) { return !h.closest('.version[hidden]'); });
     toc.innerHTML = '';
     wrap.classList.toggle('no-toc', view === 'cards' || heads.length < 2);
     if (heads.length >= 2 && view !== 'cards') {
@@ -1364,7 +1397,9 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     window.scrollTo(0, 0);
   }
   document.querySelectorAll('.tab').forEach(function (t) {
-    t.addEventListener('click', function () { location.hash = t.dataset.view; });
+    t.addEventListener('click', function () {
+      location.hash = t.dataset.view === 'script' && state.version ? 'script/' + state.version : t.dataset.view;
+    });
   });
   window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
 
@@ -1378,9 +1413,9 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     });
     if (tags.length && !(el.tagName === 'P' && el.closest('blockquote, li, td'))) el.setAttribute('data-tags', tags.join(' '));
   });
-  script.querySelectorAll('.chip').forEach(function (c) {
+  script.querySelectorAll('.chip[data-filter]').forEach(function (c) {
     c.addEventListener('click', function () {
-      script.querySelectorAll('.chip').forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
+      script.querySelectorAll('.chip[data-filter]').forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
       if (c.dataset.filter) script.setAttribute('data-filter', c.dataset.filter); else script.removeAttribute('data-filter');
     });
   });
