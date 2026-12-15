@@ -77,8 +77,64 @@ def load_versions():
             title = title.strip()
             sid = f"{vid}-{slug(title)}"
             sections.append(f'<section id="s-{sid}">\n<h2>{html.escape(title)}</h2>\n{render(body, sid)}\n</section>')
-        versions.append({"id": vid, "file": path.name, "meta": meta, "sections": sections})
+        flow_path = path.with_suffix(".flow.json")
+        flow = load_flow(flow_path, text) if flow_path.exists() else None
+        versions.append({"id": vid, "file": path.name, "meta": meta, "sections": sections, "flow": flow})
     return versions
+
+
+QUOTED = re.compile(r'"([^"\n]+)"')
+TAG_RE = re.compile(r"\[(" + "|".join(TAGS) + r")\]")
+
+
+def load_flow(path, script_text):
+    """Read scripts/<version>.flow.json and fill in each line from the script itself.
+
+    A flow holds the routing for the Live call tab. Its "say" entries are the start of a
+    spoken line (or the whole line). The full wording and the source tags are taken from the
+    script file, so a flow cannot drift from the version it belongs to. A line that is not
+    in the script stops the build.
+    """
+    flow = json.loads(path.read_text(encoding="utf-8"))
+    spoken = []
+    for raw in script_text.splitlines():
+        tags = list(dict.fromkeys(TAG_RE.findall(raw)))
+        spoken += [(m.group(1), tags) for m in QUOTED.finditer(raw)]
+    problems = []
+
+    def find(key):
+        hits = [s for s in spoken if s[0] == key] or [s for s in spoken if s[0].startswith(key)]
+        texts = {s[0] for s in hits}
+        if len(texts) != 1:
+            problems.append(f'{"no line" if not texts else f"{len(texts)} different lines"} for "{key}"')
+            return key, []
+        # The same line can appear twice. Prefer a copy that carries tags.
+        return max(hits, key=lambda s: len(s[1]))
+
+    for nid, node in flow["nodes"].items():
+        lines = []
+        for entry in node.get("say", []):
+            entry = {"line": entry} if isinstance(entry, str) else entry
+            text, tags = find(entry["line"])
+            line = {"t": text, "tags": entry.get("tags") or tags or node.get("tags", [])}
+            if entry.get("cue"):
+                line["cue"] = entry["cue"]
+            lines.append(line)
+        node["say"] = lines
+        node.pop("tags", None)
+        for opt in node.get("options", []):
+            if opt["goto"] not in flow["nodes"]:
+                problems.append(f'{nid}: option "{opt["label"]}" goes to unknown step "{opt["goto"]}"')
+        if node.get("stage") not in flow["stages"]:
+            problems.append(f'{nid}: stage "{node.get("stage")}" is not in the stages list')
+    for obj in flow.get("objections", []):
+        if obj["goto"] not in flow["nodes"]:
+            problems.append(f'objection "{obj["label"]}" goes to unknown step "{obj["goto"]}"')
+    if flow["start"] not in flow["nodes"]:
+        problems.append(f'start step "{flow["start"]}" does not exist')
+    if problems:
+        raise SystemExit(f"{path.name}:\n  " + "\n  ".join(problems))
+    return flow
 
 
 def version_html(versions):
@@ -123,11 +179,15 @@ def main():
     page = page.replace("<!--SCRIPT-->", blocks)
     page = page.replace("<!--PRACTICE-->", "\n".join(views["practice"]))
     page = page.replace("<!--CARDS-->", json.dumps(cards, ensure_ascii=False).replace("</", "<\\/"))
+    flows = {v["id"]: v["flow"] for v in versions if v["flow"]}
+    page = page.replace("<!--FLOWS-->", json.dumps(flows, ensure_ascii=False).replace("</", "<\\/"))
     OUT.write_text(page, encoding="utf-8")
     n = sum(len(d["cards"]) for d in cards["decks"])
     print(f"wrote {OUT.relative_to(ROOT)}: {len(page) // 1024} KB, {n} cards, "
           + ", ".join(f"{k} {len(v)} sections" for k, v in views.items() if k != "script" or not versions)
-          + "".join(f", script {v['id']} {len(v['sections'])} sections" for v in versions))
+          + "".join(f", script {v['id']} {len(v['sections'])} sections"
+                    + (f" and {len(v['flow']['nodes'])} live steps" if v["flow"] else " (no live flow)")
+                    for v in versions))
 
 
 if __name__ == "__main__":

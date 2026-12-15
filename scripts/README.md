@@ -46,6 +46,23 @@ When you change a line, change its tag to `[You]`. Then the next version shows w
 3. Set the old version's status to Retired once the new one is approved.
 4. To have the skill produce the next version, ask for a `call-script` run and name the version it should start from and the notes it should apply.
 
+## Live call flows
+
+A version can have a flow file beside it, named the same with `.flow.json` in place of `.md`. The Live call tab reads it to show one step at a time, with a button for each thing the prospect might say.
+
+A flow holds routing only. Each step lists the lines to say by their opening words, and the build copies the full wording and the source tags from the script file. If a line in the flow is not in the script, the build stops and names it. So when you reword a line in a new version, copy the flow file from the version you started from, run the build, and fix the lines it names.
+
+| Field | What it holds |
+| --- | --- |
+| `stages` | The stage names shown across the top of the Live call tab, in order |
+| `start` | The step a new call opens on |
+| `objections` | The buttons that are always on screen, each pointing at a step |
+| `nodes` | The steps. Each has a `stage`, a `title`, the lines to `say`, an optional `note`, and `options` that each name the next step |
+
+A `say` entry can also be an object with a `cue`, such as "Only if she asks how it works". A step with `"end": true` finishes the call.
+
+A version with no flow file still shows in the Call script tab. The Live call tab says it has no flow yet.
+
 ## On the study page
 
-The Call script tab of the study page (`index.html`) shows every version in this folder, with a button per version. Run `python3 site/build.py` after adding or changing a file here. The page opens on the newest version, then remembers the one you picked last. `#script/v1` in the address goes straight to a version.
+The Call script tab of the study page (`index.html`) shows every version in this folder, with a button per version. The Live call tab runs the same version as a decision tree. Run `python3 site/build.py` after adding or changing a file here. The page opens on the newest version, then remembers the one you picked last. `#script/v1` or `#live/v1` in the address goes straight to a version.

@@ -26,6 +26,10 @@ Use the `call-script` skill for any cold call script, talk track, objection resp
 
 The Call script tab is built from `scripts/`, one file per version. Never edit a reviewed version in place. Save a change as the next numbered file with its own header, as `scripts/README.md` describes.
 
+The Live call tab is built from the `.flow.json` file beside each version. A flow holds routing only. The build takes each line's wording and tags from the script, and stops if a flow names a line the script does not have. Never write script wording into a flow file.
+
+Live assist is a stub. The panel at the foot of the Live call tab and the `LiveAssist` object in `site/template.html` mark where conversation prediction and tone analysis will go. Nothing calls them. Do not build either without being asked.
+
 The page must stay silent: no audio, no video, nothing that plays or moves without a click.
 
 ## Private material
