@@ -147,8 +147,9 @@ def version_html(versions):
         who = re.sub(r"^v\d+-?", "", v["file"][:-3]).replace("-", " ").capitalize() or v["id"]
         who = re.sub(r"\b30mpc\b", "30MPC", who, flags=re.I)
         full = html.escape(v["meta"].get("Originator", who), quote=True)
+        latest = " · study this one" if v is versions[-1] and len(versions) > 1 else ""
         chips.append(f'<button class="chip vchip" data-version="{v["id"]}" aria-pressed="false" title="{full}">'
-                     f'<b>{v["id"].upper()}</b> {html.escape(who)}</button>')
+                     f'<b>{v["id"].upper()}</b> {html.escape(who)}{latest}</button>')
         rows = "".join(f"<div><dt>{html.escape(k)}</dt><dd>{html.escape(val)}</dd></div>"
                        for k, val in v["meta"].items())
         rows += f'<div><dt>File</dt><dd><code>scripts/{html.escape(v["file"])}</code></dd></div>'

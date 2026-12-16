@@ -305,6 +305,11 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
   /* Views and section list */
   var wrap = $('wrap'), toc = $('toc');
   var versions = [].slice.call(document.querySelectorAll('#script .version'));
+  /* A version this browser has not seen before becomes the selected one. */
+  (function () {
+    var last = versions.length ? versions[versions.length - 1].dataset.version : '';
+    if (last && state.newest !== last) { state.newest = last; state.version = last; save(); }
+  })();
   function setVersion(want) {
     if (!versions.length) return;
     var ids = versions.map(function (d) { return d.dataset.version; });

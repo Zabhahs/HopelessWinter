@@ -759,7 +759,7 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
 <span class="lbl">Version</span>
 <button class="chip vchip" data-version="v1" aria-pressed="false" title="Claude, written by hand. The call-script skill did not exist yet."><b>V1</b> Claude by hand</button>
 <button class="chip vchip" data-version="v2" aria-pressed="false" title="call-script skill v1.0.0, run by a fresh Claude agent that had not seen v1"><b>V2</b> Call script skill</button>
-<button class="chip vchip" data-version="v3" aria-pressed="false" title="30MPC audit. Version 2, corrected by Claude from the findings of four auditors."><b>V3</b> 30MPC audit</button>
+<button class="chip vchip" data-version="v3" aria-pressed="false" title="30MPC audit. Version 2, corrected by Claude from the findings of four auditors."><b>V3</b> 30MPC audit · study this one</button>
 </div>
       <div class="filter" role="group" aria-label="Highlight lines by source">
         <span class="lbl">Highlight lines from</span>
@@ -3175,7 +3175,7 @@ BrightHire</p>
 <span class="lbl">Version</span>
 <button class="chip vchip" data-version="v1" aria-pressed="false" title="Claude, written by hand. The call-script skill did not exist yet."><b>V1</b> Claude by hand</button>
 <button class="chip vchip" data-version="v2" aria-pressed="false" title="call-script skill v1.0.0, run by a fresh Claude agent that had not seen v1"><b>V2</b> Call script skill</button>
-<button class="chip vchip" data-version="v3" aria-pressed="false" title="30MPC audit. Version 2, corrected by Claude from the findings of four auditors."><b>V3</b> 30MPC audit</button>
+<button class="chip vchip" data-version="v3" aria-pressed="false" title="30MPC audit. Version 2, corrected by Claude from the findings of four auditors."><b>V3</b> 30MPC audit · study this one</button>
 </div>
         <div class="empty" id="live-none" hidden>This version has no live flow yet. Add a <code>.flow.json</code> file beside it in <code>scripts/</code> and rebuild. The Call script tab still shows the full text.</div>
         <div id="live-body">
@@ -3394,6 +3394,11 @@ BrightHire</p>
   /* Views and section list */
   var wrap = $('wrap'), toc = $('toc');
   var versions = [].slice.call(document.querySelectorAll('#script .version'));
+  /* A version this browser has not seen before becomes the selected one. */
+  (function () {
+    var last = versions.length ? versions[versions.length - 1].dataset.version : '';
+    if (last && state.newest !== last) { state.newest = last; state.version = last; save(); }
+  })();
   function setVersion(want) {
     if (!versions.length) return;
     var ids = versions.map(function (d) { return d.dataset.version; });
