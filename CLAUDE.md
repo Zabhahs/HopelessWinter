@@ -23,7 +23,7 @@ Use the `call-script` skill for any cold call script, talk track, objection resp
 
 ## The study page
 
-`index.html` is generated. Edit `docs/brighthire-prep.md`, `scripts/v*.md` or `site/cards.json`, then run `python3 site/build.py` (needs `pip install markdown`). Do not edit `index.html` by hand.
+`index.html` is generated. Edit `docs/brighthire-prep.md`, `docs/products.md` (the Products tab), `scripts/v*.md` or `site/cards.json`, then run `python3 site/build.py` (needs `pip install markdown`). Do not edit `index.html` by hand.
 
 A card in `site/cards.json` is a flip card unless it carries one of four fields: `match` (pairs), `order` (items in sequence), `choice` (options and the index of the answer) or `cloze` (a line with `{{blanks}}` and optional `extra` words). The activity must agree with the card's `a`, and wrong options come from other cards, never from invented facts.
 
