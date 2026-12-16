@@ -10,8 +10,11 @@ Each file in this folder is one version of the BrightHire cold call script. A ve
 | --- | --- |
 | `v1-claude-by-hand.md` | Claude, written by hand before the `call-script` skill existed |
 | `v2-call-script-skill.md` | The `call-script` skill, run fresh from its own reference files |
+| `v3-30mpc-audit.md` | Version 2, corrected after an audit against the 30MPC article |
 
-The next file would be `v3-shahbaz-from-v2.md`, or whichever version it starts from.
+The next file would be `v4-shahbaz-from-v3.md`, or whichever version it starts from.
+
+Versions 1 and 2 carry an Audit row in their headers. It says where each one broke the framework. Their wording was left alone so the three can be compared. `docs/30mpc-audit.md` has the full findings.
 
 ## Header
 
@@ -19,11 +22,12 @@ Every file opens with the same table:
 
 | Field | What goes in it |
 | --- | --- |
-| Version | `v3` |
+| Version | `v4` |
 | Originator | Who wrote this version: a person, the skill, or Claude by hand |
 | Date | The day it was written |
 | Basis | The version it started from, and the sources it used |
 | Status | Submitted for review, In revision, Approved or Retired |
+| Audit | Optional. The result of a check against the framework, with a pointer to the report |
 
 ## Source tags
 

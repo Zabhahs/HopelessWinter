@@ -7,6 +7,7 @@
 | Date | 2026-12-15 |
 | Basis | Skill instructions plus its three reference files only |
 | Status | Submitted for review |
+| Audit | Did not pass the 30MPC audit of 2026-12-16. Its verbatim lines are exact, but it pitches after "yes, I've heard of you", puts discovery before the meeting ask, sells product in the notetaker answer and trades a busy prospect for a call back. Wording left as written. Version 3 is the corrected script, and docs/30mpc-audit.md has the findings. |
 
 Shahbaz, a sales development rep at BrightHire, is calling Dana, Head of Talent at a 2,000-person software company that uses Greenhouse and runs interviews on Zoom. Her careers page lists 14 open sales roles. The call is for one thing, a 30-minute meeting with an account executive, and it pitches one problem.
 

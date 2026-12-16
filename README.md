@@ -7,9 +7,10 @@ AI driven copy.
 | Path | What it is |
 |---|---|
 | `index.html` | The BrightHire SDR prep page: study guide, source-tagged call script, flashcards and a practice checklist. Download it and open it in a browser. It has no sound and needs no server. |
-| `docs/brighthire-prep.md` | The same guide and script as Markdown. The page is built from this file. |
+| `docs/brighthire-prep.md` | The study guide and practice plan as Markdown. The page's Study guide and Practice tabs are built from this file. |
+| `docs/30mpc-audit.md` | The audit of the skill, the scripts and the study materials against the 30MPC article: what failed, what changed and what is left open. |
 | `scripts/` | One file per version of the cold call script, each with a header naming who wrote it, and a `.flow.json` beside it for the Live call tab. `scripts/README.md` has the rules. |
-| `site/` | `cards.json` holds the 82 flashcards. `template.html` and `build.py` produce `index.html`. |
+| `site/` | `cards.json` holds the 113 flashcards. `template.html` and `build.py` produce `index.html`. |
 | `research/` | Raw notes from brighthire.com and outside sources, with a URL for every fact. |
 | `.claude/skills/call-script/` | A skill that writes cold call scripts and outreach copy. It uses the 30MPC framework first, One Call Close second, and a company fact file for content. |
 | `.claude/skills/humanizer/` | A writing-pass skill for documents: blader/humanizer v5 merged with Wikipedia's "Signs of AI writing" and the StoryScope paper. |

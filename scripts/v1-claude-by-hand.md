@@ -7,6 +7,7 @@
 | Date | 2026-12-15 |
 | Basis | The 30MPC article, the One Call Close pages and the BrightHire research |
 | Status | Submitted for review |
+| Audit | Did not pass the 30MPC audit of 2026-12-16. It pitches after "yes, I've heard of you", sells features in the third Miyagi move, answers a busy prospect without the three moves, and misquotes the article in places. Wording left as written. Version 3 is the corrected script, and docs/30mpc-audit.md has the findings. |
 
 ## Cold call script
 

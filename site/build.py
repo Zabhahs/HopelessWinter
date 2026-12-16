@@ -145,6 +145,7 @@ def version_html(versions):
     for v in versions:
         # Short label from the file name: v2-call-script-skill.md -> "Call script skill".
         who = re.sub(r"^v\d+-?", "", v["file"][:-3]).replace("-", " ").capitalize() or v["id"]
+        who = re.sub(r"\b30mpc\b", "30MPC", who, flags=re.I)
         full = html.escape(v["meta"].get("Originator", who), quote=True)
         chips.append(f'<button class="chip vchip" data-version="{v["id"]}" aria-pressed="false" title="{full}">'
                      f'<b>{v["id"].upper()}</b> {html.escape(who)}</button>')
