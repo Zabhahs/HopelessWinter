@@ -24,6 +24,8 @@ Use the `call-script` skill for any cold call script, talk track, objection resp
 
 `index.html` is generated. Edit `docs/brighthire-prep.md`, `scripts/v*.md` or `site/cards.json`, then run `python3 site/build.py` (needs `pip install markdown`). Do not edit `index.html` by hand.
 
+A card in `site/cards.json` is a flip card unless it carries one of four fields: `match` (pairs), `order` (items in sequence), `choice` (options and the index of the answer) or `cloze` (a line with `{{blanks}}` and optional `extra` words). The activity must agree with the card's `a`, and wrong options come from other cards, never from invented facts.
+
 The Call script tab is built from `scripts/`, one file per version. Never edit a reviewed version in place. Save a change as the next numbered file with its own header, as `scripts/README.md` describes.
 
 The Live call tab is built from the `.flow.json` file beside each version. A flow holds routing only. The build takes each line's wording and tags from the script, and stops if a flow names a line the script does not have. Never write script wording into a flow file.

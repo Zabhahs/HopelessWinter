@@ -28,6 +28,7 @@
   --t-you: #7a5200;
   --t-you-bg: #f8ecd0;
   --good: #1c7046;
+  --bad: #b3261e;
   --font-display: "Newsreader", Georgia, "Times New Roman", serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -38,7 +39,7 @@
     --bg: #12151b; --surface: #1a1f28; --ink: #e6e9ef; --muted: #99a3b2; --line: #2b323e;
     --accent: #a597ff; --accent-soft: #262346;
     --t-30mpc: #6fd3a0; --t-30mpc-bg: #17322a; --t-occ: #f09a94; --t-occ-bg: #3a2020;
-    --t-bh: #b3a8ff; --t-bh-bg: #262346; --t-new: #aab3c1; --t-new-bg: #2a303b; --t-you: #e8c46e; --t-you-bg: #3a2f14; --good: #6fd3a0;
+    --t-bh: #b3a8ff; --t-bh-bg: #262346; --t-new: #aab3c1; --t-new-bg: #2a303b; --t-you: #e8c46e; --t-you-bg: #3a2f14; --good: #6fd3a0; --bad: #ff9d94;
     color-scheme: dark;
   }
 }
@@ -46,7 +47,7 @@
   --bg: #12151b; --surface: #1a1f28; --ink: #e6e9ef; --muted: #99a3b2; --line: #2b323e;
   --accent: #a597ff; --accent-soft: #262346;
   --t-30mpc: #6fd3a0; --t-30mpc-bg: #17322a; --t-occ: #f09a94; --t-occ-bg: #3a2020;
-  --t-bh: #b3a8ff; --t-bh-bg: #262346; --t-new: #aab3c1; --t-new-bg: #2a303b; --t-you: #e8c46e; --t-you-bg: #3a2f14; --good: #6fd3a0;
+  --t-bh: #b3a8ff; --t-bh-bg: #262346; --t-new: #aab3c1; --t-new-bg: #2a303b; --t-you: #e8c46e; --t-you-bg: #3a2f14; --good: #6fd3a0; --bad: #ff9d94;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -180,6 +181,28 @@ td:first-child { min-width: 120px; }
 .card .a ul, .card .a ol { margin: 6px 0 0; padding-left: 22px; }
 .card .a li { margin-bottom: 6px; }
 .card .hint { margin-top: auto; padding-top: 18px; font-size: 13px; color: var(--muted); }
+/* Activity cards: match, put in order, pick one, fill the blanks. */
+.card.act:hover { border-color: var(--line); }
+.act .q { font: 500 21px/1.3 var(--font-display); margin: 0 0 6px; }
+.act .how { font-size: 13.5px; color: var(--muted); margin: 0 0 16px; }
+.act .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+.act .col, .act .stack { display: grid; gap: 8px; align-content: start; }
+.pick { display: flex; gap: 10px; align-items: baseline; width: 100%; text-align: left; font-size: 15.5px; line-height: 1.4; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); overflow-wrap: anywhere; }
+.pick:hover:not(:disabled) { border-color: var(--muted); }
+.pick[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.pick.done { border-color: var(--good); color: var(--good); }
+.pick.wrong { border-color: var(--bad); color: var(--bad); }
+.pick .n { font: 500 12px/1 var(--font-mono); }
+.act .cloze { font-size: 19px; line-height: 1.8; margin: 0 0 16px; }
+.act .blank { display: inline-block; min-width: 64px; border-bottom: 2px solid var(--line); text-align: center; color: var(--good); padding: 0 6px; }
+.act .blank.now { border-color: var(--accent); background: var(--accent-soft); }
+.act .bank { display: flex; flex-wrap: wrap; gap: 8px; }
+.act .bank .pick { width: auto; }
+.act .state { font-size: 14px; color: var(--muted); margin: 16px 0 0; min-height: 20px; }
+.act .state.ok { color: var(--good); }
+.act .act-row { display: flex; gap: 8px; margin-top: 12px; }
+.act .a { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+@media (max-width: 520px) { .act .cols { gap: 8px; } .pick { font-size: 14px; padding: 8px 9px; } }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .row .grow { flex: 1; }
 .btn { border: 1px solid var(--line); background: var(--surface); padding: 9px 16px; border-radius: 8px; font-weight: 500; }
@@ -286,11 +309,12 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     <div class="view" id="cards" role="tabpanel" aria-labelledby="tab-cards" hidden>
       <div class="cards">
         <h2>Flashcards</h2>
-        <p class="sub">Click the card to turn it over, then mark whether you had it. Progress is saved in this browser.</p>
+        <p class="sub">Some cards turn over on a click. Others ask you to match, put in order, pick one or fill the blanks. Then mark whether you had it. Progress is saved in this browser.</p>
         <div class="decks" id="decks" role="group" aria-label="Decks"></div>
         <div class="meter" aria-hidden="true"><i id="meter"></i></div>
         <div class="status"><span id="pos"></span><span id="got"></span></div>
         <button class="card" id="card" aria-live="polite"></button>
+        <div class="card act" id="act" aria-live="polite" hidden></div>
         <div class="empty" id="empty" hidden>You have marked every card in this deck as known. Untick the filter below, or reset the deck, to go through it again.</div>
         <div class="row">
           <button class="btn" id="prev">Previous</button>
@@ -562,18 +586,141 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     $('meter').style.width = (d.cards.length ? Math.round(100 * n / d.cards.length) : 0) + '%';
     $('got').textContent = n + ' of ' + d.cards.length + ' marked as known';
     $('pos').textContent = has ? 'Card ' + (idx + 1) + ' of ' + order.length : '';
-    cardEl.hidden = !has; $('empty').hidden = has;
+    cardEl.hidden = !has; actEl.hidden = true; $('empty').hidden = has;
     ['prev', 'next', 'again', 'know', 'shuffle'].forEach(function (id) { $(id).disabled = !has; });
     $('only-open').checked = !!state.onlyOpen;
     if (!has) return;
     var c = order[idx], k = state.known[c.id];
+    if (kind(c)) {
+      cardEl.hidden = true; actEl.hidden = false;
+      if (!act || act.id !== c.id) startAct(c);
+      renderAct(c, d, k);
+      return;
+    }
     cardEl.className = 'card' + (flipped ? ' back' : '');
     cardEl.innerHTML =
       '<span class="side"><b>' + d.name + ' · ' + (flipped ? 'Answer' : 'Question') + '</b>' + (k ? '<b class="known">Known</b>' : '') + '</span>' +
       '<span class="q">' + c.q + '</span>' +
       (flipped ? '<span class="a">' + c.a + '</span>' : '<span class="hint">Click to see the answer</span>');
   }
-  function go(step) { if (!order.length) return; idx = (idx + step + order.length) % order.length; flipped = false; render(); }
+  /* Activity cards. A card with a match, order, choice or cloze field is worked by clicking, not flipped. */
+  var actEl = $('act'), act = null;
+  var LABEL = { match: 'Match', order: 'Put in order', choice: 'Pick one', cloze: 'Fill the blanks' };
+  var HOW = {
+    match: 'Click an item on the left, then its partner on the right.',
+    order: 'Click the items in the right order, first to last.',
+    choice: 'Click the right answer.',
+    cloze: 'Click the words in the order they fill the blanks.'
+  };
+  var UNIT = { match: 'matched', order: 'placed', choice: 'answered', cloze: 'filled' };
+  function kind(c) { return c.match ? 'match' : c.order ? 'order' : c.choice ? 'choice' : c.cloze ? 'cloze' : ''; }
+  function mix(n, notSorted) {
+    var a = [], i, j, t, tries = 0;
+    for (i = 0; i < n; i++) a.push(i);
+    do {
+      for (i = n - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    } while (notSorted && n > 1 && ++tries < 8 && a.every(function (v, x) { return v === x; }));
+    return a;
+  }
+  function startAct(c) {
+    var kd = kind(c);
+    act = { id: c.id, kind: kd, miss: 0, wrong: -1, note: '', count: 0 };
+    if (kd === 'match') { act.rights = mix(c.match.length, true); act.gotL = {}; act.gotR = {}; act.sel = -1; act.total = c.match.length; }
+    else if (kd === 'order') { act.items = mix(c.order.length, true); act.total = c.order.length; }
+    else if (kd === 'choice') { act.items = mix(c.choice.options.length); act.tried = {}; act.total = 1; }
+    else {
+      var parts = c.cloze.text.split(/\{\{(.+?)\}\}/), blanks = [];
+      for (var i = 1; i < parts.length; i += 2) blanks.push(parts[i]);
+      var words = blanks.concat(c.cloze.extra || []);
+      act.parts = parts; act.blanks = blanks; act.total = blanks.length;
+      act.bank = mix(words.length, true).map(function (x) { return { w: words[x], used: false }; });
+    }
+  }
+  function pick(text, cls, n) {
+    var b = el('button', 'pick' + (cls ? ' ' + cls : '')); b.type = 'button';
+    if (n) b.appendChild(el('span', 'n', String(n)));
+    b.appendChild(el('span', '', text));
+    return b;
+  }
+  function renderAct(c, d, known) {
+    var a = act, done = a.count >= a.total;
+    function again() { renderAct(c, d, known); }
+    function miss(i) { a.miss++; a.wrong = i; a.note = 'Not that one. Try again.'; again(); }
+    function hit() { a.count++; a.wrong = -1; a.note = ''; again(); }
+    actEl.innerHTML = '';
+    var side = el('span', 'side'); side.appendChild(el('b', '', d.name + ' · ' + LABEL[a.kind]));
+    if (known) side.appendChild(el('b', 'known', 'Known'));
+    actEl.appendChild(side);
+    var q = el('span', 'q'); q.innerHTML = c.q; actEl.appendChild(q);
+    actEl.appendChild(el('span', 'how', HOW[a.kind]));
+    if (a.kind === 'match') {
+      var cols = el('div', 'cols'), left = el('div', 'col'), right = el('div', 'col');
+      c.match.forEach(function (p, i) {
+        var b = pick(p[0], a.gotL[i] ? 'done' : '', a.gotL[i]);
+        b.disabled = !!a.gotL[i]; b.setAttribute('aria-pressed', a.sel === i ? 'true' : 'false');
+        b.addEventListener('click', function () { a.sel = i; a.wrong = -1; a.note = ''; again(); });
+        left.appendChild(b);
+      });
+      a.rights.forEach(function (j) {
+        var b = pick(c.match[j][1], a.gotR[j] ? 'done' : a.wrong === j ? 'wrong' : '', a.gotR[j]);
+        b.disabled = !!a.gotR[j];
+        b.addEventListener('click', function () {
+          if (a.sel < 0) { a.note = 'Pick one on the left first.'; a.wrong = -1; again(); return; }
+          if (c.match[j][1] !== c.match[a.sel][1]) { miss(j); return; }
+          a.gotL[a.sel] = a.gotR[j] = a.count + 1; a.sel = -1; hit();
+        });
+        right.appendChild(b);
+      });
+      cols.appendChild(left); cols.appendChild(right); actEl.appendChild(cols);
+    } else if (a.kind === 'order') {
+      var stack = el('div', 'stack');
+      a.items.forEach(function (i) {
+        var placed = i < a.count;
+        var b = pick(c.order[i], placed ? 'done' : a.wrong === i ? 'wrong' : '', placed ? i + 1 : 0);
+        b.disabled = placed;
+        b.addEventListener('click', function () { if (i === a.count) hit(); else miss(i); });
+        stack.appendChild(b);
+      });
+      actEl.appendChild(stack);
+    } else if (a.kind === 'choice') {
+      var list = el('div', 'stack');
+      a.items.forEach(function (i) {
+        var good = i === c.choice.answer;
+        var b = pick(c.choice.options[i], done && good ? 'done' : a.tried[i] ? 'wrong' : '');
+        b.disabled = done || !!a.tried[i];
+        b.addEventListener('click', function () { if (good) hit(); else { a.tried[i] = true; miss(i); } });
+        list.appendChild(b);
+      });
+      actEl.appendChild(list);
+    } else {
+      var p = el('p', 'cloze'), at = 0;
+      a.parts.forEach(function (s, x) {
+        if (x % 2 === 0) { p.appendChild(document.createTextNode(s)); return; }
+        p.appendChild(el('span', 'blank' + (at === a.count ? ' now' : ''), at < a.count ? s : ' ')); at++;
+      });
+      actEl.appendChild(p);
+      var bank = el('div', 'bank');
+      a.bank.forEach(function (w, i) {
+        var b = pick(w.w, w.used ? 'done' : a.wrong === i ? 'wrong' : '');
+        b.disabled = w.used || done;
+        b.addEventListener('click', function () { if (w.w === a.blanks[a.count]) { w.used = true; hit(); } else miss(i); });
+        bank.appendChild(b);
+      });
+      actEl.appendChild(bank);
+    }
+    var misses = a.miss ? a.miss + (a.miss === 1 ? ' miss' : ' misses') : '';
+    var msg = done ? 'Done. ' + (misses ? misses + '. Mark it Still learning if you guessed.' : 'No misses.')
+      : a.note || a.count + ' of ' + a.total + ' ' + UNIT[a.kind] + (misses ? ' · ' + misses : '');
+    actEl.appendChild(el('p', 'state' + (done ? ' ok' : ''), msg));
+    var row = el('div', 'act-row');
+    var restart = el('button', 'btn', 'Start again'), reveal = el('button', 'btn', flipped ? 'Hide answer' : 'Show answer');
+    restart.addEventListener('click', function () { flipped = false; startAct(c); render(); });
+    reveal.addEventListener('click', function () { flipped = !flipped; render(); });
+    row.appendChild(restart); if (!done) row.appendChild(reveal);
+    actEl.appendChild(row);
+    if (flipped || done) { var ans = el('div', 'a'); ans.innerHTML = c.a; actEl.appendChild(ans); }
+  }
+  function go(step) { if (!order.length) return; idx = (idx + step + order.length) % order.length; flipped = false; act = null; render(); }
   function mark(v) {
     if (!order.length) return;
     var c = order[idx]; if (v) state.known[c.id] = true; else delete state.known[c.id]; save();
