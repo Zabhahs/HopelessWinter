@@ -22,7 +22,7 @@ The call has six stages. 30MPC supplies the first three, which are the ones Ian'
 | 5. Recap and meeting ask | Repeat their words back, tie the meeting to them, offer two times | 45 seconds | **[OCC]** Parts 4, 5 and 6 |
 | 6. Lock it | Send the invite while still on the phone | 30 seconds | **[OCC]** Part 8 |
 
-The example prospect below is Dana, Head of Talent at a 2,000-person software company that uses Greenhouse. Swap in the real name, company and ATS.
+The example prospect below is Ian, Head of Talent at a 2,000-person software company that uses Greenhouse. Swap in the real name, company and ATS.
 
 ### Stage 1: the opener
 
@@ -32,7 +32,7 @@ The example prospect below is Dana, Head of Talent at a 2,000-person software co
 
 | Say | Step | Source |
 | --- | --- | --- |
-| "Hey Dana, we work with the talent teams at Toast and OneTrust." | Lead with context | **[30MPC]** structure, **[BH]** customers |
+| "Hey Ian, we work with the talent teams at Toast and OneTrust." | Lead with context | **[30MPC]** structure, **[BH]** customers |
 | "It's Shahbaz from BrightHire, we're part of Zoom…" | Then introduce yourself | **[30MPC]** structure, **[BH]** |
 | "Heard the name tossed around?" | Ask the question | **[30MPC]** verbatim |
 
@@ -49,7 +49,7 @@ Context lines to rotate, all **[BH]**:
 
 | Say | Step | Source |
 | --- | --- | --- |
-| "Dana, I just counted 14 open sales roles on your careers page." | Lead with context | **[30MPC]** structure |
+| "Ian, I just counted 14 open sales roles on your careers page." | Lead with context | **[30MPC]** structure |
 | "I'm gonna be honest, this is a cold call, but it is a well-researched one." | Own the cold call | **[30MPC]** verbatim |
 | "Can I get 30 seconds to tell you why those roles prompted me to call you specifically, then you can tell me whether or not it makes sense for us to speak?" | Get permission to pitch | **[30MPC]**, one phrase changed |
 
@@ -212,23 +212,23 @@ Then run the Miyagi method on whichever they pick. The One Call Close hesitation
 
 ## Gatekeepers and voicemails
 
-The 30MPC framework map names three tools here: the Gatekeeper Slideby, Double Tap Voicemails and follow-up email templates. The article you shared does not spell them out, so the lines below are **[New]**, written in the same spirit. If Ian asks about them, say you know the names from the map and ask how his team runs them.
+The 30MPC framework map names three tools here: the Gatekeeper Slideby, Double Tap Voicemails and follow-up email templates. The article you shared does not spell them out, so the lines below are **[New]**, written in the same spirit. If Ian asks about them, say you know the names from the map and ask how the team runs them.
 
 ### Gatekeeper
 
 Sound like someone who is expected. Use first names, give little, and ask for the transfer.
 
-> "Hey, it's Shahbaz with BrightHire, part of Zoom. Can you put me through to Dana?" **[New]**
+> "Hey, it's Shahbaz with BrightHire, part of Zoom. Can you put me through to Ian?" **[New]**
 
 If asked what it concerns:
 
-> "It's about how interview feedback gets into Greenhouse. Dana's team would know. Is she around?" **[New]**
+> "It's about how interview feedback gets into Greenhouse. Ian's team would know. Are they around?" **[New]**
 
 ### Voicemail
 
 Call twice in a row before leaving anything. The idea behind a double tap is that two calls in a row look urgent, so the second is more likely to be answered. If there is still no answer, leave one short voicemail that points to an email.
 
-> "Dana, Shahbaz from BrightHire, part of Zoom. We helped Toast get interview scorecards in within a day. I'll send a two-line email with the subject 'scorecards'. No need to call back." **[New]**, with **[BH]** Toast
+> "Ian, Shahbaz from BrightHire, part of Zoom. We helped Toast get interview scorecards in within a day. I'll send a two-line email with the subject 'scorecards'. No need to call back." **[New]**, with **[BH]** Toast
 
 ### Follow-up email
 
@@ -236,7 +236,7 @@ Send it within a minute of the voicemail, so the two arrive together.
 
 > Subject: scorecards
 >
-> Dana, I just left you a voicemail. Most heads of talent I speak with spend Mondays chasing scorecards from last week's interviews. Toast got theirs to an 18-hour average by having the notes and the Greenhouse scorecard written for the interviewer. Open to hearing how?
+> Ian, I just left you a voicemail. Most heads of talent I speak with spend Mondays chasing scorecards from last week's interviews. Toast got theirs to an 18-hour average by having the notes and the Greenhouse scorecard written for the interviewer. Open to hearing how?
 >
 > Shahbaz
 

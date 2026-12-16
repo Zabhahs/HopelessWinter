@@ -50,7 +50,7 @@
       "title": "Who picks up?",
       "options": [
         {
-          "label": "Dana picks up",
+          "label": "Ian picks up",
           "goto": "pick-opener"
         },
         {
@@ -67,7 +67,7 @@
       "stage": "Dial",
       "title": "Gatekeeper",
       "say": [
-        "Hi, I'm calling for Dana about the 14 sales roles"
+        "Hi, I'm calling for Ian about the 14 sales roles"
       ],
       "options": [
         {
@@ -75,18 +75,18 @@
           "goto": "pick-opener"
         },
         {
-          "label": "\"Is she expecting your call?\"",
+          "label": "\"Are they expecting your call?\"",
           "goto": "gatekeeper-2"
         },
         {
-          "label": "She's not available",
+          "label": "They're not available",
           "goto": "voicemail"
         }
       ]
     },
     "gatekeeper-2": {
       "stage": "Dial",
-      "title": "Gatekeeper: is she expecting the call?",
+      "title": "Gatekeeper: are they expecting the call?",
       "say": [
         "No, it's a first call."
       ],
@@ -96,7 +96,7 @@
           "goto": "pick-opener"
         },
         {
-          "label": "She's not available",
+          "label": "They're not available",
           "goto": "voicemail"
         }
       ]
@@ -105,7 +105,7 @@
       "stage": "Dial",
       "title": "Voicemail",
       "say": [
-        "Dana, I'm calling about the 14 sales roles on your careers page. It's Shahbaz from BrightHire.",
+        "Ian, I'm calling about the 14 sales roles on your careers page. It's Shahbaz from BrightHire.",
         "Most of the heads of talent filling more than a dozen sales roles",
         "We help talent teams like Toast get scorecards back in 18 hours on average, by recording the interview and filling in the scorecard.",
         "No need to call me back."
@@ -137,11 +137,11 @@
       "stage": "Opener",
       "title": "Opener 1: Heard The Name Tossed Around",
       "say": [
-        "Hey Dana, we work with the talent teams at Toast and OneTrust.",
+        "Hey Ian, we work with the talent teams at Toast and OneTrust.",
         "It's Shahbaz from BrightHire …",
         "Heard the name tossed around?"
       ],
-      "note": "Stop and wait. It does not matter whether she has heard of you.",
+      "note": "Stop and wait. It does not matter whether they have heard of you.",
       "options": [
         {
           "label": "No, never heard of you",
@@ -155,7 +155,7 @@
     },
     "o1-no": {
       "stage": "Opener",
-      "title": "She hasn't heard of BrightHire",
+      "title": "They haven't heard of BrightHire",
       "say": [
         "Ha! Guess I'm not as popular as I thought."
       ],
@@ -169,25 +169,25 @@
     },
     "o1-yes": {
       "stage": "Opener",
-      "title": "She has heard of BrightHire",
+      "title": "They have heard of BrightHire",
       "say": [
         "Oh! Well, we'd normally be working with someone like you by now."
       ],
-      "note": "You don't need to pitch. Let her finish.",
+      "note": "You don't need to pitch. Let them finish.",
       "options": [
         {
-          "label": "She tells you what she heard",
+          "label": "They tell you what they heard",
           "goto": "o1-ask"
         },
         {
-          "label": "She can't say what she heard",
+          "label": "They can't say what they heard",
           "goto": "o1-bridge"
         }
       ]
     },
     "o1-bridge": {
       "stage": "Opener",
-      "title": "She can't say what she heard",
+      "title": "They can't say what they heard",
       "say": [
         "Fair enough. Well, the reason for my call is"
       ],
@@ -203,7 +203,7 @@
       "stage": "Opener",
       "title": "Opener 2: Tailored Permission",
       "say": [
-        "Dana, I just finished reading your careers page",
+        "Ian, I just finished reading your careers page",
         "I'm gonna be honest, this is a cold call",
         "Can I get 30 seconds to tell you why those 14 roles"
       ],
@@ -221,7 +221,7 @@
     },
     "o2-yes": {
       "stage": "Opener",
-      "title": "She gives you 30 seconds",
+      "title": "They give you 30 seconds",
       "say": [
         "Appreciate it. It's Shahbaz from BrightHire."
       ],
@@ -248,15 +248,15 @@
           "goto": "ask-direct"
         },
         {
-          "label": "\"What is it?\", or she starts describing how it works today",
+          "label": "\"What is it?\", or they start describing how it works today",
           "goto": "s4"
         },
         {
-          "label": "Her problem is the number of applicants or the phone screens",
+          "label": "Their problem is the number of applicants or the phone screens",
           "goto": "p-b"
         },
         {
-          "label": "She brings up fake candidates",
+          "label": "They bring up fake candidates",
           "goto": "p-c"
         }
       ]
@@ -270,7 +270,7 @@
         "And I'm wondering if you might be open to learning more",
         {
           "line": "Included Health ran over 600 of these",
-          "cue": "Only if she asks who uses it"
+          "cue": "Only if they ask who uses it"
         }
       ],
       "note": "On a switch, skip the \"reason I'm calling\" sentence. Say the scene, the solution, then the ask again.",
@@ -280,7 +280,7 @@
           "goto": "ask-direct"
         },
         {
-          "label": "\"What is it?\", or she starts describing how it works today",
+          "label": "\"What is it?\", or they start describing how it works today",
           "goto": "s4"
         },
         {
@@ -304,7 +304,7 @@
           "goto": "ask-direct"
         },
         {
-          "label": "\"What is it?\", or she starts describing how it works today",
+          "label": "\"What is it?\", or they start describing how it works today",
           "goto": "s4"
         }
       ]
@@ -318,7 +318,7 @@
         "And I'm wondering if you might be open to learning more",
         {
           "line": "A person on your team reviews each flag.",
-          "cue": "Only if she asks how it works"
+          "cue": "Only if they ask how it works"
         }
       ],
       "note": "On a switch, skip the \"reason I'm calling\" sentence. Say the scene, the solution, then the ask again.",
@@ -328,7 +328,7 @@
           "goto": "ask-direct"
         },
         {
-          "label": "\"What is it?\", or she starts describing how it works today",
+          "label": "\"What is it?\", or they start describing how it works today",
           "goto": "s4"
         }
       ]
@@ -343,7 +343,7 @@
       "note": "Ask, then stop talking.",
       "options": [
         {
-          "label": "She answers",
+          "label": "They answer",
           "goto": "obj-budget-look"
         },
         {
@@ -379,7 +379,7 @@
       "note": "Ask, then stop talking.",
       "options": [
         {
-          "label": "She answers",
+          "label": "They answer",
           "goto": "obj-interest-look"
         },
         {
@@ -411,7 +411,7 @@
       "say": [
         {
           "line": "Fair. They do sourcing and outreach, and we don't.",
-          "cue": "If she named Metaview, say this in place of the first line"
+          "cue": "If they named Metaview, say this in place of the first line"
         },
         "Makes sense. If the notes are already getting taken",
         "Just so no one calls you again, is it that the notetaker covers"
@@ -419,7 +419,7 @@
       "note": "Ask, then stop talking.",
       "options": [
         {
-          "label": "She answers",
+          "label": "They answer",
           "goto": "obj-notetaker-look"
         },
         {
@@ -435,7 +435,7 @@
         "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if the notetaker ever",
         {
           "line": "A notetaker captures what was said in the meeting.",
-          "cue": "Only if she asks what's different"
+          "cue": "Only if they ask what's different"
         }
       ],
       "options": [
@@ -459,7 +459,7 @@
       "note": "Ask, then stop talking.",
       "options": [
         {
-          "label": "She answers",
+          "label": "They answer",
           "goto": "obj-email-look"
         },
         {
@@ -476,7 +476,7 @@
       ],
       "options": [
         {
-          "label": "Yes to a look once she's read it",
+          "label": "Yes to a look once they've read it",
           "goto": "ask-direct"
         },
         {
@@ -495,7 +495,7 @@
       "note": "Ask, then stop talking.",
       "options": [
         {
-          "label": "She answers",
+          "label": "They answer",
           "goto": "obj-hiring-look"
         },
         {
@@ -511,7 +511,7 @@
         "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if hiring ever picks back up",
         {
           "line": "Most customers are set up in less than a day.",
-          "cue": "Only if she asks how long it takes"
+          "cue": "Only if they ask how long it takes"
         }
       ],
       "options": [
@@ -535,7 +535,7 @@
       "note": "Ask, then stop talking.",
       "options": [
         {
-          "label": "She answers",
+          "label": "They answer",
           "goto": "obj-legal-look"
         },
         {
@@ -551,26 +551,26 @@
         "Thanks, that helps. Look, I'm not gonna settle legal's questions",
         {
           "line": "A person on your team makes every call.",
-          "cue": "Only if she asks who makes the decision"
+          "cue": "Only if they ask who makes the decision"
         },
         {
           "line": "Candidates are told up front",
-          "cue": "Only if she asks about the recording"
+          "cue": "Only if they ask about the recording"
         },
         {
           "line": "Nothing is auto-rejected on an AI score",
-          "cue": "Only if she asks how the AI is checked"
+          "cue": "Only if they ask how the AI is checked"
         },
         {
           "line": "Your data never trains third-party models.",
-          "cue": "Only if she asks where the data goes"
+          "cue": "Only if they ask where the data goes"
         },
         {
           "line": "SOC 2 Type II, and we're covered on GDPR and CCPA.",
-          "cue": "Only if she asks about security or privacy"
+          "cue": "Only if they ask about security or privacy"
         }
       ],
-      "note": "No facts unless she asks. The look is the answer.",
+      "note": "No facts unless they ask. The look is the answer.",
       "options": [
         {
           "label": "Yes to a look",
@@ -592,11 +592,11 @@
       "note": "Ask, then stop talking. Do not offer a call back.",
       "options": [
         {
-          "label": "She answers",
+          "label": "They answer",
           "goto": "obj-meeting-look"
         },
         {
-          "label": "She hangs up",
+          "label": "They hang up",
           "goto": "end-open"
         },
         {
@@ -616,7 +616,7 @@
       "note": "Ask, then stop talking.",
       "options": [
         {
-          "label": "She answers",
+          "label": "They answer",
           "goto": "obj-price-look"
         },
         {
@@ -646,16 +646,16 @@
       "stage": "Discovery",
       "title": "Stage 4: the frame (optional detour)",
       "say": [
-        "Thanks, Dana. Two or three quick questions"
+        "Thanks, Ian. Two or three quick questions"
       ],
-      "note": "Only if she asked what it is or started talking. From here she talks about 80% of the time.",
+      "note": "Only if they asked what it is or started talking. From here they talk about 80% of the time.",
       "options": [
         {
           "label": "\"Sure\"",
           "goto": "s4-q1"
         },
         {
-          "label": "She'd rather just book it",
+          "label": "They'd rather just book it",
           "goto": "ask-direct"
         }
       ]
@@ -666,10 +666,10 @@
       "say": [
         "Can you walk me through what's happening right now with scorecards"
       ],
-      "note": "Write down her words. On problem B, end the question \"with applicants before the first phone screen\". On C, end it \"when an interviewer suspects a candidate isn't who they say they are\".",
+      "note": "Write down their words. On problem B, end the question \"with applicants before the first phone screen\". On C, end it \"when an interviewer suspects a candidate isn't who they say they are\".",
       "options": [
         {
-          "label": "She's answered",
+          "label": "They've answered",
           "goto": "s4-q2"
         }
       ]
@@ -680,14 +680,14 @@
       "say": [
         "How's that impacting those 14 sales roles?"
       ],
-      "note": "Write down her words.",
+      "note": "Write down their words.",
       "options": [
         {
-          "label": "She's answered, and there's time for one more",
+          "label": "They've answered, and there's time for one more",
           "goto": "s4-q3"
         },
         {
-          "label": "She's answered, and she's short on time",
+          "label": "They've answered, and they're short on time",
           "goto": "s5"
         }
       ]
@@ -698,17 +698,17 @@
       "say": [
         "If you could wave a magic wand"
       ],
-      "note": "Write down her words. Never ask a fourth question.",
+      "note": "Write down their words. Never ask a fourth question.",
       "options": [
         {
-          "label": "She's answered",
+          "label": "They've answered",
           "goto": "s5"
         }
       ]
     },
     "s5": {
       "stage": "Ask",
-      "title": "Stage 5: recap in her words",
+      "title": "Stage 5: recap in their words",
       "say": [
         "So right now you're dealing with"
       ],
@@ -719,7 +719,7 @@
           "goto": "s5-ask"
         },
         {
-          "label": "She corrects it: fix the recap and say it again",
+          "label": "They correct it: fix the recap and say it again",
           "goto": "s5"
         }
       ]
@@ -730,7 +730,7 @@
       "say": [
         "Based on what you've told me, here's how I'd use 30 minutes",
         "You'd watch one interview go from the recording",
-        "You said [her first problem]",
+        "You said [their first problem]",
         "Given what we've covered, do you feel a look like that"
       ],
       "note": "Stop and wait.",
@@ -740,7 +740,7 @@
           "goto": "s5-slots"
         },
         {
-          "label": "She hesitates",
+          "label": "They hesitate",
           "goto": "s5-hesitate"
         }
       ]
@@ -753,7 +753,7 @@
       ],
       "options": [
         {
-          "label": "She picks a slot",
+          "label": "They pick a slot",
           "goto": "s6"
         },
         {
@@ -764,14 +764,14 @@
     },
     "s5-hesitate": {
       "stage": "Ask",
-      "title": "She hesitates",
+      "title": "They hesitate",
       "say": [
         "I get it. Just so no one calls you again, is it that you're not convinced"
       ],
       "note": "Ask, then stop talking.",
       "options": [
         {
-          "label": "She isn't convinced it will work",
+          "label": "They aren't convinced it will work",
           "goto": "s5-h-work"
         },
         {
@@ -779,7 +779,7 @@
           "goto": "s5-h-time"
         },
         {
-          "label": "She raises cost",
+          "label": "They raise cost",
           "goto": "s5-h-cost"
         },
         {
@@ -847,7 +847,7 @@
         "It should be in your inbox.",
         "Is there anyone who should be in the room with you",
         "Tomorrow I'll send you a short note",
-        "Thanks, Dana. [AE] will see you [day]."
+        "Thanks, Ian. [AE] will see you [day]."
       ],
       "note": "Send the invite before you say the second line. The invite is the deposit.",
       "options": [
@@ -859,17 +859,17 @@
     },
     "s6-no-slot": {
       "stage": "Lock",
-      "title": "She wants the meeting and no slot works",
+      "title": "They want the meeting and no slot works",
       "say": [
         "No problem, let's not force it."
       ],
       "options": [
         {
-          "label": "She names a time",
+          "label": "They name a time",
           "goto": "s6"
         },
         {
-          "label": "She'll get back to you",
+          "label": "They'll get back to you",
           "goto": "end-open"
         }
       ]
@@ -878,13 +878,13 @@
       "stage": "Done",
       "title": "Meeting booked",
       "end": true,
-      "note": "Tomorrow, send the short note with what she told you. Copy her words out of the box below before you start a new call."
+      "note": "Tomorrow, send the short note with what they told you. Copy their words out of the box below before you start a new call."
     },
     "end-email": {
       "stage": "Done",
       "title": "Email promised",
       "end": true,
-      "note": "Send it within the hour, on the problem she picked, without the voicemail sentence. The email is in the Call script tab."
+      "note": "Send it within the hour, on the problem they picked, without the voicemail sentence. The email is in the Call script tab."
     },
     "end-voicemail": {
       "stage": "Done",
@@ -896,11 +896,11 @@
       "stage": "Done",
       "title": "A real no",
       "end": true,
-      "note": "Thank her, end the call and take her off the list. The script promised no one would call again."
+      "note": "Thank them, end the call and take them off the list. The script promised no one would call again."
     },
     "o1-ask": {
       "stage": "Opener",
-      "title": "She told you what she heard: go to the ask",
+      "title": "They told you what they heard: go to the ask",
       "say": [
         "Good to know. I'm wondering if you might be open to learning more"
       ],
@@ -933,7 +933,7 @@
           "goto": "end-no"
         },
         {
-          "label": "She hangs up",
+          "label": "They hang up",
           "goto": "end-open"
         }
       ]
@@ -945,10 +945,10 @@
         "I hear ya. You didn't ask for this call.",
         "Just so no one calls you again, is it that the 14 roles are already in hand"
       ],
-      "note": "She has heard no pitch, so nothing here mentions scorecards. Ask, then stop talking.",
+      "note": "They have heard no pitch, so nothing here mentions scorecards. Ask, then stop talking.",
       "options": [
         {
-          "label": "She answers",
+          "label": "They answer",
           "goto": "obj-no30-look"
         },
         {
@@ -987,7 +987,7 @@
       "note": "30MPC: after the first yes, shoot your shot on booking the meeting.",
       "options": [
         {
-          "label": "She picks a slot",
+          "label": "They pick a slot",
           "goto": "s6"
         },
         {
@@ -995,7 +995,7 @@
           "goto": "s6-no-slot"
         },
         {
-          "label": "She hesitates",
+          "label": "They hesitate",
           "goto": "s5-hesitate"
         },
         {

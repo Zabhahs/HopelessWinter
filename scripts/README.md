@@ -63,7 +63,7 @@ A flow holds routing only. Each step lists the lines to say by their opening wor
 | `objections` | The buttons that are always on screen, each pointing at a step |
 | `nodes` | The steps. Each has a `stage`, a `title`, the lines to `say`, an optional `note`, and `options` that each name the next step |
 
-A `say` entry can also be an object with a `cue`, such as "Only if she asks how it works". A step with `"end": true` finishes the call.
+A `say` entry can also be an object with a `cue`, such as "Only if they ask how it works". A step with `"end": true` finishes the call.
 
 A version with no flow file still shows in the Call script tab. The Live call tab says it has no flow yet.
 

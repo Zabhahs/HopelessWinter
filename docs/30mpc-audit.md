@@ -96,7 +96,7 @@ A fifth auditor checked the corrected files: version 3 and its flow, the two rew
 
 | Finding | Fix |
 | --- | --- |
-| The legal answer stated a product fact before the test drive | The facts are "only if she asks" rows. The answer goes from "Thanks, that helps" to the look. |
+| The legal answer stated a product fact before the test drive | The facts are "only if they ask" rows. The answer goes from "Thanks, that helps" to the look. |
 | A proposition switched to mid-call ended on its solution, with no Interest-Based CTA | The switch now says the scene, the solution and the ask |
 | In proposition B a customer figure sat between the solution and the ask | Moved below the ask |
 
@@ -106,13 +106,13 @@ It also found smaller faults, fixed in the same pass:
 - Four "adapted" tags did not say what had changed.
 - The 30MPC reference said the article gives three time figures "and no others". The map also names "Hitting 40 Dials in 1 Hour".
 - In the Live call flow, the Opener 1 button still said "Zoom", and a real no could only be recorded one step after the either/or question.
-- A prospect who says she's busy during Opener 2 was sent to an answer that mentions interview feedback before she has heard the pitch. She now goes to answer 9.
+- A prospect who says they're busy during Opener 2 was sent to an answer that mentions interview feedback before they have heard the pitch. They now goes to answer 9.
 
 The auditor raised four readings of the article that are this repo's and may not be the author's. They are now marked as such in the script and the skill.
 
 1. "you can shoot your shot on booking the meeting" permits the meeting ask after a yes. The script treats it as the next move.
 2. "The moment you try to call them back, they'll never pick up again" is the article's reason "Bad time?" is a junk opener. The script applies it to a prospect who is walking into a meeting.
-3. "If they say yes: You don't need to pitch." The script skips the pitch when she can say what she heard, and gives it when she can't.
+3. "If they say yes: You don't need to pitch." The script skips the pitch when they can say what they heard, and give it when they can't.
 4. Ending the call when the either/or question brings back a real no. The article has no branch for it.
 
 The corrected files were not audited a third time. The page build confirms that every line in the Live call flow exists in the script, and the browser checks pass.

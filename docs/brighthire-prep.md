@@ -4,7 +4,7 @@ Compiled December 15, 2026 from brighthire.com, the 30MPC cold calling framework
 
 ## What the mock call tests
 
-Ian screens every candidate with a mock cold call, and only those who nail it move on. He called cold call ability "basically Teddy's number one metric".
+Ian screens every candidate with a mock cold call, and only those who nail it move on. Ian called cold call ability "basically Teddy's number one metric".
 
 Ian named three things to prepare:
 
@@ -245,10 +245,10 @@ The mock call is won in the first 60 seconds and at the first objection, so most
 ### Drills
 
 - [ ] Say Opener 1 and Opener 2 out loud ten times each, until neither sounds read. Both talk tracks in the article end with "Scan the QR code to hear the tone", so the sound of it counts as much as the words.
-- [ ] Record all three problem propositions and time them. Opener 2 asks Dana for 30 seconds. Proposition A with its scene runs closer to 40, so decide before the mock call whether the scene row stays.
+- [ ] Record all three problem propositions and time them. Opener 2 asks Ian for 30 seconds. Proposition A with its scene runs closer to 40, so decide before the mock call whether the scene row stays.
 - [ ] Have a friend throw the objections from Stage 3 of version 3 in random order. Answer each with the three Miyagi moves in order: agree, the no-more-calls question, the test drive. Two answers swap the incentive. "Just send me an email" promises a useful email in its place. "How much is it?" is a question, so agree and then answer it.
 - [ ] After each "Just so no one calls you again" question, stay silent until the other person speaks.
-- [ ] Run the short route twice: opener, problem proposition, her yes, the meeting ask with two slots, the invite. Then run it once with the optional discovery questions.
+- [ ] Run the short route twice: opener, problem proposition, their yes, the meeting ask with two slots, the invite. Then run it once with the optional discovery questions.
 - [ ] Explain each product in one sentence without the words "platform", "AI-native" or "solution".
 - [ ] Recite five customer results from memory: Toast, OneTrust, Included Health, Steer, Zoom.
 
@@ -261,7 +261,7 @@ The mock call is won in the first 60 seconds and at the first objection, so most
 | Could a stranger picture the problem you described? | 30MPC: "I should be able to visualize the problem" |
 | Did you agree before you answered the objection? | Miyagi step 1, Agree With The Objection |
 | Did you pitch a feature in the third move? | 30MPC: "You still don't want to sell your product because that red alert defense mode goes right back up." |
-| After her yes, did you go to the meeting ask? | 30MPC: after the first yes "you can shoot your shot on booking the meeting" |
+| After their yes, did you go to the meeting ask? | 30MPC: after the first yes "you can shoot your shot on booking the meeting" |
 | Who talked more during the discovery questions, if you asked them? | One Call Close: they talk 80% |
 
 ### Habits from One Call Close to adjust
@@ -274,7 +274,7 @@ Your 39% one-call close rate at Farmers Insurance came from a call the customer 
 | Establish authority early | Let the customer names in the Heard The Name opener carry it |
 | Close today | The close is a meeting. Pushing harder loses it. |
 
-What carries over: the two-slot ask, sending the invite while still on the phone, and the follow-up inside 48 hours. The excavation questions and repeating her words back carry over too, but only on the detour through Stages 4 and 5, when she asks what it is or starts describing how things work today.
+What carries over: the two-slot ask, sending the invite while still on the phone, and the follow-up inside 48 hours. The excavation questions and repeating their words back carry over too, but only on the detour through Stages 4 and 5, when they ask what it is or start describing how things work today.
 
 ### The numbers Ian's team will watch
 
@@ -285,7 +285,7 @@ Part III of the 30MPC map is "How to Be a Machine". It has two headings and name
 | Max Dial Conversion | Connect Rates, Set Rates, Show Rates |
 | Max Dial Volume | Best Time to Dial, Structuring Your Calendar, Hitting 40 Dials in 1 Hour |
 
-The article gives the names and nothing more, so use the terms in the interview and ask Ian how his team runs them. Stage 6 of the script, the invite sent while on the phone, is there to protect the show rate.
+The article gives the names and nothing more, so use the terms in the interview and ask Ian how the team runs them. Stage 6 of the script, the invite sent while on the phone, is there to protect the show rate.
 
 ### What the SDR job posting asks for
 
