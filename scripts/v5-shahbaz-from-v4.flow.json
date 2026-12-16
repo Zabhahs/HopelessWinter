@@ -205,9 +205,9 @@
       "stage": "Opener",
       "title": "Opener 2: Tailored Permission",
       "say": [
-        "Ian, I just finished reading your careers page, and you've got 14 sales roles open.",
+        "Ian, I just finished reading your careers page about your 14 open sales roles.",
         "I'm gonna be honest, this is a cold call, but it is a well-researched one.",
-        "Can I get 30 seconds to tell you why those 14 roles prompted me to call you specifically, then you can tell me whether or not it makes sense for us to speak?"
+        "Can I get 30 seconds to tell you why that careers page prompted me to call you specifically, then you can tell me whether or not it makes sense for us to speak?"
       ],
       "note": "Three steps, no name yet. Stop and wait.",
       "options": [

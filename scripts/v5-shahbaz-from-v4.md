@@ -43,9 +43,9 @@ The article gives no line for what follows their answer on the yes branch. It on
 
 | What to say | Step | Source |
 |---|---|---|
-| "Ian, I just finished reading your careers page, and you've got 14 sales roles open." | Lead with context | **[30MPC]** adapted from "I just finished reading your press release about your new office opening", trigger from the request |
+| "Ian, I just finished reading your careers page about your 14 open sales roles." | Lead with context | **[30MPC]** adapted: the article's line is "Emma, I just finished reading your press release about your new office opening." Only the name, the thing read and what it is about are changed. Trigger from the request. |
 | "I'm gonna be honest, this is a cold call, but it is a well-researched one." | Own the cold call | **[30MPC]** verbatim |
-| "Can I get 30 seconds to tell you why those 14 roles prompted me to call you specifically, then you can tell me whether or not it makes sense for us to speak?" | Get permission to pitch | **[30MPC]** adapted, "that press release" changed to "those 14 roles" |
+| "Can I get 30 seconds to tell you why that careers page prompted me to call you specifically, then you can tell me whether or not it makes sense for us to speak?" | Get permission to pitch | **[30MPC]** adapted: "press release" changed to "careers page", every other word the article's. If the prospect does have a press release, say the article's line as written. |
 | *(wait for an answer)* | Pause | |
 | "Appreciate it. It's Shahbaz from BrightHire." | If yes. Then Stage 2, starting at "The reason I'm calling you is". | **[New]**. 30MPC's talk track for this opener has three steps and no introduction, so the name waits until they have said yes. |
 | No line of its own. | If no, or if they say they're busy. Treat it as an objection and go to answer 9 in Stage 3. Answer 7 is for a busy prospect who has already heard the pitch. | **[New]** routing. 30MPC gives this opener no "no" branch. |
