@@ -16,6 +16,7 @@ Before you finish any change that creates or substantially edits prose meant for
 Use the `call-script` skill for any cold call script, talk track, objection response, voicemail or cold outreach copy.
 
 - 30MPC comes first. One Call Close fills only what 30MPC leaves open. Company facts come from the fact file in the skill's `references/`.
+- 30MPC is never traded for anything else. Its steps, its quoted lines and its 60-second budget hold as the article gives them. Storytelling, proof and reviewer feedback go only where the article asks for a story (the Triggering Problem scene) or has stopped giving instructions: after the prospect shows interest or asks a question, in the meeting ask, in voicemail and email. When feedback conflicts with the article, keep the article, put the feedback in the nearest such slot, and say so.
 - Tag every scripted line with its source: `[30MPC]`, `[OCC]`, the company's initials, or `[New]`.
 - Script lines are speech. Do not run the humanizer over them. Run it over the prose around them, with the lines protected as quotations.
 - Never invent a statistic or a customer. If the fact file lacks it, leave it out and say what to look up.

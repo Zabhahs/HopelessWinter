@@ -26,7 +26,7 @@ SCRIPT = {
 }
 PRACTICE = {"Practice plan and interview talking points"}
 
-TAGS = {"30MPC": "30mpc", "OCC": "occ", "BH": "bh", "New": "new", "You": "you"}
+TAGS = {"30MPC": "30mpc", "OCC": "occ", "BH": "bh", "New": "new", "You": "you", "SZ": "sz"}
 
 
 def slug(text):
