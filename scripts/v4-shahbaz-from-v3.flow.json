@@ -1,0 +1,1014 @@
+{
+  "stages": [
+    "Dial",
+    "Opener",
+    "Problem",
+    "Objection",
+    "Discovery",
+    "Ask",
+    "Lock",
+    "Done"
+  ],
+  "start": "dial",
+  "objections": [
+    {
+      "label": "No budget",
+      "goto": "obj-budget"
+    },
+    {
+      "label": "Not interested",
+      "goto": "obj-interest"
+    },
+    {
+      "label": "Have a notetaker",
+      "goto": "obj-notetaker"
+    },
+    {
+      "label": "Send an email",
+      "goto": "obj-email"
+    },
+    {
+      "label": "Barely hiring",
+      "goto": "obj-hiring"
+    },
+    {
+      "label": "Legal and AI",
+      "goto": "obj-legal"
+    },
+    {
+      "label": "In a meeting",
+      "goto": "obj-meeting"
+    },
+    {
+      "label": "How much?",
+      "goto": "obj-price"
+    }
+  ],
+  "nodes": {
+    "dial": {
+      "stage": "Dial",
+      "title": "Who picks up?",
+      "options": [
+        {
+          "label": "Ian picks up",
+          "goto": "pick-opener"
+        },
+        {
+          "label": "A gatekeeper picks up",
+          "goto": "gatekeeper"
+        },
+        {
+          "label": "No answer",
+          "goto": "voicemail"
+        }
+      ]
+    },
+    "gatekeeper": {
+      "stage": "Dial",
+      "title": "Gatekeeper",
+      "say": [
+        "Hi, I'm calling for Ian about the 14 sales roles"
+      ],
+      "options": [
+        {
+          "label": "Puts you through",
+          "goto": "pick-opener"
+        },
+        {
+          "label": "\"Are they expecting your call?\"",
+          "goto": "gatekeeper-2"
+        },
+        {
+          "label": "They're not available",
+          "goto": "voicemail"
+        }
+      ]
+    },
+    "gatekeeper-2": {
+      "stage": "Dial",
+      "title": "Gatekeeper: are they expecting the call?",
+      "say": [
+        "No, it's a first call."
+      ],
+      "options": [
+        {
+          "label": "Puts you through",
+          "goto": "pick-opener"
+        },
+        {
+          "label": "They're not available",
+          "goto": "voicemail"
+        }
+      ]
+    },
+    "voicemail": {
+      "stage": "Dial",
+      "title": "Voicemail",
+      "say": [
+        "Ian, I'm calling about the 14 sales roles on your careers page. It's Shahbaz from BrightHire.",
+        "Most of the heads of talent filling more than a dozen sales roles",
+        "We help talent teams like Toast get scorecards back in 18 hours on average, by recording the interview and filling in the scorecard.",
+        "No need to call me back."
+      ],
+      "note": "About 38 seconds. It asks for nothing.",
+      "options": [
+        {
+          "label": "Voicemail left",
+          "goto": "end-voicemail"
+        }
+      ]
+    },
+    "pick-opener": {
+      "stage": "Opener",
+      "title": "Which opener?",
+      "note": "Opener 2 while the careers page still shows the roles. Opener 1 for a second attempt, or once the postings come down.",
+      "options": [
+        {
+          "label": "Opener 2: Tailored Permission (the 14 roles)",
+          "goto": "o2"
+        },
+        {
+          "label": "Opener 1: Heard The Name Tossed Around (Toast and OneTrust)",
+          "goto": "o1"
+        }
+      ]
+    },
+    "o1": {
+      "stage": "Opener",
+      "title": "Opener 1: Heard The Name Tossed Around",
+      "say": [
+        "Hey Ian, we work with the talent teams at Toast and OneTrust.",
+        "It's Shahbaz from BrightHire …",
+        "Heard the name tossed around?"
+      ],
+      "note": "Stop and wait. It does not matter whether they have heard of you.",
+      "options": [
+        {
+          "label": "No, never heard of you",
+          "goto": "o1-no"
+        },
+        {
+          "label": "Yes, I've heard of you",
+          "goto": "o1-yes"
+        }
+      ]
+    },
+    "o1-no": {
+      "stage": "Opener",
+      "title": "They haven't heard of BrightHire",
+      "say": [
+        "Ha! Guess I'm not as popular as I thought."
+      ],
+      "note": "The next step opens \"The reason I'm calling you is\". Say it once, and carry on from the word \"most\".",
+      "options": [
+        {
+          "label": "Go to the problem",
+          "goto": "p-a"
+        }
+      ]
+    },
+    "o1-yes": {
+      "stage": "Opener",
+      "title": "They have heard of BrightHire",
+      "say": [
+        "Oh! Well, we'd normally be working with someone like you by now."
+      ],
+      "note": "You don't need to pitch. Let them finish.",
+      "options": [
+        {
+          "label": "They tell you what they heard",
+          "goto": "o1-ask"
+        },
+        {
+          "label": "They can't say what they heard",
+          "goto": "o1-bridge"
+        }
+      ]
+    },
+    "o1-bridge": {
+      "stage": "Opener",
+      "title": "They can't say what they heard",
+      "say": [
+        "Fair enough. Well, the reason for my call is"
+      ],
+      "note": "The next step opens \"The reason I'm calling you is\". Say it once, and carry on from the word \"most\".",
+      "options": [
+        {
+          "label": "Go to the problem",
+          "goto": "p-a"
+        }
+      ]
+    },
+    "o2": {
+      "stage": "Opener",
+      "title": "Opener 2: Tailored Permission",
+      "say": [
+        "Ian, I just finished reading your careers page",
+        "I'm gonna be honest, this is a cold call",
+        "Can I get 30 seconds to tell you why those 14 roles"
+      ],
+      "note": "Three steps, no name yet. Stop and wait.",
+      "options": [
+        {
+          "label": "Yes, go ahead",
+          "goto": "o2-yes"
+        },
+        {
+          "label": "No, or \"I'm busy\"",
+          "goto": "obj-no30"
+        }
+      ]
+    },
+    "o2-yes": {
+      "stage": "Opener",
+      "title": "They give you 30 seconds",
+      "say": [
+        "Appreciate it. It's Shahbaz from BrightHire."
+      ],
+      "options": [
+        {
+          "label": "Go to the problem",
+          "goto": "p-a"
+        }
+      ]
+    },
+    "p-a": {
+      "stage": "Problem",
+      "title": "A. Feedback from memory (the default)",
+      "say": [
+        "The reason I'm calling you is most of the heads of talent filling more than a dozen sales roles think it's ridiculous that they have to chase",
+        "The onsite was Thursday. On Monday the recruiter's still chasing scorecards, and what shows up",
+        "We help talent teams like Toast get scorecards back in 18 hours on average, by recording the interview and filling in the scorecard so",
+        "When is your schedule open for a real discovery"
+      ],
+      "note": "Stop and wait. After a yes, ask for the meeting.",
+      "options": [
+        {
+          "label": "Yes",
+          "goto": "ask-direct"
+        },
+        {
+          "label": "\"What is it?\", or they start describing how it works today",
+          "goto": "s4"
+        },
+        {
+          "label": "Their problem is the number of applicants or the phone screens",
+          "goto": "p-b"
+        },
+        {
+          "label": "They bring up fake candidates",
+          "goto": "p-c"
+        }
+      ]
+    },
+    "p-b": {
+      "stage": "Problem",
+      "title": "Switch to B: top of funnel (Screen)",
+      "say": [
+        "A recruiter can phone-screen about ten people a week",
+        "We run the first screen with an AI interviewer",
+        "When is your schedule open for a real discovery",
+        {
+          "line": "Included Health ran over 600 of these",
+          "cue": "Only if they ask who uses it"
+        }
+      ],
+      "note": "On a switch, skip the \"reason I'm calling\" sentence. Say the scene, the solution, then the ask again.",
+      "options": [
+        {
+          "label": "Yes",
+          "goto": "ask-direct"
+        },
+        {
+          "label": "\"What is it?\", or they start describing how it works today",
+          "goto": "s4"
+        },
+        {
+          "label": "It's the pile of applications, not the screens",
+          "goto": "p-b-inbound"
+        }
+      ]
+    },
+    "p-b-inbound": {
+      "stage": "Problem",
+      "title": "Switch to the application pile (Inbound)",
+      "say": [
+        "A req that used to pull 200 applicants pulls over 500.",
+        "We score every application against a rubric your team approves",
+        "When is your schedule open for a real discovery"
+      ],
+      "note": "On a switch, skip the \"reason I'm calling\" sentence. Say the scene, the solution, then the ask again. No customer result exists for Inbound, so the line names none.",
+      "options": [
+        {
+          "label": "Yes",
+          "goto": "ask-direct"
+        },
+        {
+          "label": "\"What is it?\", or they start describing how it works today",
+          "goto": "s4"
+        }
+      ]
+    },
+    "p-c": {
+      "stage": "Problem",
+      "title": "Switch to C: the fake candidate (Fraud detection)",
+      "say": [
+        "The candidate pauses before every answer",
+        "We flag fake applications, impersonation and deepfakes",
+        "When is your schedule open for a real discovery",
+        {
+          "line": "A person on your team reviews each flag.",
+          "cue": "Only if they ask how it works"
+        }
+      ],
+      "note": "On a switch, skip the \"reason I'm calling\" sentence. Say the scene, the solution, then the ask again.",
+      "options": [
+        {
+          "label": "Yes",
+          "goto": "ask-direct"
+        },
+        {
+          "label": "\"What is it?\", or they start describing how it works today",
+          "goto": "s4"
+        }
+      ]
+    },
+    "obj-budget": {
+      "stage": "Objection",
+      "title": "\"We have no budget.\"",
+      "say": [
+        "I hear ya. Nowadays, it's hard enough to keep your budget",
+        "Just so no one calls you again, is it that you're out of budget"
+      ],
+      "note": "Ask, then stop talking.",
+      "options": [
+        {
+          "label": "They answer",
+          "goto": "obj-budget-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-budget-look": {
+      "stage": "Objection",
+      "title": "No budget: sell the look",
+      "say": [
+        "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if budget ever frees up"
+      ],
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "ask-direct"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-interest": {
+      "stage": "Objection",
+      "title": "\"Not interested.\"",
+      "say": [
+        "I hear ya. I called out of the blue",
+        "Just so no one calls you again, is it that scorecards already come back on time"
+      ],
+      "note": "Ask, then stop talking.",
+      "options": [
+        {
+          "label": "They answer",
+          "goto": "obj-interest-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-interest-look": {
+      "stage": "Objection",
+      "title": "Not interested: sell the look",
+      "say": [
+        "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if feedback ever turns into a priority"
+      ],
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "ask-direct"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-notetaker": {
+      "stage": "Objection",
+      "title": "\"We already have a notetaker.\"",
+      "say": [
+        {
+          "line": "Fair. They do sourcing and outreach, and we don't.",
+          "cue": "If they named Metaview, say this in place of the first line"
+        },
+        "Makes sense. If the notes are already getting taken",
+        "Just so no one calls you again, is it that the notetaker covers"
+      ],
+      "note": "Ask, then stop talking.",
+      "options": [
+        {
+          "label": "They answer",
+          "goto": "obj-notetaker-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-notetaker-look": {
+      "stage": "Objection",
+      "title": "Notetaker: sell the look",
+      "say": [
+        "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if the notetaker ever",
+        {
+          "line": "A notetaker captures what was said in the meeting.",
+          "cue": "Only if they ask what's different"
+        }
+      ],
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "ask-direct"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-email": {
+      "stage": "Objection",
+      "title": "\"Just send me an email.\"",
+      "say": [
+        "Sure, happy to.",
+        "Just so I don't send you a brochure"
+      ],
+      "note": "Ask, then stop talking.",
+      "options": [
+        {
+          "label": "They answer",
+          "goto": "obj-email-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-email-look": {
+      "stage": "Objection",
+      "title": "Send an email: sell the look",
+      "say": [
+        "Got it, thanks. It'll be in your inbox within the hour."
+      ],
+      "options": [
+        {
+          "label": "Yes to a look once they've read it",
+          "goto": "ask-direct"
+        },
+        {
+          "label": "Email only",
+          "goto": "end-email"
+        }
+      ]
+    },
+    "obj-hiring": {
+      "stage": "Objection",
+      "title": "\"We're barely hiring right now.\"",
+      "say": [
+        "I hear ya. If there aren't many interviews",
+        "Just so no one calls you again, is it that hiring's frozen"
+      ],
+      "note": "Ask, then stop talking.",
+      "options": [
+        {
+          "label": "They answer",
+          "goto": "obj-hiring-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-hiring-look": {
+      "stage": "Objection",
+      "title": "Barely hiring: sell the look",
+      "say": [
+        "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if hiring ever picks back up",
+        {
+          "line": "Most customers are set up in less than a day.",
+          "cue": "Only if they ask how long it takes"
+        }
+      ],
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "ask-direct"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-legal": {
+      "stage": "Objection",
+      "title": "\"AI in hiring makes legal nervous.\"",
+      "say": [
+        "They should be. I'd be nervous too",
+        "Just so no one calls you again, is it that they worry about AI making the call"
+      ],
+      "note": "Ask, then stop talking.",
+      "options": [
+        {
+          "label": "They answer",
+          "goto": "obj-legal-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-legal-look": {
+      "stage": "Objection",
+      "title": "Legal: sell the look",
+      "say": [
+        "Thanks, that helps. Look, I'm not gonna settle legal's questions",
+        {
+          "line": "A person on your team makes every call.",
+          "cue": "Only if they ask who makes the decision"
+        },
+        {
+          "line": "Candidates are told up front",
+          "cue": "Only if they ask about the recording"
+        },
+        {
+          "line": "Nothing is auto-rejected on an AI score",
+          "cue": "Only if they ask how the AI is checked"
+        },
+        {
+          "line": "Your data never trains third-party models.",
+          "cue": "Only if they ask where the data goes"
+        },
+        {
+          "line": "SOC 2 Type II, and we're covered on GDPR and CCPA.",
+          "cue": "Only if they ask about security or privacy"
+        }
+      ],
+      "note": "No facts unless they ask. The look is the answer.",
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "ask-direct"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-meeting": {
+      "stage": "Objection",
+      "title": "\"I'm walking into a meeting.\"",
+      "say": [
+        "Go, I won't make you late.",
+        "Just so no one calls you again, is it that right now is the problem"
+      ],
+      "note": "Ask, then stop talking. Do not offer a call back.",
+      "options": [
+        {
+          "label": "They answer",
+          "goto": "obj-meeting-look"
+        },
+        {
+          "label": "They hang up",
+          "goto": "end-open"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-price": {
+      "stage": "Objection",
+      "title": "\"How much is it?\"",
+      "say": [
+        "Fair question. I'd want a number",
+        "I'm gonna be honest, I don't have one to quote you.",
+        "Just so I point you the right way"
+      ],
+      "note": "Ask, then stop talking.",
+      "options": [
+        {
+          "label": "They answer",
+          "goto": "obj-price-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-price-look": {
+      "stage": "Objection",
+      "title": "Price: sell the look",
+      "say": [
+        "Thanks, that helps. Look, you're probably not gonna buy this thing now. [AE] can put a real number"
+      ],
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "ask-direct"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "s4": {
+      "stage": "Discovery",
+      "title": "Stage 4: the frame (optional detour)",
+      "say": [
+        "Thanks, Ian. Two or three quick questions"
+      ],
+      "note": "Only if they asked what it is or started talking. From here they talk about 80% of the time.",
+      "options": [
+        {
+          "label": "\"Sure\"",
+          "goto": "s4-q1"
+        },
+        {
+          "label": "They'd rather just book it",
+          "goto": "ask-direct"
+        }
+      ]
+    },
+    "s4-q1": {
+      "stage": "Discovery",
+      "title": "Question 1: how it works today",
+      "say": [
+        "Can you walk me through what's happening right now with scorecards"
+      ],
+      "note": "Write down their words. On problem B, end the question \"with applicants before the first phone screen\". On C, end it \"when an interviewer suspects a candidate isn't who they say they are\".",
+      "options": [
+        {
+          "label": "They've answered",
+          "goto": "s4-q2"
+        }
+      ]
+    },
+    "s4-q2": {
+      "stage": "Discovery",
+      "title": "Question 2: what it costs",
+      "say": [
+        "How's that impacting those 14 sales roles?"
+      ],
+      "note": "Write down their words.",
+      "options": [
+        {
+          "label": "They've answered, and there's time for one more",
+          "goto": "s4-q3"
+        },
+        {
+          "label": "They've answered, and they're short on time",
+          "goto": "s5"
+        }
+      ]
+    },
+    "s4-q3": {
+      "stage": "Discovery",
+      "title": "Question 3: what fixed looks like",
+      "say": [
+        "If you could wave a magic wand"
+      ],
+      "note": "Write down their words. Never ask a fourth question.",
+      "options": [
+        {
+          "label": "They've answered",
+          "goto": "s5"
+        }
+      ]
+    },
+    "s5": {
+      "stage": "Ask",
+      "title": "Stage 5: recap in their words",
+      "say": [
+        "So right now you're dealing with"
+      ],
+      "note": "Fill the slots from the box below.",
+      "options": [
+        {
+          "label": "\"Yes, that's right\"",
+          "goto": "s5-ask"
+        },
+        {
+          "label": "They correct it: fix the recap and say it again",
+          "goto": "s5"
+        }
+      ]
+    },
+    "s5-ask": {
+      "stage": "Ask",
+      "title": "Stage 5: the meeting ask",
+      "say": [
+        "Based on what you've told me, here's how I'd use 30 minutes",
+        "You'd watch one interview go from the recording",
+        "You said [their first problem]",
+        "Given what we've covered, do you feel a move like that"
+      ],
+      "note": "Stop and wait.",
+      "options": [
+        {
+          "label": "Yes",
+          "goto": "s5-slots"
+        },
+        {
+          "label": "They hesitate",
+          "goto": "s5-hesitate"
+        }
+      ]
+    },
+    "s5-slots": {
+      "stage": "Ask",
+      "title": "Offer two time slots",
+      "say": [
+        "Perfect. Let's get it on the calendar now."
+      ],
+      "options": [
+        {
+          "label": "They pick a slot",
+          "goto": "s6"
+        },
+        {
+          "label": "Neither slot works",
+          "goto": "s6-no-slot"
+        }
+      ]
+    },
+    "s5-hesitate": {
+      "stage": "Ask",
+      "title": "They hesitate",
+      "say": [
+        "I get it. Just so no one calls you again, is it that you're not convinced"
+      ],
+      "note": "Ask, then stop talking.",
+      "options": [
+        {
+          "label": "They aren't convinced it will work",
+          "goto": "s5-h-work"
+        },
+        {
+          "label": "Now isn't the time",
+          "goto": "s5-h-time"
+        },
+        {
+          "label": "They raise cost",
+          "goto": "s5-h-cost"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "s5-h-work": {
+      "stage": "Ask",
+      "title": "Hesitation: will it work?",
+      "say": [
+        "That's fair, and I can't prove it on a cold call."
+      ],
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "s5-slots"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "s5-h-cost": {
+      "stage": "Ask",
+      "title": "Hesitation: cost",
+      "say": [
+        "Makes sense. Nobody's asking for a decision or a dollar."
+      ],
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "s5-slots"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "s5-h-time": {
+      "stage": "Ask",
+      "title": "Hesitation: now isn't the time",
+      "say": [
+        "Understood. Look, you're probably not gonna buy this thing now."
+      ],
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "s5-slots"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "s6": {
+      "stage": "Lock",
+      "title": "Stage 6: lock it",
+      "say": [
+        "I'm sending the invite now, while we're on the phone.",
+        "It should be in your inbox.",
+        "Is there anyone who should be in the room with you",
+        "Tomorrow I'll send you a short note",
+        "Thanks, Ian. [AE] will see you [day]."
+      ],
+      "note": "Send the invite before you say the second line. The invite is the deposit.",
+      "options": [
+        {
+          "label": "Invite accepted, call ended",
+          "goto": "end-booked"
+        }
+      ]
+    },
+    "s6-no-slot": {
+      "stage": "Lock",
+      "title": "They want the meeting and no slot works",
+      "say": [
+        "No problem, let's not force it."
+      ],
+      "options": [
+        {
+          "label": "They name a time",
+          "goto": "s6"
+        },
+        {
+          "label": "They'll get back to you",
+          "goto": "end-open"
+        }
+      ]
+    },
+    "end-booked": {
+      "stage": "Done",
+      "title": "Meeting booked",
+      "end": true,
+      "note": "Tomorrow, send the short note with what they told you. Copy their words out of the box below before you start a new call."
+    },
+    "end-email": {
+      "stage": "Done",
+      "title": "Email promised",
+      "end": true,
+      "note": "Send it within the hour, on the problem they picked, without the voicemail sentence. The email is in the Call script tab."
+    },
+    "end-voicemail": {
+      "stage": "Done",
+      "title": "Voicemail left",
+      "end": true,
+      "note": "Send the follow-up email now. Subject: 14 open sales roles. The text is in the Call script tab."
+    },
+    "end-no": {
+      "stage": "Done",
+      "title": "A real no",
+      "end": true,
+      "note": "Thank them, end the call and take them off the list. The script promised no one would call again."
+    },
+    "o1-ask": {
+      "stage": "Opener",
+      "title": "They told you what they heard: go to the ask",
+      "say": [
+        "Good to know. When is your schedule open"
+      ],
+      "note": "No problem and no solution on this branch. Stop and wait.",
+      "options": [
+        {
+          "label": "Yes",
+          "goto": "ask-direct"
+        },
+        {
+          "label": "\"What is it?\"",
+          "goto": "p-a"
+        }
+      ]
+    },
+    "obj-meeting-look": {
+      "stage": "Objection",
+      "title": "In a meeting: sell the look",
+      "say": [
+        "Thanks for being straight."
+      ],
+      "note": "On a yes, offer the two slots in one breath.",
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "ask-direct"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        },
+        {
+          "label": "They hang up",
+          "goto": "end-open"
+        }
+      ]
+    },
+    "obj-no30": {
+      "stage": "Objection",
+      "title": "A \"no\" to the 30 seconds",
+      "say": [
+        "I hear ya. You didn't ask for this call.",
+        "Just so no one calls you again, is it that the 14 roles are already in hand"
+      ],
+      "note": "They have heard no pitch, so nothing here mentions scorecards. Ask, then stop talking.",
+      "options": [
+        {
+          "label": "They answer",
+          "goto": "obj-no30-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-no30-look": {
+      "stage": "Objection",
+      "title": "A \"no\" to the 30 seconds: sell the look",
+      "say": [
+        "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But the people that get it"
+      ],
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "ask-direct"
+        },
+        {
+          "label": "\"What is it?\"",
+          "goto": "p-a"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "ask-direct": {
+      "stage": "Ask",
+      "title": "The meeting ask",
+      "say": [
+        "Appreciate that. The easiest way is 30 minutes"
+      ],
+      "note": "30MPC: after the first yes, shoot your shot on booking the meeting.",
+      "options": [
+        {
+          "label": "They pick a slot",
+          "goto": "s6"
+        },
+        {
+          "label": "Neither slot works",
+          "goto": "s6-no-slot"
+        },
+        {
+          "label": "They hesitate",
+          "goto": "s5-hesitate"
+        },
+        {
+          "label": "\"What is it?\"",
+          "goto": "s4"
+        }
+      ]
+    },
+    "end-open": {
+      "stage": "Done",
+      "title": "No time agreed",
+      "end": true,
+      "note": "Send the follow-up email now, without its voicemail sentence. It is in the Call script tab. Do not promise a call back."
+    }
+  }
+}

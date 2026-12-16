@@ -119,6 +119,17 @@ td:first-child { min-width: 120px; }
 .opt { display: flex; gap: 12px; align-items: baseline; text-align: left; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
 .opt:hover { border-color: var(--accent); }
 .opt kbd { flex: none; }
+.opt .what { display: block; }
+.opt .prev { display: block; margin-top: 3px; font-size: 14px; color: var(--muted); }
+.step-src { margin: 14px 0 0; font-size: 14px; }
+.linkish { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
+.practice { margin: -4px 0 12px; }
+.practice .btn { font-size: 13.5px; padding: 6px 11px; color: var(--accent); border-color: var(--accent); }
+.map { margin: 0 0 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.map summary { cursor: pointer; font-size: 14.5px; font-weight: 500; }
+.map h3 { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
+.map .steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.map .chip[aria-current="step"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 .filter.objbar { margin: 14px 0; }
 .words { display: block; font-size: 14px; color: var(--muted); margin-bottom: 14px; }
 .words textarea { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
@@ -235,6 +246,7 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
             <div id="l-lines"></div>
             <p class="step-note" id="l-note"></p>
             <div class="opts" id="l-opts" role="group" aria-label="What happens next"></div>
+            <p class="step-src" id="l-src" hidden>In the script: <button class="linkish" id="l-src-go"></button></p>
           </div>
           <div class="row">
             <button class="btn" id="l-back">Back</button>
@@ -245,6 +257,10 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
           <div class="filter objbar" id="l-objbar" role="group" aria-label="Objections">
             <span class="lbl">They object</span>
           </div>
+          <details class="map" id="l-mapbox">
+            <summary>All steps: jump to any part of the script</summary>
+            <div id="l-map"></div>
+          </details>
           <label class="words" for="l-words">Their exact words
             <textarea id="l-words" rows="3" placeholder="Type what they say during discovery. The recap repeats it back."></textarea>
           </label>
@@ -345,7 +361,9 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
       });
     }
     window.scrollTo(0, 0);
+    if (pendingScroll) { var target = $(pendingScroll); pendingScroll = null; if (target) target.scrollIntoView({ block: 'start' }); }
   }
+  var pendingScroll = null;
   document.querySelectorAll('.tab').forEach(function (t) {
     t.addEventListener('click', function () {
       var v = t.dataset.view;
@@ -402,9 +420,29 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     var opts = $('l-opts'); opts.innerHTML = '';
     (n.options || []).forEach(function (o, i) {
       var b = el('button', 'opt');
-      b.appendChild(el('kbd', '', String(i + 1))); b.appendChild(el('span', '', o.label));
+      var what = el('span', 'what'); what.appendChild(el('span', '', o.label));
+      /* Show the first line of the step this choice leads to. */
+      var next = f.nodes[o.goto], lead = next && (next.say || []).filter(function (l) { return !l.cue; })[0];
+      if (lead) what.appendChild(el('span', 'prev', 'You say: “' + (lead.t.length > 120 ? lead.t.slice(0, 117) + '…' : lead.t) + '”'));
+      b.appendChild(el('kbd', '', String(i + 1))); b.appendChild(what);
       b.addEventListener('click', function () { step(o.goto); });
       opts.appendChild(b);
+    });
+    $('l-src').hidden = !n.at;
+    if (n.at) { $('l-src-go').textContent = n.where; $('l-src-go').dataset.at = n.at; }
+    var map = $('l-map'); map.innerHTML = '';
+    f.stages.forEach(function (s) {
+      var ids = Object.keys(f.nodes).filter(function (id) { return f.nodes[id].stage === s; });
+      if (!ids.length) return;
+      map.appendChild(el('h3', '', s));
+      var box = el('div', 'steps');
+      ids.forEach(function (id) {
+        var chip = el('button', 'chip', f.nodes[id].title);
+        if (f.nodes[id] === n) chip.setAttribute('aria-current', 'step');
+        chip.addEventListener('click', function () { step(id); });
+        box.appendChild(chip);
+      });
+      map.appendChild(box);
     });
     $('l-back').disabled = c.path.length < 2;
     $('l-resume').hidden = !(n.stage === 'Objection' && c.path.some(function (id) { return f.nodes[id] && f.nodes[id].stage !== 'Objection'; }));
@@ -424,6 +462,16 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     var c = call(), f = FLOWS[state.version];
     while (c.path.length > 1 && f.nodes[c.path[c.path.length - 1]].stage === 'Objection') c.path.pop();
     save(); renderLive();
+  });
+  /* A step links to its place in the script, and a script heading links to its step. */
+  $('l-src-go').addEventListener('click', function (e) { pendingScroll = e.target.dataset.at; location.hash = 'script/' + state.version; });
+  document.querySelectorAll('.go-live').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.dataset.version, f = FLOWS[v];
+      if (!f || !f.nodes[b.dataset.node]) return;
+      state.version = v; state.live[v] = { path: [b.dataset.node], words: (state.live[v] || {}).words || '' }; save();
+      location.hash = 'live/' + v;
+    });
   });
   $('l-new').addEventListener('click', function () { state.live[state.version] = { path: [], words: '' }; save(); renderLive(); });
   $('l-words').addEventListener('input', function (e) { call().words = e.target.value; save(); });

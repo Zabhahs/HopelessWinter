@@ -72,13 +72,41 @@ def load_versions():
         for key, value in re.findall(r"^\|\s*([A-Za-z][\w ]*?)\s*\|\s*(.+?)\s*\|\s*$", parts[0], flags=re.M):
             meta[key] = value
         vid = f"v{number}"
+        flow_path = path.with_suffix(".flow.json")
+        flow = load_flow(flow_path, text) if flow_path.exists() else None
+        # Each step points at its script heading, and each heading at the step that starts it.
+        first = {}
+        for nid, node in (flow["nodes"] if flow else {}).items():
+            src = node.pop("src", None)
+            if not src:
+                continue
+            i, h2, h3 = src
+            sid = f"{vid}-{slug(h2)}"
+            node["at"] = f"h-{sid}-{slug(h3)}" if h3 else f"s-{sid}"
+            node["where"] = h3 or h2
+            if (h2, h3) not in first or i < first[(h2, h3)][0]:
+                first[(h2, h3)] = (i, nid)
+
+        def practice(h2, h3):
+            hit = first.get((h2, h3))
+            if not hit:
+                return ""
+            return (f'<p class="practice"><button class="btn go-live" data-version="{vid}" data-node="{hit[1]}">'
+                    "Practice this in Live call</button></p>")
+
         sections = []
         for title, body in zip(parts[1::2], parts[2::2]):
             title = title.strip()
             sid = f"{vid}-{slug(title)}"
-            sections.append(f'<section id="s-{sid}">\n<h2>{html.escape(title)}</h2>\n{render(body, sid)}\n</section>')
-        flow_path = path.with_suffix(".flow.json")
-        flow = load_flow(flow_path, text) if flow_path.exists() else None
+            inner = render(body, sid)
+            subs = iter(re.findall(r"^### (.+)$", body, flags=re.M))
+
+            def mark(match, title=title, sid=sid, subs=subs):
+                h3 = next(subs).strip()
+                return f'<h3 id="h-{sid}-{slug(h3)}">{match.group(1)}</h3>{practice(title, h3)}'
+
+            inner = re.sub(r"<h3[^>]*>(.*?)</h3>", mark, inner, flags=re.S)
+            sections.append(f'<section id="s-{sid}">\n<h2>{html.escape(title)}</h2>{practice(title, "")}\n{inner}\n</section>')
         versions.append({"id": vid, "file": path.name, "meta": meta, "sections": sections, "flow": flow})
     return versions
 
@@ -97,9 +125,16 @@ def load_flow(path, script_text):
     """
     flow = json.loads(path.read_text(encoding="utf-8"))
     spoken = []
-    for raw in script_text.splitlines():
+    h2 = h3 = ""
+    for i, raw in enumerate(script_text.splitlines()):
+        if raw.startswith("## "):
+            h2, h3 = raw[3:].strip(), ""
+            continue
+        if raw.startswith("### "):
+            h3 = raw[4:].strip()
+            continue
         tags = list(dict.fromkeys(TAG_RE.findall(raw)))
-        spoken += [(m.group(1), tags) for m in QUOTED.finditer(raw)]
+        spoken += [(m.group(1), tags, (i, h2, h3)) for m in QUOTED.finditer(raw)]
     problems = []
 
     def find(key):
@@ -107,7 +142,7 @@ def load_flow(path, script_text):
         texts = {s[0] for s in hits}
         if len(texts) != 1:
             problems.append(f'{"no line" if not texts else f"{len(texts)} different lines"} for "{key}"')
-            return key, []
+            return key, [], None
         # The same line can appear twice. Prefer a copy that carries tags.
         return max(hits, key=lambda s: len(s[1]))
 
@@ -115,7 +150,10 @@ def load_flow(path, script_text):
         lines = []
         for entry in node.get("say", []):
             entry = {"line": entry} if isinstance(entry, str) else entry
-            text, tags = find(entry["line"])
+            text, tags, where = find(entry["line"])
+            # The step belongs to the script heading its first line sits under.
+            if where and "src" not in node and where[1] and not entry.get("cue"):
+                node["src"] = where
             line = {"t": text, "tags": entry.get("tags") or tags or node.get("tags", [])}
             if entry.get("cue"):
                 line["cue"] = entry["cue"]
