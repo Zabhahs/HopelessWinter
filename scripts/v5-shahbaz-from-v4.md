@@ -67,7 +67,7 @@ The Live call tab has one call for each of A, B and C. Each starts at the dial a
 | What to say | Step | Source |
 |---|---|---|
 | "The reason I'm calling you is most of the heads of talent filling more than a dozen sales roles think it's ridiculous that they have to chase interviewers for feedback." | Triggering problem | **[30MPC]** adapted from "most of the CFOs of insurance defense law firms think it's ridiculous that they have to", **[BH]** "Never chase down interviewer feedback", trigger from the request |
-| "The onsite was Thursday. On Monday the recruiter's still chasing scorecards, and what shows up is three lines written from memory." | Triggering problem, the scene | **[BH]** scene: feedback from memory |
+| "Picture this: The onsite was Thursday. On Monday the recruiter's still chasing scorecards, and what shows up is three lines written from memory." | Triggering problem, the scene | **[BH]** scene: feedback from memory, **[You]** "Picture this:" added |
 | "We help talent teams like Toast get scorecards back in 18 hours on average, by recording the interview and filling in the scorecard so the interviewer just clicks submit." | One-sentence solution | **[30MPC]** structure, **[BH]** Toast, Interview Intelligence |
 | "And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?" | Interest-Based CTA | **[30MPC]** verbatim |
 | *(wait for an answer)* | Pause | |
