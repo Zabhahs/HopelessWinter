@@ -238,6 +238,7 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     <h1 class="brand">BrightHire SDR prep</h1>
     <nav class="tabs" role="tablist" aria-label="Views">
       <button class="tab" role="tab" data-view="guide" id="tab-guide">Study guide</button>
+      <button class="tab" role="tab" data-view="products" id="tab-products">Products</button>
       <button class="tab" role="tab" data-view="script" id="tab-script">Call script</button>
       <button class="tab" role="tab" data-view="live" id="tab-live">Live call</button>
       <button class="tab" role="tab" data-view="cards" id="tab-cards">Flashcards</button>
@@ -252,6 +253,10 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
   <main>
     <div class="view prose" id="guide" role="tabpanel" aria-labelledby="tab-guide">
 <!--GUIDE-->
+    </div>
+
+    <div class="view prose" id="products" role="tabpanel" aria-labelledby="tab-products" hidden>
+<!--PRODUCTS-->
     </div>
 
     <div class="view prose" id="script" role="tabpanel" aria-labelledby="tab-script" hidden>
@@ -348,7 +353,7 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
 <script id="flow-data" type="application/json"><!--FLOWS--></script>
 <script>
 (function () {
-  var VIEWS = ['guide', 'script', 'live', 'cards', 'practice'];
+  var VIEWS = ['guide', 'products', 'script', 'live', 'cards', 'practice'];
   var current = 'guide';
   var KEY = 'bhprep.v1';
   var state = { known: {}, drills: {}, deck: 'products', onlyOpen: false };

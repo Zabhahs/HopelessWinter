@@ -1,4 +1,4 @@
-"""Build index.html from docs/brighthire-prep.md, scripts/v*.md and site/cards.json.
+"""Build index.html from docs/brighthire-prep.md, docs/products.md, scripts/v*.md and site/cards.json.
 
 Run from the repo root:  python3 site/build.py
 Needs:  pip install markdown
@@ -14,6 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "docs" / "brighthire-prep.md"
 TEMPLATE = ROOT / "site" / "template.html"
 CARDS = ROOT / "site" / "cards.json"
+PRODUCTS = ROOT / "docs" / "products.md"
 SCRIPTS = ROOT / "scripts"
 OUT = ROOT / "index.html"
 
@@ -220,6 +221,10 @@ def main():
     cards = json.loads(CARDS.read_text(encoding="utf-8"))
     page = TEMPLATE.read_text(encoding="utf-8")
     page = page.replace("<!--GUIDE-->", "\n".join(views["guide"]))
+    products = PRODUCTS.read_text(encoding="utf-8")
+    title, body = products.split("\n", 1)
+    page = page.replace("<!--PRODUCTS-->", '<section id="s-products">\n<h2>' + html.escape(title.lstrip("# ").strip())
+                        + "</h2>\n" + render(body, "products") + "\n</section>")
     page = page.replace("<!--VERSIONS-->", picker)
     page = page.replace("<!--SCRIPT-->", blocks)
     page = page.replace("<!--PRACTICE-->", "\n".join(views["practice"]))
