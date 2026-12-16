@@ -221,10 +221,10 @@ def main():
     cards = json.loads(CARDS.read_text(encoding="utf-8"))
     page = TEMPLATE.read_text(encoding="utf-8")
     page = page.replace("<!--GUIDE-->", "\n".join(views["guide"]))
-    products = PRODUCTS.read_text(encoding="utf-8")
-    title, body = products.split("\n", 1)
-    page = page.replace("<!--PRODUCTS-->", '<section id="s-products">\n<h2>' + html.escape(title.lstrip("# ").strip())
-                        + "</h2>\n" + render(body, "products") + "\n</section>")
+    bits = re.split(r"^## (.+)$", PRODUCTS.read_text(encoding="utf-8"), flags=re.M)
+    page = page.replace("<!--PRODUCTS-->", "\n".join(
+        f'<section id="s-{slug(t)}">\n<h2>{html.escape(t.strip())}</h2>\n{render(b, slug(t))}\n</section>'
+        for t, b in zip(bits[1::2], bits[2::2])))
     page = page.replace("<!--VERSIONS-->", picker)
     page = page.replace("<!--SCRIPT-->", blocks)
     page = page.replace("<!--PRACTICE-->", "\n".join(views["practice"]))
