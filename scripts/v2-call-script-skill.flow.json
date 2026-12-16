@@ -52,8 +52,8 @@
       "stage": "Opener", "title": "Which opener?",
       "note": "Opener 2 while the careers page still shows the roles. Opener 1 for a second attempt, or once the postings come down.",
       "options": [
-        {"label": "Opener 2: Tailored Permission (the 14 roles)", "goto": "o2"},
-        {"label": "Opener 1: Heard The Name Tossed Around (Zoom)", "goto": "o1"}
+        {"label": "Opener 1: Heard The Name Tossed Around (Zoom)", "goto": "o1"},
+        {"label": "Opener 2: Tailored Permission (the 14 roles)", "goto": "o2"}
       ]
     },
     "o1": {
