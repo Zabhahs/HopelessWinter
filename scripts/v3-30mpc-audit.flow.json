@@ -128,7 +128,7 @@
           "goto": "o2"
         },
         {
-          "label": "Opener 1: Heard The Name Tossed Around (Zoom)",
+          "label": "Opener 1: Heard The Name Tossed Around (Toast and OneTrust)",
           "goto": "o1"
         }
       ]
@@ -214,12 +214,8 @@
           "goto": "o2-yes"
         },
         {
-          "label": "No",
+          "label": "No, or \"I'm busy\"",
           "goto": "obj-no30"
-        },
-        {
-          "label": "No: \"I'm busy\"",
-          "goto": "obj-meeting"
         }
       ]
     },
@@ -271,12 +267,13 @@
       "say": [
         "A recruiter can phone-screen about ten people a week",
         "We run the first screen with an AI interviewer",
+        "And I'm wondering if you might be open to learning more",
         {
           "line": "Included Health ran over 600 of these",
           "cue": "Only if she asks who uses it"
         }
       ],
-      "note": "On a switch, say only the scene and the solution. She has heard the ask once.",
+      "note": "On a switch, skip the \"reason I'm calling\" sentence. Say the scene, the solution, then the ask again.",
       "options": [
         {
           "label": "Yes",
@@ -297,9 +294,10 @@
       "title": "Switch to the application pile (Inbound)",
       "say": [
         "A req that used to pull 200 applicants pulls over 500.",
-        "We score every application against a rubric your team approves"
+        "We score every application against a rubric your team approves",
+        "And I'm wondering if you might be open to learning more"
       ],
-      "note": "No customer result exists for Inbound, so the line names none.",
+      "note": "On a switch, skip the \"reason I'm calling\" sentence. Say the scene, the solution, then the ask again. No customer result exists for Inbound, so the line names none.",
       "options": [
         {
           "label": "Yes",
@@ -317,12 +315,13 @@
       "say": [
         "The candidate pauses before every answer",
         "We flag fake applications, impersonation and deepfakes",
+        "And I'm wondering if you might be open to learning more",
         {
           "line": "A person on your team reviews each flag.",
           "cue": "Only if she asks how it works"
         }
       ],
-      "note": "On a switch, say only the scene and the solution.",
+      "note": "On a switch, skip the \"reason I'm calling\" sentence. Say the scene, the solution, then the ask again.",
       "options": [
         {
           "label": "Yes",
@@ -346,6 +345,10 @@
         {
           "label": "She answers",
           "goto": "obj-budget-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
         }
       ]
     },
@@ -378,6 +381,10 @@
         {
           "label": "She answers",
           "goto": "obj-interest-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
         }
       ]
     },
@@ -402,6 +409,10 @@
       "stage": "Objection",
       "title": "\"We already have a notetaker.\"",
       "say": [
+        {
+          "line": "Fair. They do sourcing and outreach, and we don't.",
+          "cue": "If she named Metaview, say this in place of the first line"
+        },
         "Makes sense. If the notes are already getting taken",
         "Just so no one calls you again, is it that the notetaker covers"
       ],
@@ -412,21 +423,8 @@
           "goto": "obj-notetaker-look"
         },
         {
-          "label": "She names Metaview",
-          "goto": "obj-notetaker-metaview"
-        }
-      ]
-    },
-    "obj-notetaker-metaview": {
-      "stage": "Objection",
-      "title": "Notetaker: she names Metaview",
-      "say": [
-        "Fair. They do sourcing and outreach, and we don't."
-      ],
-      "options": [
-        {
-          "label": "Carry on to the look",
-          "goto": "obj-notetaker-look"
+          "label": "A real no",
+          "goto": "end-no"
         }
       ]
     },
@@ -463,6 +461,10 @@
         {
           "label": "She answers",
           "goto": "obj-email-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
         }
       ]
     },
@@ -495,6 +497,10 @@
         {
           "label": "She answers",
           "goto": "obj-hiring-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
         }
       ]
     },
@@ -529,34 +535,8 @@
       "note": "Ask, then stop talking.",
       "options": [
         {
-          "label": "It's AI making the decision",
-          "goto": "obj-legal-decision"
-        },
-        {
-          "label": "It's the recording, or where the data goes",
-          "goto": "obj-legal-data"
-        }
-      ]
-    },
-    "obj-legal-decision": {
-      "stage": "Objection",
-      "title": "Legal: AI making the decision",
-      "say": [
-        "Thanks, that helps. A person on your team makes every call.",
-        "Look, I'm not gonna settle legal's questions on a cold call.",
-        {
-          "line": "Nothing is auto-rejected on an AI score",
-          "cue": "Only if she asks how the AI is checked"
-        },
-        {
-          "line": "SOC 2 Type II, and we're covered on GDPR and CCPA.",
-          "cue": "Only if she asks about security or privacy"
-        }
-      ],
-      "options": [
-        {
-          "label": "Yes to a look",
-          "goto": "ask-direct"
+          "label": "She answers",
+          "goto": "obj-legal-look"
         },
         {
           "label": "A real no",
@@ -564,12 +544,23 @@
         }
       ]
     },
-    "obj-legal-data": {
+    "obj-legal-look": {
       "stage": "Objection",
-      "title": "Legal: the recording or the data",
+      "title": "Legal: sell the look",
       "say": [
-        "Thanks, that helps. Candidates are told up front",
-        "Look, I'm not gonna settle legal's questions on a cold call.",
+        "Thanks, that helps. Look, I'm not gonna settle legal's questions",
+        {
+          "line": "A person on your team makes every call.",
+          "cue": "Only if she asks who makes the decision"
+        },
+        {
+          "line": "Candidates are told up front",
+          "cue": "Only if she asks about the recording"
+        },
+        {
+          "line": "Nothing is auto-rejected on an AI score",
+          "cue": "Only if she asks how the AI is checked"
+        },
         {
           "line": "Your data never trains third-party models.",
           "cue": "Only if she asks where the data goes"
@@ -579,6 +570,7 @@
           "cue": "Only if she asks about security or privacy"
         }
       ],
+      "note": "No facts unless she asks. The look is the answer.",
       "options": [
         {
           "label": "Yes to a look",
@@ -597,7 +589,7 @@
         "Go, I won't make you late.",
         "Just so no one calls you again, is it that right now is the problem"
       ],
-      "note": "Ask, then stop talking. Do not offer a call back: 30MPC says it never gets picked up.",
+      "note": "Ask, then stop talking. Do not offer a call back.",
       "options": [
         {
           "label": "She answers",
@@ -606,6 +598,10 @@
         {
           "label": "She hangs up",
           "goto": "end-open"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
         }
       ]
     },
@@ -622,6 +618,10 @@
         {
           "label": "She answers",
           "goto": "obj-price-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
         }
       ]
     },
@@ -717,6 +717,10 @@
         {
           "label": "\"Yes, that's right\"",
           "goto": "s5-ask"
+        },
+        {
+          "label": "She corrects it: fix the recap and say it again",
+          "goto": "s5"
         }
       ]
     },
@@ -777,6 +781,10 @@
         {
           "label": "She raises cost",
           "goto": "s5-h-cost"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
         }
       ]
     },
@@ -876,7 +884,7 @@
       "stage": "Done",
       "title": "Email promised",
       "end": true,
-      "note": "Send it within the hour, on the problem she picked. The email is in the Call script tab."
+      "note": "Send it within the hour, on the problem she picked, without the voicemail sentence. The email is in the Call script tab."
     },
     "end-voicemail": {
       "stage": "Done",
@@ -942,6 +950,10 @@
         {
           "label": "She answers",
           "goto": "obj-no30-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
         }
       ]
     },
@@ -996,7 +1008,7 @@
       "stage": "Done",
       "title": "No time agreed",
       "end": true,
-      "note": "Send the follow-up email now. It is in the Call script tab. 30MPC warns that a call back is rarely picked up, so the email has to carry it."
+      "note": "Send the follow-up email now, without its voicemail sentence. It is in the Call script tab. Do not promise a call back."
     }
   }
 }

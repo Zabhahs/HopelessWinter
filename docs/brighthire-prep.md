@@ -14,7 +14,7 @@ Ian named three things to prepare:
 
 This doc covers the first and the third. It holds the offering: what BrightHire sells, who buys it, the proof and the competitors. The script is in `scripts/`, built on the 30MPC framework, with One Call Close supplying words where 30MPC gives none.
 
-30MPC has three steps, in this order: the Context-First Cold Call Opener, the Problem Proposition, and the Mr. Miyagi Method for objections. Its one-line version is "Open with context. Pitch the problem. Handle the reaction before the objection."
+30MPC has three steps, in this order: The Context-First Cold Call Openers, The Problem Proposition, and The Mr. Miyagi Method to Handle Objections. Its one-line version is "Open with context. Pitch the problem. Handle the reaction before the objection."
 
 Every scripted line carries a source tag. A fourth tag, \[New\], marks a line written fresh where neither framework has one:
 
@@ -246,7 +246,7 @@ The mock call is won in the first 60 seconds and at the first objection, so most
 
 - [ ] Say Opener 1 and Opener 2 out loud ten times each, until neither sounds read. Both talk tracks in the article end with "Scan the QR code to hear the tone", so the sound of it counts as much as the words.
 - [ ] Record all three problem propositions and time them. Opener 2 asks Dana for 30 seconds. Proposition A with its scene runs closer to 40, so decide before the mock call whether the scene row stays.
-- [ ] Have a friend throw the objections from Stage 3 of version 3 in random order. Answer each with the three Miyagi moves in order: agree, the no-more-calls question, the test drive. "How much is it?" is a question, so answer it first.
+- [ ] Have a friend throw the objections from Stage 3 of version 3 in random order. Answer each with the three Miyagi moves in order: agree, the no-more-calls question, the test drive. Two answers swap the incentive. "Just send me an email" promises a useful email in its place. "How much is it?" is a question, so agree and then answer it.
 - [ ] After each "Just so no one calls you again" question, stay silent until the other person speaks.
 - [ ] Run the short route twice: opener, problem proposition, her yes, the meeting ask with two slots, the invite. Then run it once with the optional discovery questions.
 - [ ] Explain each product in one sentence without the words "platform", "AI-native" or "solution".

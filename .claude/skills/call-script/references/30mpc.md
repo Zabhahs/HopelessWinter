@@ -25,7 +25,7 @@ The whole framework in one line: "Open with context. Pitch the problem. Handle t
 
 The article covers the openers, the problem proposition and the Miyagi Method in detail. Gatekeepers, voicemails, follow-up emails and Part III appear only as names on the map. Do not attribute scripts or rules for those to 30MPC. Write them fresh and tag them **[New]**.
 
-The article gives three time figures and no others: the first opener makes you a peer "within the first 5 seconds of the call", the second asks for "30 seconds", and the map calls the openers and the problem proposition "The First 60 Seconds".
+The article gives three time figures about the call itself: the first opener makes you a peer "within the first 5 seconds of the call", the second asks for "30 seconds", and the map calls the openers and the problem proposition "The First 60 Seconds".
 
 ## Step 1: The Context-First Cold Call Openers
 
@@ -50,7 +50,7 @@ This opener "leads with the context about how you work with people like them. Th
 
 1. **Lead with context.** "The first words that come out of your mouth determine whether or not the prospect listens to anything else you say, so it's gotta be relevant. Before you even say your name, drop something familiar to them like competitors you work with, peers you know in their region, or a connection to their investor."
 2. **Introduce yourself.** "Since you provided something familiar to them and there's a touch of warmth, NOW you're ready to introduce yourself."
-3. **Ask the question.** Ask whether they've heard your name tossed around. "It does not matter if they've heard your name tossed around." "It's about acting like they should have."
+3. **Ask the question.** Ask whether they've heard your name tossed around. The article says "it does not matter if they've heard your name tossed around", and that "It's about acting like they should have".
 
 Branches:
 
@@ -101,7 +101,9 @@ The three steps to build one:
 
 "The biggest mistake is that you're not specific enough. I should be able to visualize the problem... and it should be damn triggering."
 
-What happens after the yes: the article says to "shoot your shot on booking the meeting". That is the next move. It gives no words for the meeting ask and none for qualifying first.
+What happens after the yes: the article says "at which point you can shoot your shot on booking the meeting". It gives no words for the meeting ask and none for qualifying first.
+
+Skill note: "you can" is a permission. This skill takes the shot as the next move, because the article offers nothing else between the yes and the meeting.
 
 Skill note: the article's own example is a single sentence that carries the scene (who, what, the feeling "think it's ridiculous"). It names no customer and no number in the solution.
 
@@ -111,13 +113,15 @@ When handling objections, "most objections are not objections to your product, b
 
 The article's example is "No Budget":
 
-1. **Agree With The Objection.** "When you agree with the objection, it feels really dumb to keep fighting someone who isn't fighting you. That gets them listening instead of reacting."
+1. **Agree With The Objection.** "When you agree with the objection, it feels really dumb to keep fighting someone who isn't fighting you. That gets them listening instead of reacting".
    "I hear ya. Nowadays, it's hard enough to keep your budget, let alone add something new."
-2. **Incentivize Conversation.** "You still don't have enough information to handle the objection and they're still not comfortable enough to hear you out yet. So get them talking and incentivize them to share more by saying… we're never gonna cold call you again."
+2. **Incentivize Conversation.** "You still don't have enough information to handle the objection and they're still not comfortable enough to hear you out yet. So get them talking and incentivize them to share more by saying… we're never gonna cold call you again".
    "Just so no one calls you again, is it that you're out of budget for this fiscal year or you get put through the wringer every time you try to buy something?"
 3. **Sell The Test Drive.** "You still don't want to sell your product because that red alert defense mode goes right back up. You want to sell the test drive: why should they take a look at the car, even if they don't buy it?"
    "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if budget ever frees up, the people that get it at least have a directional sense of what they'd want. Open to taking a look, so you at least know what's out there?"
 
-The article defines step 2 by its incentive: nobody will cold call them again. Every step 2 line carries that incentive.
+The article defines step 2 by its incentive: nobody will cold call them again.
+
+Skill note: the article states no "every" rule. This skill puts the incentive in every step 2 line, or says in the tag why a line can't carry it. The article gives the call-back warning ("The moment you try to call them back, they'll never pick up again") as the reason "Bad time?" is junk. It has no rule for a prospect who offers a call back, so a script that refuses one is applying that reasoning and should say so.
 
 Skill note: the one example the article gives asks an either/or question with two plausible reasons. The article does not state that as a rule. It is a useful shape to copy, and it comes second to the incentive.

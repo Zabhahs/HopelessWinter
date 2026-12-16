@@ -42,7 +42,7 @@ Find out, from the request or by asking once:
 | 2. Problem proposition | Triggering Problem as a scene, One-Sentence Solution, Interest-Based CTA. | 30MPC, Step 2: The Problem Proposition |
 | 3. Objection | Agree With The Objection, Incentivize Conversation, Sell The Test Drive. | 30MPC, Step 3: The Mr. Miyagi Method to Handle Objections |
 | 4. Short discovery (optional) | A frame with an agreed ending, then two or three excavation questions. | One Call Close, Parts 1 and 3 |
-| 5. Meeting ask | The meeting tied to what they said, then two time slots. With stage 4 skipped, go straight to the slots. | 30MPC says to do it; One Call Close, Parts 4, 5 and 6 supply the words |
+| 5. Meeting ask | The meeting tied to what they said, then two time slots. With stage 4 skipped, go straight to the slots. | 30MPC says you can ("shoot your shot on booking the meeting"); One Call Close, Parts 4, 5 and 6 supply the words |
 | 6. Lock it | Invite sent while on the phone, follow-up inside 48 hours. | One Call Close, Part 8 |
 
 30MPC has three steps, which are stages 1 to 3. Stages 4 to 6 are not 30MPC steps.
@@ -82,7 +82,7 @@ Present talk tracks as tables with three columns: what to say, the step it belon
 
 A script is speech. Judge it by saying it aloud.
 
-- Short sentences, one breath each, for lines written fresh. This is the skill's rule, not 30MPC's. 30MPC's own lines run to 30 or 40 words, and a quoted or adapted 30MPC line keeps its length.
+- Short sentences, one breath each, for lines written fresh. This is the skill's rule, not 30MPC's. 30MPC's four longest lines run from 32 to 48 words, and a quoted or adapted 30MPC line keeps its length.
 - Contractions and plain words. "I'm gonna be honest" is correct here.
 - Numbers a person can say: "over 500", "within a day", "about a third". Do the arithmetic honestly. If applications are up 2.7x, 200 becomes "over 500".
 - No buzzwords. 30MPC names "single source of truth", "all-in-one platform" and "leading provider of X". Company sites add their own. Translate each into what the product does to the thing the prospect touches.
