@@ -168,6 +168,11 @@ def load_flow(path, script_text):
     for obj in flow.get("objections", []):
         if obj["goto"] not in flow["nodes"]:
             problems.append(f'objection "{obj["label"]}" goes to unknown step "{obj["goto"]}"')
+    for route in flow.get("routes", []):
+        for key, value in route.get("swap", {}).items():
+            for nid in (key, value):
+                if nid not in flow["nodes"]:
+                    problems.append(f'call "{route["id"]}" swaps unknown step "{nid}"')
     if flow["start"] not in flow["nodes"]:
         problems.append(f'start step "{flow["start"]}" does not exist')
     if problems:

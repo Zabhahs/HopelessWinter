@@ -116,6 +116,8 @@ td:first-child { min-width: 120px; }
 .line .cue { display: block; font-size: 13.5px; color: var(--muted); margin-bottom: 2px; }
 .line.held { font-size: 16px; color: var(--muted); border-left: 3px dashed var(--line); padding: 6px 0 6px 14px; margin-top: 18px; }
 .line.held .cue { font-weight: 600; color: var(--ink, inherit); }
+.line.alt { border-left: 3px solid var(--t-you); padding-left: 14px; margin-top: 18px; }
+.line.alt .cue { font-weight: 600; color: var(--ink, inherit); }
 .step-note { color: var(--muted); font-size: 15px; margin: 4px 0 0; }
 .opts { display: grid; gap: 8px; margin-top: 20px; }
 .opt { display: flex; gap: 12px; align-items: baseline; text-align: left; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
@@ -133,6 +135,8 @@ td:first-child { min-width: 120px; }
 .map .steps { display: flex; flex-wrap: wrap; gap: 6px; }
 .map .chip[aria-current="step"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 .filter.objbar { margin: 14px 0; }
+.filter.routes { margin-bottom: 12px; }
+.filter.routes .chip { font-size: 14.5px; padding: 6px 14px; }
 .words { display: block; font-size: 14px; color: var(--muted); margin-bottom: 14px; }
 .words textarea { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
 .stub { margin-top: 28px; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: 14px; }
@@ -242,6 +246,9 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
 <!--VERSIONS-->
         <div class="empty" id="live-none" hidden>This version has no live flow yet. Add a <code>.flow.json</code> file beside it in <code>scripts/</code> and rebuild. The Call script tab still shows the full text.</div>
         <div id="live-body">
+          <div class="filter routes" id="l-routes" role="group" aria-label="Which call" hidden>
+            <span class="lbl">Call</span>
+          </div>
           <ol class="rail" id="l-rail" aria-label="Stage of the call"></ol>
           <div class="step" aria-live="polite">
             <h2 id="l-title"></h2>
@@ -400,20 +407,45 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     return state.live[v];
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  /* A version can hold several calls (A, B, C). Each call swaps some steps for its own. */
+  function routeOf(f, id) {
+    var rs = f.routes || [];
+    for (var i = 0; i < rs.length; i++) if (rs[i].id === id) return rs[i];
+    return rs[0] || { id: '', swap: {} };
+  }
+  function res(r, id) { return (r.swap || {})[id] || id; }
+  function reach(f, r) {
+    var seen = {}, todo = [res(r, f.start)].concat((f.objections || []).map(function (o) { return res(r, o.goto); }));
+    while (todo.length) {
+      var id = todo.pop(); if (seen[id] || !f.nodes[id]) continue;
+      seen[id] = true;
+      (f.nodes[id].options || []).forEach(function (o) { todo.push(res(r, o.goto)); });
+    }
+    return seen;
+  }
   function renderLive() {
     var f = FLOWS[state.version];
     $('live-none').hidden = !!f; $('live-body').hidden = !f;
     if (!f) return;
-    var c = call();
-    if (!c.path.length || !f.nodes[c.path[c.path.length - 1]]) c.path = [f.start];
+    var c = call(), r = routeOf(f, c.route);
+    if (!c.path.length || !f.nodes[c.path[c.path.length - 1]]) c.path = [res(r, f.start)];
     var n = f.nodes[c.path[c.path.length - 1]];
+    var rbar = $('l-routes'); rbar.hidden = !(f.routes || []).length;
+    rbar.querySelectorAll('.chip').forEach(function (b) { b.remove(); });
+    (f.routes || []).forEach(function (x) {
+      var b = el('button', 'chip', x.label);
+      b.setAttribute('aria-pressed', x.id === r.id ? 'true' : 'false');
+      b.addEventListener('click', function () { c.route = x.id; c.path = []; save(); renderLive(); });
+      rbar.appendChild(b);
+    });
     var rail = $('l-rail'); rail.innerHTML = '';
     f.stages.forEach(function (s) { var li = el('li', '', s); if (s === n.stage) li.setAttribute('aria-current', 'step'); rail.appendChild(li); });
     $('l-title').textContent = n.title;
     var lines = $('l-lines'); lines.innerHTML = '';
     (n.say || []).forEach(function (l) {
       var p = el('p', 'line');
-      if (l.cue) { p.className = 'line held'; p.appendChild(el('span', 'cue', 'Hold back. ' + l.cue)); }
+      if (l.cue && /^only if/i.test(l.cue)) { p.className = 'line held'; p.appendChild(el('span', 'cue', 'Hold back. ' + l.cue)); }
+      else if (l.cue) { p.className = 'line alt'; p.appendChild(el('span', 'cue', l.cue)); }
       p.appendChild(document.createTextNode('“' + l.t + '”'));
       (l.tags || []).forEach(function (t) { p.appendChild(el('span', 'tag tag-' + t.toLowerCase(), t)); });
       lines.appendChild(p);
@@ -424,7 +456,7 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
       var b = el('button', 'opt');
       var what = el('span', 'what'); what.appendChild(el('span', '', o.label));
       /* Show the first line of the step this choice leads to. */
-      var next = f.nodes[o.goto], lead = next && (next.say || []).filter(function (l) { return !l.cue; })[0];
+      var next = f.nodes[res(r, o.goto)], lead = next && (next.say || []).filter(function (l) { return !l.cue; })[0];
       if (lead) what.appendChild(el('span', 'prev', 'You say: “' + (lead.t.length > 120 ? lead.t.slice(0, 117) + '…' : lead.t) + '”'));
       b.appendChild(el('kbd', '', String(i + 1))); b.appendChild(what);
       b.addEventListener('click', function () { step(o.goto); });
@@ -433,8 +465,9 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     $('l-src').hidden = !n.at;
     if (n.at) { $('l-src-go').textContent = n.where; $('l-src-go').dataset.at = n.at; }
     var map = $('l-map'); map.innerHTML = '';
+    var live = reach(f, r);
     f.stages.forEach(function (s) {
-      var ids = Object.keys(f.nodes).filter(function (id) { return f.nodes[id].stage === s; });
+      var ids = Object.keys(f.nodes).filter(function (id) { return f.nodes[id].stage === s && (live[id] || f.nodes[id] === n); });
       if (!ids.length) return;
       map.appendChild(el('h3', '', s));
       var box = el('div', 'steps');
@@ -458,7 +491,7 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     });
     if ($('l-words').value !== c.words) $('l-words').value = c.words || '';
   }
-  function step(id) { call().path.push(id); save(); renderLive(); window.scrollTo(0, 0); }
+  function step(id) { var c = call(); c.path.push(res(routeOf(FLOWS[state.version], c.route), id)); save(); renderLive(); window.scrollTo(0, 0); }
   $('l-back').addEventListener('click', function () { var c = call(); if (c.path.length > 1) { c.path.pop(); save(); renderLive(); } });
   $('l-resume').addEventListener('click', function () {
     var c = call(), f = FLOWS[state.version];
@@ -471,11 +504,14 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     b.addEventListener('click', function () {
       var v = b.dataset.version, f = FLOWS[v];
       if (!f || !f.nodes[b.dataset.node]) return;
-      state.version = v; state.live[v] = { path: [b.dataset.node], words: (state.live[v] || {}).words || '' }; save();
+      /* A step that belongs to one call opens that call. Any other step keeps the call already chosen. */
+      var was = state.live[v] || {}, node = b.dataset.node, rid = was.route;
+      (f.routes || []).forEach(function (x) { Object.keys(x.swap || {}).forEach(function (k) { if (x.swap[k] === node) rid = x.id; }); });
+      state.version = v; state.live[v] = { path: [res(routeOf(f, rid), node)], words: was.words || '', route: rid }; save();
       location.hash = 'live/' + v;
     });
   });
-  $('l-new').addEventListener('click', function () { state.live[state.version] = { path: [], words: '' }; save(); renderLive(); });
+  $('l-new').addEventListener('click', function () { state.live[state.version] = { path: [], words: '', route: call().route }; save(); renderLive(); });
   $('l-words').addEventListener('input', function (e) { call().words = e.target.value; save(); });
   document.addEventListener('keydown', function (e) {
     if ($('live').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
