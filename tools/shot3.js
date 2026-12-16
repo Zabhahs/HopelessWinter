@@ -1,0 +1,22 @@
+const { chromium } = require('playwright');
+const path = require('path');
+(async () => {
+  const file = 'file://' + path.resolve(process.argv[2]);
+  const out = process.argv[3];
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1200, height: 900 } });
+  const errors = [];
+  p.on('pageerror', e => errors.push(String(e)));
+  await p.goto(file + '#script/v3'); await p.reload();
+  await p.screenshot({ path: out + '/v3-script.png' });
+  await p.goto(file + '#script/v1'); await p.reload();
+  await p.screenshot({ path: out + '/v1-script.png' });
+  await p.goto(file + '#live/v3'); await p.reload();
+  await p.screenshot({ path: out + '/v3-live.png' });
+  await p.goto(file + '#cards'); await p.reload();
+  await p.screenshot({ path: out + '/cards.png' });
+  await p.goto(file + '#practice'); await p.reload();
+  await p.screenshot({ path: out + '/practice.png', fullPage: true });
+  console.log(await p.evaluate(() => [...document.querySelectorAll('.vchip')].map(c => c.textContent.trim()).join(' | ')), errors);
+  await b.close();
+})();
