@@ -1,0 +1,844 @@
+{
+  "stages": [
+    "Dial",
+    "Opener",
+    "Problem",
+    "Story",
+    "Objection",
+    "Discovery",
+    "Ask",
+    "Lock",
+    "Done"
+  ],
+  "start": "dial",
+  "objections": [
+    {
+      "label": "No budget",
+      "goto": "obj-budget"
+    },
+    {
+      "label": "ATS difference",
+      "goto": "obj-ats"
+    },
+    {
+      "label": "Not interested",
+      "goto": "obj-interest"
+    },
+    {
+      "label": "Have a notetaker",
+      "goto": "obj-notetaker"
+    },
+    {
+      "label": "Send an email",
+      "goto": "obj-email"
+    },
+    {
+      "label": "Legal and AI",
+      "goto": "obj-legal"
+    }
+  ],
+  "nodes": {
+    "dial": {
+      "stage": "Dial",
+      "title": "Who picks up?",
+      "say": [],
+      "note": "Before dialing: [AE]'s name, two slots, Ian's email.",
+      "options": [
+        {
+          "label": "Ian picks up",
+          "goto": "pick-opener"
+        },
+        {
+          "label": "No answer",
+          "goto": "voicemail"
+        }
+      ]
+    },
+    "pick-opener": {
+      "stage": "Opener",
+      "title": "Which opener?",
+      "say": [],
+      "note": "Heard The Name by default.",
+      "options": [
+        {
+          "label": "Heard The Name Tossed Around (Toast and OneTrust)",
+          "goto": "o1"
+        },
+        {
+          "label": "Tailored Permission (the 14 roles)",
+          "goto": "o2"
+        }
+      ]
+    },
+    "o1": {
+      "stage": "Opener",
+      "title": "Heard The Name Tossed Around",
+      "say": [
+        "Hey Ian, we work",
+        "It's Shahbaz from BrightHire …",
+        "Heard the name tossed around?"
+      ],
+      "note": "Wait. Either answer is fine.",
+      "options": [
+        {
+          "label": "No, never heard of you",
+          "goto": "o1-no"
+        },
+        {
+          "label": "Yes, I've heard of you",
+          "goto": "o1-yes"
+        }
+      ]
+    },
+    "o1-yes": {
+      "stage": "Opener",
+      "title": "He has heard of BrightHire",
+      "say": [
+        "Oh! Well"
+      ],
+      "note": "You don't need to pitch. Let him finish.",
+      "options": [
+        {
+          "label": "He tells you what he heard",
+          "goto": "o1-ask"
+        },
+        {
+          "label": "He can't say what he heard",
+          "goto": "o1-bridge"
+        }
+      ]
+    },
+    "o2": {
+      "stage": "Opener",
+      "title": "Tailored Permission",
+      "say": [
+        "Ian, I just finished reading your careers page",
+        "I'm gonna be honest, this is a cold call",
+        "Can I get 30 seconds to tell you why those"
+      ],
+      "note": "Three steps, no name yet. Stop and wait.",
+      "options": [
+        {
+          "label": "Yes, go ahead",
+          "goto": "o2-yes"
+        },
+        {
+          "label": "No, or \"I'm busy\"",
+          "goto": "obj-no30"
+        }
+      ]
+    },
+    "o2-yes": {
+      "stage": "Opener",
+      "title": "He gives you 30 seconds",
+      "say": [
+        "Thanks. It's Shahbaz from BrightHire."
+      ],
+      "options": [
+        {
+          "label": "Go to the 30-second cut",
+          "goto": "cut"
+        }
+      ]
+    },
+    "obj-budget": {
+      "stage": "Objection",
+      "title": "\"We don't have budget\"",
+      "say": [
+        "I hear ya. Nowadays",
+        "Just so no one calls you again, is it that you're out of budget"
+      ],
+      "options": [
+        {
+          "label": "He answers",
+          "goto": "obj-budget-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-ats": {
+      "stage": "Objection",
+      "title": "\"How is this different from my ATS?\"",
+      "say": [
+        "Fair question. Greenhouse does a lot",
+        "Just so no one calls you again, is it that Greenhouse's notetaker"
+      ],
+      "note": "Every line has to stay true for a Greenhouse shop.",
+      "options": [
+        {
+          "label": "He answers",
+          "goto": "obj-ats-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-interest": {
+      "stage": "Objection",
+      "title": "\"Not interested\"",
+      "say": [
+        "That's fair. You didn't ask",
+        "Just so no one calls you again, is it that scorecards come in on time"
+      ],
+      "options": [
+        {
+          "label": "He answers",
+          "goto": "obj-interest-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-notetaker": {
+      "stage": "Objection",
+      "title": "\"We already have a notetaker\"",
+      "say": [
+        "Makes sense. There's a notetaker",
+        "Just so no one calls you again, is it the one built into"
+      ],
+      "options": [
+        {
+          "label": "He answers",
+          "goto": "obj-notetaker-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-email": {
+      "stage": "Objection",
+      "title": "\"Just send me an email\"",
+      "say": [
+        "Happy to. It's easier",
+        "Just so no one calls you again, and so I send"
+      ],
+      "options": [
+        {
+          "label": "He answers",
+          "goto": "obj-email-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-email-only": {
+      "stage": "Objection",
+      "title": "He still wants only the email",
+      "say": [
+        "No problem. I'll send it now."
+      ],
+      "options": [
+        {
+          "label": "Address confirmed",
+          "goto": "end-email"
+        }
+      ]
+    },
+    "obj-legal": {
+      "stage": "Objection",
+      "title": "\"AI and recording make legal nervous\"",
+      "say": [
+        "It should. It's candidate data",
+        "Just so no one calls you again, is it the recording"
+      ],
+      "options": [
+        {
+          "label": "He answers",
+          "goto": "obj-legal-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-no30": {
+      "stage": "Objection",
+      "title": "A no to the 30 seconds",
+      "say": [
+        "Fair enough. I did just call you cold.",
+        "Just so no one calls you again, is it that you don't take cold calls"
+      ],
+      "note": "He has heard no pitch yet.",
+      "options": [
+        {
+          "label": "He answers",
+          "goto": "obj-no30-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-hesitate": {
+      "stage": "Ask",
+      "title": "He hesitates at the meeting ask",
+      "say": [
+        "I get it. Thirty minutes",
+        "Just so no one calls you again, is it that you're not convinced"
+      ],
+      "options": [
+        {
+          "label": "He answers",
+          "goto": "obj-hesitate-look"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "slots": {
+      "stage": "Ask",
+      "title": "Offer the two slots again",
+      "say": [
+        "Would [slot 1] or [slot 2] work better?"
+      ],
+      "options": [
+        {
+          "label": "He picks a slot",
+          "goto": "s6"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "s4": {
+      "stage": "Discovery",
+      "title": "Discovery: two questions",
+      "say": [
+        "Can I ask you two quick things",
+        "Can you walk me through what happens right now",
+        "What does that cost you",
+        "So right now [what he said]"
+      ],
+      "note": "He should be doing most of the talking. Write his words down.",
+      "options": [
+        {
+          "label": "He agrees with the recap",
+          "goto": "ask"
+        },
+        {
+          "label": "He'd rather just book it",
+          "goto": "ask"
+        }
+      ]
+    },
+    "s6": {
+      "stage": "Lock",
+      "title": "Send the invite now",
+      "say": [
+        "I'm sending the invite now, while",
+        "Tell me when it lands.",
+        "I'll send you a short note tomorrow",
+        "Thanks, Ian. Talk then."
+      ],
+      "note": "Send the invite before the second line.",
+      "options": [
+        {
+          "label": "Invite landed, call ended",
+          "goto": "end-booked"
+        }
+      ]
+    },
+    "end-booked": {
+      "stage": "Done",
+      "title": "Meeting booked",
+      "say": [],
+      "note": "Send the short note tomorrow.",
+      "end": true
+    },
+    "end-email": {
+      "stage": "Done",
+      "title": "Email promised",
+      "say": [],
+      "note": "Send it within the hour.",
+      "end": true
+    },
+    "end-voicemail": {
+      "stage": "Done",
+      "title": "Voicemail left",
+      "say": [],
+      "note": "Send the follow-up email now. It is in the Call script tab.",
+      "end": true
+    },
+    "end-no": {
+      "stage": "Done",
+      "title": "A real no",
+      "say": [
+        "Understood. I'll take you off our list, and nobody"
+      ],
+      "note": "Take him off the list. The script promised no more calls.",
+      "end": true
+    },
+    "voicemail": {
+      "stage": "Dial",
+      "title": "Voicemail",
+      "say": [
+        "Ian, I saw the 14",
+        "It's Shahbaz from BrightHire.",
+        "Picture one of those interviews on a Thursday",
+        "We put your Greenhouse scorecard's questions beside the Zoom call and draft the answers in from what the candidate said.",
+        "I'm sending you a short email now."
+      ],
+      "note": "It asks for nothing.",
+      "options": [
+        {
+          "label": "Voicemail left",
+          "goto": "end-voicemail"
+        }
+      ]
+    },
+    "o1-no": {
+      "stage": "Opener",
+      "title": "He hasn't heard of BrightHire",
+      "say": [
+        "Ha! Guess"
+      ],
+      "options": [
+        {
+          "label": "Go to the problem",
+          "goto": "prop"
+        }
+      ]
+    },
+    "o1-ask": {
+      "stage": "Opener",
+      "title": "He told you what he heard",
+      "say": [
+        "Good to know. I'd rather",
+        "And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?"
+      ],
+      "note": "No pitch. Stop and wait.",
+      "options": [
+        {
+          "label": "Yes",
+          "goto": "ask"
+        },
+        {
+          "label": "\"What is it?\"",
+          "goto": "s2"
+        }
+      ]
+    },
+    "o1-bridge": {
+      "stage": "Opener",
+      "title": "He can't say what he heard",
+      "say": [
+        "Fair enough. Well, the reason"
+      ],
+      "options": [
+        {
+          "label": "Go to the problem",
+          "goto": "prop"
+        }
+      ]
+    },
+    "prop": {
+      "stage": "Problem",
+      "title": "The problem proposition",
+      "say": [
+        "You've got 14 sales roles open, so picture",
+        "The final interview was Thursday.",
+        "It's Monday, and your recruiter's",
+        "What comes in is three lines",
+        "And she's got to walk",
+        "We put your Greenhouse scorecard's questions beside the Zoom call and draft the answers in from what the candidate said, so nobody's chasing feedback.",
+        "And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?"
+      ],
+      "note": "Slot S1 is the scene. One sentence of solution, the ask, then silence. 38 seconds.",
+      "options": [
+        {
+          "label": "Yes",
+          "goto": "ask"
+        },
+        {
+          "label": "\"What is it?\"",
+          "goto": "s2"
+        },
+        {
+          "label": "He starts describing his own process",
+          "goto": "s4"
+        }
+      ]
+    },
+    "cut": {
+      "stage": "Problem",
+      "title": "The 30-second cut",
+      "say": [
+        "You've got 14 sales roles open. Picture one",
+        "We put your Greenhouse scorecard's questions beside the Zoom call and draft the answers in from what the candidate said, so nobody's chasing feedback.",
+        "And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?"
+      ],
+      "note": "Three sentences. Stop and wait.",
+      "options": [
+        {
+          "label": "Yes",
+          "goto": "ask"
+        },
+        {
+          "label": "\"What is it?\"",
+          "goto": "s2"
+        },
+        {
+          "label": "He starts describing his own process",
+          "goto": "s4"
+        }
+      ]
+    },
+    "s2": {
+      "stage": "Story",
+      "title": "Slot S2: the picture",
+      "say": [
+        "It's hiring software that sits",
+        "Picture that same Thursday",
+        "Your interviewer opens Zoom",
+        "The call's recorded and transcribed.",
+        "When it ends, the notes",
+        "The interviewer reads it",
+        "So Monday, when your sales leader"
+      ],
+      "note": "He asked, so tell him. Stop at the first sign he has heard enough.",
+      "options": [
+        {
+          "label": "Go to the meeting ask",
+          "goto": "ask"
+        },
+        {
+          "label": "He asks who uses it, or whether it works",
+          "goto": "s3"
+        },
+        {
+          "label": "He brings up applicant volume",
+          "goto": "s4m"
+        }
+      ]
+    },
+    "s3": {
+      "stage": "Story",
+      "title": "Slot S3: customer results",
+      "say": [
+        {
+          "line": "Toast gets scorecards back",
+          "cue": "Only if he asks who uses it, or how fast"
+        },
+        {
+          "line": "Thoughtworks used to wait 32 hours on average for a scorecard",
+          "cue": "Only if he asks whether it works"
+        },
+        {
+          "line": "OneTrust got back over 1,800 hours in 2025.",
+          "cue": "Only if he asks what it saves"
+        },
+        {
+          "line": "Steer runs on Greenhouse with one recruiter",
+          "cue": "Only if he asks who else is on Greenhouse"
+        },
+        {
+          "line": "The panel beside the video",
+          "cue": "Only if he asks what it's called"
+        },
+        {
+          "line": "The context moves with the candidate",
+          "cue": "Only if he asks about the stages before the interview"
+        }
+      ],
+      "note": "One row per question, then back to the ask.",
+      "options": [
+        {
+          "label": "Back to the meeting ask",
+          "goto": "ask"
+        }
+      ]
+    },
+    "s4m": {
+      "stage": "Story",
+      "title": "Slot S4: the market",
+      "say": [
+        "It's an employer's market.",
+        "Gem's benchmark says",
+        "So you want the best one"
+      ],
+      "note": "Only because he raised volume. Say it once.",
+      "options": [
+        {
+          "label": "Back to the meeting ask",
+          "goto": "ask"
+        }
+      ]
+    },
+    "obj-budget-look": {
+      "stage": "Objection",
+      "title": "No budget: sell the look",
+      "say": [
+        "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if budget ever frees up",
+        {
+          "line": "Right now your recruiters spend hours",
+          "cue": "Only if he asks why a look is worth it with no money"
+        },
+        {
+          "line": "OneTrust measured theirs.",
+          "cue": "Only if he asks why a look is worth it with no money"
+        },
+        {
+          "line": "And across 25,000 candidates",
+          "cue": "Only if he asks about quality"
+        },
+        {
+          "line": "So you'd be saving the hours",
+          "cue": "Only if you told the hours story"
+        }
+      ],
+      "note": "Slot S5 rows wait for his question.",
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "ask"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-ats-look": {
+      "stage": "Objection",
+      "title": "ATS difference: sell the look",
+      "say": [
+        "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if Greenhouse's notes",
+        {
+          "line": "Greenhouse holds the scorecard.",
+          "cue": "Only if he asks again what the difference is"
+        },
+        {
+          "line": "Greenhouse stays your system of record.",
+          "cue": "Only if he asks where the data lives"
+        },
+        {
+          "line": "Steer runs on Greenhouse too.",
+          "cue": "Only if he asks who else on Greenhouse uses it"
+        }
+      ],
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "ask"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-interest-look": {
+      "stage": "Objection",
+      "title": "Not interested: sell the look",
+      "say": [
+        "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if scorecards ever turn"
+      ],
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "ask"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-notetaker-look": {
+      "stage": "Objection",
+      "title": "Notetaker: sell the look",
+      "say": [
+        "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if the notetaker ever comes up",
+        {
+          "line": "A general notetaker captures",
+          "cue": "Only if he asks what the gap is"
+        },
+        {
+          "line": "They've got sourcing and outreach",
+          "cue": "Only if he names Metaview"
+        }
+      ],
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "ask"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-email-look": {
+      "stage": "Objection",
+      "title": "Send an email: sell the look",
+      "say": [
+        "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. Open to taking a look once you've read it"
+      ],
+      "options": [
+        {
+          "label": "Yes to a look once he's read it",
+          "goto": "ask"
+        },
+        {
+          "label": "Email only",
+          "goto": "obj-email-only"
+        }
+      ]
+    },
+    "obj-legal-look": {
+      "stage": "Objection",
+      "title": "Legal: sell the look",
+      "say": [
+        "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if legal ever says yes",
+        {
+          "line": "We're SOC 2",
+          "cue": "Only if he asks about security or certifications"
+        },
+        {
+          "line": "What that means is",
+          "cue": "Only if he asks what the badges mean"
+        },
+        {
+          "line": "So you're handing",
+          "cue": "Only if he asks what the badges mean"
+        },
+        {
+          "line": "The report's in our Trust Center",
+          "cue": "Only if he asks for proof"
+        },
+        {
+          "line": "Candidates are told it's recorded",
+          "cue": "Only if he asks about the recording or consent"
+        },
+        {
+          "line": "Opting out doesn't",
+          "cue": "Only if he asks what happens to a candidate who opts out"
+        },
+        {
+          "line": "At Tinuiti",
+          "cue": "Only if he asks whether candidates mind"
+        },
+        {
+          "line": "Nothing is auto-rejected",
+          "cue": "Only if he asks whether the AI decides"
+        },
+        {
+          "line": "There's an outside bias audit",
+          "cue": "Only if he asks about bias or where the data goes"
+        }
+      ],
+      "note": "No facts unless he asks.",
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "ask"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "obj-no30-look": {
+      "stage": "Objection",
+      "title": "A no to the 30 seconds: sell the look",
+      "say": [
+        "Thanks. It's Shahbaz from BrightHire. Look"
+      ],
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "no30-yes"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "no30-yes": {
+      "stage": "Ask",
+      "title": "Yes after a no to the 30 seconds",
+      "say": [
+        "We put your Greenhouse scorecard's questions beside the Zoom call and draft the answers in from what the candidate said, so nobody's chasing feedback.",
+        "Perfect. Let's get you thirty minutes with [AE].",
+        "You'd watch one interview go from the call",
+        "Would [slot 1] or [slot 2] work better?"
+      ],
+      "note": "He still hasn't heard the pitch. One sentence, then the ask.",
+      "options": [
+        {
+          "label": "He picks a slot",
+          "goto": "s6"
+        },
+        {
+          "label": "He hesitates",
+          "goto": "obj-hesitate"
+        }
+      ]
+    },
+    "obj-hesitate-look": {
+      "stage": "Ask",
+      "title": "Hesitation: sell the look",
+      "say": [
+        "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. Open to taking a look, so you at least know what's out there?"
+      ],
+      "options": [
+        {
+          "label": "Yes to a look",
+          "goto": "slots"
+        },
+        {
+          "label": "A real no",
+          "goto": "end-no"
+        }
+      ]
+    },
+    "ask": {
+      "stage": "Ask",
+      "title": "Ask for the meeting: two slots",
+      "say": [
+        "Perfect. Let's get you thirty minutes with [AE].",
+        "You'd watch one interview go from the call",
+        "Would [slot 1] or [slot 2] work better?"
+      ],
+      "note": "Slot S6 is the middle line.",
+      "options": [
+        {
+          "label": "He picks a slot",
+          "goto": "s6"
+        },
+        {
+          "label": "He hesitates",
+          "goto": "obj-hesitate"
+        },
+        {
+          "label": "He asks who uses it, or whether it works",
+          "goto": "s3"
+        },
+        {
+          "label": "He brings up applicant volume",
+          "goto": "s4m"
+        }
+      ]
+    }
+  }
+}

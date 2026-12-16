@@ -27,6 +27,8 @@
   --t-new-bg: #e8ebf0;
   --t-you: #7a5200;
   --t-you-bg: #f8ecd0;
+  --t-sz: #0b6470;
+  --t-sz-bg: #dff1f3;
   --good: #1c7046;
   --bad: #b3261e;
   --font-display: "Newsreader", Georgia, "Times New Roman", serif;
@@ -39,7 +41,7 @@
     --bg: #12151b; --surface: #1a1f28; --ink: #e6e9ef; --muted: #99a3b2; --line: #2b323e;
     --accent: #a597ff; --accent-soft: #262346;
     --t-30mpc: #6fd3a0; --t-30mpc-bg: #17322a; --t-occ: #f09a94; --t-occ-bg: #3a2020;
-    --t-bh: #b3a8ff; --t-bh-bg: #262346; --t-new: #aab3c1; --t-new-bg: #2a303b; --t-you: #e8c46e; --t-you-bg: #3a2f14; --good: #6fd3a0; --bad: #ff9d94;
+    --t-bh: #b3a8ff; --t-bh-bg: #262346; --t-new: #aab3c1; --t-new-bg: #2a303b; --t-you: #e8c46e; --t-you-bg: #3a2f14; --t-sz: #7fd3dd; --t-sz-bg: #15333a; --good: #6fd3a0; --bad: #ff9d94;
     color-scheme: dark;
   }
 }
@@ -47,7 +49,7 @@
   --bg: #12151b; --surface: #1a1f28; --ink: #e6e9ef; --muted: #99a3b2; --line: #2b323e;
   --accent: #a597ff; --accent-soft: #262346;
   --t-30mpc: #6fd3a0; --t-30mpc-bg: #17322a; --t-occ: #f09a94; --t-occ-bg: #3a2020;
-  --t-bh: #b3a8ff; --t-bh-bg: #262346; --t-new: #aab3c1; --t-new-bg: #2a303b; --t-you: #e8c46e; --t-you-bg: #3a2f14; --good: #6fd3a0; --bad: #ff9d94;
+  --t-bh: #b3a8ff; --t-bh-bg: #262346; --t-new: #aab3c1; --t-new-bg: #2a303b; --t-you: #e8c46e; --t-you-bg: #3a2f14; --t-sz: #7fd3dd; --t-sz-bg: #15333a; --good: #6fd3a0; --bad: #ff9d94;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -97,6 +99,7 @@ td:first-child { min-width: 120px; }
 .tag-bh { color: var(--t-bh); background: var(--t-bh-bg); }
 .tag-new { color: var(--t-new); background: var(--t-new-bg); }
 .tag-you { color: var(--t-you); background: var(--t-you-bg); }
+.tag-sz { color: var(--t-sz); background: var(--t-sz-bg); }
 .filter.versions { margin-bottom: 12px; }
 .vchip b { font: 500 12px/1 var(--font-mono); margin-right: 4px; }
 .vmeta { margin: 0 0 28px; padding: 4px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
@@ -154,7 +157,8 @@ td:first-child { min-width: 120px; }
 #script[data-filter="occ"] [data-tags~="occ"],
 #script[data-filter="bh"] [data-tags~="bh"],
 #script[data-filter="new"] [data-tags~="new"],
-#script[data-filter="you"] [data-tags~="you"] { opacity: 1; }
+#script[data-filter="you"] [data-tags~="you"],
+#script[data-filter="sz"] [data-tags~="sz"] { opacity: 1; }
 
 .drill { list-style: none; padding: 0 !important; }
 .drill li { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
@@ -260,6 +264,7 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
         <button class="chip" data-filter="bh" aria-pressed="false"><span class="tag tag-bh">BH</span> BrightHire facts</button>
         <button class="chip" data-filter="new" aria-pressed="false"><span class="tag tag-new">New</span> Written for this script</button>
         <button class="chip" data-filter="you" aria-pressed="false"><span class="tag tag-you">You</span> Your hand edits</button>
+        <button class="chip" data-filter="sz" aria-pressed="false"><span class="tag tag-sz">SZ</span> Scherezad's notes</button>
       </div>
 <!--SCRIPT-->
     </div>

@@ -1,8 +1,10 @@
 # Version 7 against version 6: comparison audit
 
-2026-12-16. Compared: `scripts/v6-lean-30mpc.md` (last reviewed version) and `drafts/v7-scherezad-storytelling.md` (draft, written without sight of v6, and read here as revised later the same day).
+2026-12-16. Compared: `scripts/v6-lean-30mpc.md` (last reviewed version) and `scripts/v7-scherezad-storytelling.md` (draft, written without sight of v6, and read here as revised later the same day).
 
 This document is for deciding what a merged version should contain. Thirteen decisions are listed under "Synthesis flags for review". Each carries a recommendation and is left open. Nothing here has been applied to either script.
+
+Since this was written, version 7 moved from `drafts/` to `scripts/` with a flow file, the build learned the `[SZ]` tag, and version 8 took up flags 2, 3, 7 and 12. The statements below about version 7 having no flow and sitting outside the build describe it as it was.
 
 Word counts are spoken words. Seconds are at 150 words a minute, so 10 words take 4 seconds. Facts about BrightHire come from the fact file (`.claude/skills/call-script/references/brighthire.md`) or from today's site check of Scherezad's claims. Scherezad's own words are quoted only where v7 reproduces them in its Held lines table, source tags or notes. Where v7 gives a paraphrase, this document says so.
 
