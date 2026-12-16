@@ -7,7 +7,7 @@
 | Date | 2026-12-16 |
 | Basis | Version 5 |
 | Status | Submitted for review |
-| Audit | Cut from the findings of two auditors who read version 5 against the 30MPC article. The finished file has not been re-checked yet. |
+| Audit | Three auditors read version 5 against the 30MPC article before the cut. A fourth read this file: every row tagged verbatim matches the article word for word, and its other findings are applied. |
 
 Shahbaz, an SDR at BrightHire, is calling Ian, Head of Talent at a 2,000-person software company on Greenhouse and Zoom. The careers page lists 14 open sales roles. The call wants one thing: 30 minutes with an account executive.
 
@@ -15,7 +15,7 @@ Italic rows are pauses. Square brackets are slots to fill. "From the request" me
 
 ## Stage 1: the opener
 
-Default is Opener 2. Opener 1 is for a second attempt, or once the postings come down. Say both aloud until they sound like a peer calling. The article's talk tracks end with "Scan the QR code to hear the tone".
+Default is Opener 2. Opener 1 is for a second attempt, or once the postings come down. Say both aloud until they sound like a peer calling.
 
 ### Opener 1: Heard The Name Tossed Around
 
@@ -50,7 +50,7 @@ Default is A. Fourteen open sales roles mean a lot of interview loops, and each 
 
 Switch to B if Ian says the problem is applicants or phone screens. Switch to C only if he brings up fake candidates. From B or C, switch to A if he says it is late feedback. On a switch say two sentences: that proposition's solution, then the ask. He has just named the problem, so don't describe it back to him.
 
-After a yes, go straight to the meeting ask.
+After a yes, go straight to the meeting ask. "What is it?" counts as a yes: answer in one line, then ask.
 
 ### A. Feedback from memory (Interview Intelligence), the default
 
@@ -73,7 +73,7 @@ After a yes, go straight to the meeting ask.
 | "It asks the questions your recruiter approved." | Only if they ask what it asks, or who controls it | **[BH]** Screen |
 | "Included Health. Over 600 AI screens in three months." | Only if they ask who uses it | **[BH]** Included Health |
 
-If the problem is the pile of applications and not the screens, say this solution and the same ask. Inbound runs on Greenhouse. No customer result exists for it.
+If the problem is the pile of applications and not the screens, say this solution and the same ask. Inbound runs on Greenhouse.
 
 | What to say | Step | Source |
 |---|---|---|
@@ -84,18 +84,16 @@ If the problem is the pile of applications and not the screens, say this solutio
 
 | What to say | Step | Source |
 |---|---|---|
-| "The reason I'm calling you is most of the heads of talent hiring over video think it's ridiculous that they have to wonder whether the candidate pausing before every answer is being fed the lines off-screen." | Triggering problem | **[30MPC]** adapted the same way as A. **[BH]** scene: the fake candidate. |
+| "The reason I'm calling you is most of the heads of talent filling more than a dozen sales roles over video think it's ridiculous that they have to wonder whether the candidate pausing before every answer is being fed the lines off-screen." | Triggering problem | **[30MPC]** adapted the same way as A. **[BH]** scene: the fake candidate. Trigger from the request. |
 | "We help other talent teams catch fake candidates before the offer by flagging AI-coached answers, impersonation and deepfakes at every stage." | One-sentence solution | **[30MPC]** adapted: "We help other … by …" are the article's words. **[BH]** Fraud detection. |
 | "And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?" | Interest-Based CTA | **[30MPC]** verbatim |
 | *(wait for an answer)* | Pause | |
-| "A person on your team reviews each flag. On Zoom you also get identity, device and deepfake checks." | Only if they ask how it works | **[BH]** Fraud detection, Zoom-only signals |
+| "A person reviews every flag. On Zoom you also get identity, device and deepfake checks." | Only if they ask how it works | **[BH]** Fraud detection, Zoom-only signals |
 | "Gartner projects that one in four candidate profiles will be fake by 2028." | Only if they ask how common it is | **[BH]** Gartner projection, "projects" kept |
-
-No customer result exists for fraud.
 
 ## Stage 3: objections
 
-Jump here from anywhere in the call. Each answer makes the article's three moves in order: Agree With The Objection, Incentivize Conversation, Sell The Test Drive. Product facts stay out of the moves and sit in rows marked "only if they ask".
+Jump here from anywhere in the call. Each answer but 8 makes the article's three moves in order: Agree With The Objection, Incentivize Conversation, Sell The Test Drive. Product facts stay out of the moves and sit in rows marked "only if they ask". Answer 8 is the exception, because they asked for a fact.
 
 A row marked A, B or C belongs to the live call for that proposition. A row with no letter is the same on all three.
 
@@ -114,7 +112,7 @@ A yes to the look counts as interest, so go to the meeting ask. If the either/or
 
 | What to say | Step | Source |
 |---|---|---|
-| "I hear ya. I called out of the blue, so there's no reason you would be." | Agree | **[30MPC]** structure, "I hear ya" verbatim |
+| "I hear ya. I called out of the blue, so there's no reason you would be." | Agree | **[30MPC]** structure, "I hear ya" verbatim, **[New]** wording |
 | "Just so no one calls you again, is it that scorecards already come back the next day, or that this isn't a priority with 14 roles to fill?" | Incentivize conversation, on A | **[30MPC]** adapted: "Just so no one calls you again, is it that … or" are the article's words, the two reasons are **[New]**. Trigger from the request. |
 | "Just so no one calls you again, is it that your recruiters already get to everyone worth a call, or that this isn't a priority with 14 roles to fill?" | Incentivize conversation, on B | **[30MPC]** adapted the same way, the two reasons are **[New]**. Trigger from the request. |
 | "Just so no one calls you again, is it that you haven't caught a fake candidate yet, or that this isn't a priority with 14 roles to fill?" | Incentivize conversation, on C | **[30MPC]** adapted the same way, the two reasons are **[New]**. Trigger from the request. |
@@ -151,7 +149,7 @@ A yes to the look counts as interest, so go to the meeting ask. If the either/or
 
 | What to say | Step | Source |
 |---|---|---|
-| "I hear ya. If there aren't many interviews, there's not much to fix." | Agree | **[30MPC]** structure, "I hear ya" verbatim |
+| "I hear ya. If there aren't many interviews, there's not much to fix." | Agree | **[30MPC]** structure, "I hear ya" verbatim, **[New]** wording |
 | "Just so no one calls you again, is it that those 14 roles are on hold, or that they're live and the team's stretched thin?" | Incentivize conversation | **[30MPC]** adapted: "Just so no one calls you again, is it that … or" are the article's words, the two reasons are **[New]**. Trigger from the request. |
 | *(wait for an answer)* | Pause | |
 | "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. But if hiring ever picks back up, the people that get it at least have a directional sense of what they'd want. Open to taking a look, so you at least know what's out there?" | Sell the test drive | **[30MPC]** adapted, "budget ever frees up" changed |
@@ -177,7 +175,7 @@ A yes to the look counts as interest, so go to the meeting ask. If the either/or
 | *(wait for an answer)* | Pause | |
 | "Thanks for being straight. Look, you're probably not gonna buy this thing now. Open to taking a look later this week, so you at least know what's out there?" | Sell the test drive | **[New]** first sentence, then **[30MPC]** adapted: the article's second and fourth sentences, with "later this week" added |
 
-Do not trade this for a call back. On a yes, offer the two slots in one breath. If they hang up first, send the follow-up email.
+Do not trade this for a call back. That is this script's rule, taken from the article's reason for calling "Bad time?" junk: "The moment you try to call them back, they'll never pick up again." On a yes, offer the two slots in one breath. If they hang up first, send the follow-up email.
 
 ### 8. "How much is it?"
 
@@ -200,16 +198,26 @@ They have heard no pitch yet, so these lines do not mention scorecards.
 | *(wait for an answer)* | Pause | |
 | "Hey, thanks for opening up. Look, you're probably not gonna buy this thing now. Open to taking a look, so you at least know what's out there?" | Sell the test drive | **[30MPC]** adapted: the article's first, second and fourth sentences, every word the article's |
 
+On a yes, or on "what is it?", they still don't know who is calling. Say the name line from Opener 2, then your proposition's One-Sentence Solution, then the meeting ask.
+
+### A real no
+
+| What to say | Step | Source |
+|---|---|---|
+| "Understood. I'll take you off our list. Thanks, Ian." | End the call, then take them off the list | **[New]** |
+
 ## Stages 4 to 6: ask and lock
 
-Ian has said yes to the Interest-Based CTA, or yes to a look. The article says what comes next: "Starting with a small ask increases your chances of an initial yes, at which point you can shoot your shot on booking the meeting." So ask for the meeting, then lock it. The article gives no words for either, so the wording comes from One Call Close.
+Ian has said yes to the Interest-Based CTA, or yes to a look. The article says what can come next: "Starting with a small ask increases your chances of an initial yes, at which point you can shoot your shot on booking the meeting." So ask for the meeting, then lock it. The article gives no words for either, so the wording comes from One Call Close.
 
 ### The meeting ask (the default after a yes)
 
 | What to say | Step | Source |
 |---|---|---|
+| "It's hiring software that sits on top of your ATS and Zoom." | Only if they asked what it is. Say it, then the ask. | **[BH]** what they sell |
 | "Appreciate that. The easiest way is 30 minutes with [AE], one of our account executives, so you can watch it run on a real interview. Would [slot 1] work, or is [slot 2] better?" | Ask for the meeting with two time slots | **[30MPC]** instruction ("shoot your shot on booking the meeting"), **[OCC] Part 6** two slots, **[New]** wording |
 | *(wait for an answer)* | Pause | |
+| "Zoom bought us at the end of 2025, and we still run as our own brand." | Only if they ask who BrightHire is, or about Zoom | **[BH]** what they sell |
 
 A slot picked goes to Stage 6.
 
@@ -222,35 +230,33 @@ A slot picked goes to Stage 6.
 | "That's fair, and I can't prove it on a cold call. That's what the 30 minutes is for. Open to taking a look, so you can judge it yourself?" | Sell the test drive, if they aren't convinced it will work | **[30MPC]** structure, **[New]** wording |
 | "Understood. Look, you're probably not gonna buy this thing now. Open to taking a look, so you at least know what's out there?" | Sell the test drive, if now isn't the time | **[New]** "Understood", then **[30MPC]** adapted: the article's second and fourth sentences |
 
-A yes goes back to the two time slots. If they raise cost, use answer 8.
+A yes goes back to the two time slots. If they raise cost, use answer 8. If they already came through an objection and hesitate here, they have heard the look line once. Don't say it twice. End the call and send the email.
 
 ### Stage 4: short discovery (optional)
 
-Take this detour only if they ask "what is it?" or start describing how things work today. Someone who has agreed to a meeting should not have to answer questions to get it. From here they talk about 80% of the time, which is One Call Close's rule. Write down their exact words, because Stage 5 repeats them.
+Take this detour only if they start describing how things work today. Someone who has agreed to a meeting should not have to answer questions to get it. Write down their exact words, because the recap says them back.
 
 | What to say | Step | Source |
 |---|---|---|
-| "Thanks, Ian. Two or three quick questions, so I get clear on how this works for you today. If I believe we can help, I'll suggest a time with an account executive. If not, that's fine too. Does that sound fair?" | Frame with an agreed ending | **[OCC] Part 1**, set context and decision expectation, 15-second version |
-| *(wait for a yes)* | Pause | |
-| "Can you walk me through what's happening right now with scorecards after a sales interview?" | Current state, on A | **[OCC] Part 3**, step 1 |
-| "Can you walk me through what's happening right now with applicants before the first phone screen?" | Current state, on B | **[OCC] Part 3**, step 1 |
-| "Can you walk me through what's happening right now when an interviewer suspects a candidate isn't who they say they are?" | Current state, on C | **[OCC] Part 3**, step 1 |
+| "Can you walk me through what's happening right now with scorecards after a sales interview?" | Current state, on A. Skip it if they have already told you. | **[OCC] Part 3**, step 1 |
+| "Can you walk me through what's happening right now with applicants before the first phone screen?" | Current state, on B. Skip it if they have already told you. | **[OCC] Part 3**, step 1 |
+| "Can you walk me through what's happening right now when an interviewer suspects a candidate isn't who they say they are?" | Current state, on C. Skip it if they have already told you. | **[OCC] Part 3**, step 1 |
 | *(wait, and write down their words)* | Pause | |
 | "How's that impacting those 14 sales roles?" | Problem and consequence | **[OCC] Part 3**, step 2, trigger from the request |
 | *(wait, and write down their words)* | Pause | |
-| "If you could wave a magic wand and fix this perfectly, what would that look like?" | Future vision | **[OCC] Part 3**, step 3 |
-| *(wait, and write down their words)* | Pause | |
 
-If they are short on time, drop the third question. Never ask a fourth.
+Never ask a third question.
 
 ### Stage 5: recap and ask (after discovery)
 
 | What to say | Step | Source |
 |---|---|---|
-| "So right now you're dealing with [their words for the problem], it's costing you [their words for the cost], and your goal is to [their words for the fix]. That gap is the reason we're talking, would you agree?" | Recap in their words | **[OCC] Part 4**, first line |
+| "So right now you're dealing with [their words for the problem], and it's costing you [their words for the cost]. That's the reason we're talking, would you agree?" | Recap in their words | **[OCC] Part 4**, first line, the goal clause dropped |
 | *(wait for a yes)* | Pause | |
 | "Based on what you've told me, here's how I'd use 30 minutes with [AE], one of our account executives." | Bridge to the meeting | **[OCC] Part 5**, opening line |
-| "You said [their first problem], so [AE] will show you how that gets fixed. You mentioned [their second point], so they'll cover that too." | Tie the agenda to their words | **[OCC] Part 5**, step 2 |
+| "You'd watch one interview go from the recording to a filled-in scorecard." | What the meeting shows, on A | **[OCC] Part 5**, step 1, **[BH]** Interview Intelligence |
+| "You'd watch an AI first screen run on the questions your recruiter approves." | What the meeting shows, on B | **[OCC] Part 5**, step 1, **[BH]** Screen |
+| "You'd see how a fake application or a deepfake gets flagged, and what your team reviews." | What the meeting shows, on C | **[OCC] Part 5**, step 1, **[BH]** Fraud detection |
 | "Given what we've covered, do you feel a move like that is the right next step for your needs?" | Commitment ask | **[You]**, rewritten from the One Call Close Part 6 line |
 | *(wait for an answer)* | Pause | |
 | "Perfect. Let's get it on the calendar now. Would [slot 1] work, or is [slot 2] better?" | If yes. Two time slots. | **[OCC] Part 6**, yes branch, two slots in place of card or ACH |
@@ -261,39 +267,39 @@ A hesitation goes to the rows under "If they hesitate".
 
 | What to say | Step | Source |
 |---|---|---|
-| "I'm sending the invite now, while we're on the phone. Is [Ian's email] the right address?" | Send the invite on the call. The invite is the deposit. | **[OCC] Part 8** |
+| "I'm sending the invite now. Is [Ian's email] the right address?" | Send the invite on the call. The invite is the deposit. | **[OCC] Part 8** |
 | *(send it, then wait)* | Pause | |
 | "It should be in your inbox. Can you accept it while I've got you?" | Confirm it landed | **[OCC] Part 8**, **[New]** wording |
-| "Is there anyone who should be in the room with you, like whoever runs recruiting operations?" | Add the second buyer | **[New]**, **[BH]** who gets called |
-| "Tomorrow I'll send you a short note with what you told me today, so [AE] walks in already knowing it." | Follow-up inside 48 hours | **[OCC] Part 8** |
 | "Thanks, Ian. [AE] will see you [day]." | Close clean | **[OCC] Part 8** |
-| "No problem, let's not force it. What does work this week? I'll send the invite while you're still on the line." | If they want the meeting and neither slot works | **[OCC] Part 8**, not resolved and high intent, **[New]** wording. It books a time in place of a call back. |
+| "No problem. What does work this week?" | If they want the meeting and neither slot works. Then send the invite. | **[OCC] Part 8**, not resolved and high intent, **[New]** wording. It books a time in place of a call back. |
+
+If discovery ran, send a short note the next day with what they told you. Don't announce it on the call.
 
 ## Gatekeeper, voicemail and email
 
-30MPC's map names "The Gatekeeper Slideby", "Double Tap Voicemails" and "Follow-Up Email Templates", and the article does not say what any of them is. Everything in this section is written fresh. If Ian asks about the Slideby or the Double Tap, say you know the names from the map and ask how the team runs them. Do not describe these lines as 30MPC's method.
+30MPC's map names "The Gatekeeper Slideby", "Double Tap Voicemails" and "Follow-Up Email Templates", and the article says nothing more about them. Every line here is new. If Ian asks, say so and ask how the team runs them.
 
 ### Gatekeeper
 
 | What to say | Step | Source |
 |---|---|---|
 | "Hi, I'm calling for Ian about the 14 sales roles on your careers page. It's Shahbaz from BrightHire. Are they free?" | Context, then the name, then the ask | **[New]**, trigger from the request |
-| "No, it's a first call. It's about the sales hiring, and it'll take them two minutes." | If asked whether they're expecting the call | **[New]** |
+| "No, it's a first call, and it'll take them two minutes." | Only if they ask whether Ian is expecting the call | **[New]** |
 
 ### Voicemail
 
-The voicemail is proposition A without its ask. It points Ian to the email and gives no number to call back. It runs 84 words, about 34 seconds.
+It points Ian to the email, asks for nothing and gives no number. About 32 seconds.
 
 | What to say | Step | Source |
 |---|---|---|
 | "Ian, I'm calling about the 14 sales roles on your careers page. It's Shahbaz from BrightHire." | Context, then the name | **[New]**, context first as in a 30MPC opener, trigger from the request |
 | "Most of the heads of talent filling more than a dozen sales roles think it's ridiculous that they have to chase their own interviewers on Monday for feedback on Thursday's candidate." | Triggering problem | **[New]**, **[30MPC]** structure: proposition A's problem without "The reason I'm calling you is" and its last clause. **[BH]** scene: feedback from memory. |
 | "We help talent teams stop chasing scorecards by recording the interview and filling in the scorecard." | One-sentence solution | **[New]**, **[30MPC]** structure: proposition A's solution, shortened. **[BH]** Interview Intelligence. |
-| "No need to call me back. I'm sending you an email right now. The subject line is 14 open sales roles." | Point to the email | **[New]** |
+| "No need to call me back. I'm emailing you now, subject line 14 open sales roles." | Point to the email | **[New]** |
 
 ### Follow-up email
 
-Send it right after the voicemail. If you spoke to them and the call ended with no time agreed, drop the voicemail sentence. The body is 53 words with the greeting and the sign-off, and 57 with the subject line.
+Send it right after the voicemail. If you spoke to them and the call ended with no time agreed, drop the voicemail sentence. The solution is the sentence from the call, word for word.
 
 > Subject: 14 open sales roles
 >
@@ -303,7 +309,7 @@ Send it right after the voicemail. If you spoke to them and the call ended with 
 >
 > The onsite was Thursday. On Monday the recruiter is still chasing interviewers for scorecards, and what arrives is three lines from memory.
 >
-> We record the interview and fill in the scorecard, so the interviewer just clicks submit.
+> We help other talent teams stop chasing scorecards by recording the interview and filling in the scorecard, so the interviewer just clicks submit.
 >
 > Open to learning more?
 >
@@ -314,8 +320,10 @@ Send it right after the voicemail. If you spoke to them and the call ended with 
 |---|---|---|
 | "I left a voicemail about your 14 sales roles." | Context | **[New]**, context first as in a 30MPC opener, trigger from the request |
 | "The onsite was Thursday" to "from memory." | Triggering problem | **[New]**, **[30MPC]** structure, **[BH]** scene: feedback from memory |
-| "We record the interview" to "clicks submit." | One-sentence solution | **[New]**, **[30MPC]** structure, **[BH]** Interview Intelligence |
+| "We help other talent teams" to "clicks submit." | One-sentence solution | **[30MPC]** adapted, the same line as proposition A. **[BH]** Interview Intelligence. |
 | "Open to learning more?" | Interest-Based CTA | **[New]**, **[30MPC]** structure |
+
+Answer 4 offers an email on phone screens or on fake candidates. For those, swap the two middle paragraphs for proposition B's or C's problem and solution from Stage 2, starting the problem at "Most of the heads of talent".
 
 ## Reserve lines
 
@@ -329,36 +337,39 @@ Shahbaz wrote these three lines. Version 6 keeps them out of the call, and no st
 
 ## What the lean audit changed
 
-Two auditors read version 5 against the 30MPC article, one on the opener and pitch and one on the objections. A third, on the close and the click flow, stopped before it reported, so Claude cut those parts without a second reader. The finished file has not had a second reader yet.
+Three auditors read version 5 against the 30MPC article: one on the opener and pitch, one on the objections, one on the close and the click flow. A fourth read this file when it was done. It found no spoken line that breaks the article or states a fact the fact file lacks. Its other findings are applied, and those fixes have not been read a second time.
 
 | Where | Version 5 | Version 6 | The article |
 |---|---|---|---|
-| Proposition A | Four sentences: the reason line, a "Picture this" scene, a solution naming Toast and 18 hours, the ask. 103 words. | Three sentences. The scene sits inside the Triggering Problem. 88 words. | "Triggering Problem, 1-Sentence Solution, Interest-Based CTA". The example is one sentence each. |
+| Proposition A | Four rows, five sentences: the reason line, a "Picture this" scene, a solution naming Toast and 18 hours, the ask. 103 words. | Three sentences. The scene sits inside the Triggering Problem. 88 words. | "Triggering Problem, 1-Sentence Solution, Interest-Based CTA". The example is one sentence each. |
 | Solutions | A customer and a number in A; two claims in B and C | "We help other talent teams … by …", one differentiator each | "We help other insurance defense law firms cut down on bill appeals by alerting attorneys to billing guideline violations right when they're doing their time entries." |
 | Proof | Toast's 18 hours inside the pitch | Rows marked "only if they ask" | The example solution names no customer and no number. |
 | A switch to B, C or A | A scene, a solution and the ask | The solution and the ask | "If you nail the problem, you only need one sentence to make it go away." Here Ian has named the problem. |
-| Objection answers | A fourth move, a dig question, after the either/or | Three moves. The dig question became one side of the either/or. | Agree With The Objection, Incentivize Conversation, Sell The Test Drive |
+| Objection answers | A fourth move, a dig question, after the either/or | Three moves. In 2A, 3A, 5 and 6 the dig question became one side of the either/or. Elsewhere it was cut. | Agree With The Objection, Incentivize Conversation, Sell The Test Drive |
 | Notetaker | A product statement after the either/or | Three moves. The statement is in Reserve lines. | "You still don't want to sell your product because that red alert defense mode goes right back up." |
 | Send an email | "Already sent it", then a request for a time | Agree, an either/or about what to send, a look once they've read it | "Validate their interest before you ask for a meeting (meetings feel heavy)." |
-| Price | Agree, a fact, an either/or, a look | Agree with the answer, then the look | A price question is a question, so it gets an answer. |
-| Barely hiring, in a meeting | A different Agree line or either/or for each of A, B and C | One answer for all three calls | |
-| Facts under answers | Metaview, SOC 2, "a person makes every call", setup time under two answers | Cut from the call. Version 5 and the flashcards still have them. | |
-| After discovery | An outcome line and an agenda line for each call | One agenda line built from their words | Not the article's ground. One Call Close, Part 5. |
-| Live call | 86 steps | 65 steps | |
+| Price | Agree, a fact, an either/or, a look | Agree with the answer, then the look | The article has no line for a question. |
+| Facts under answers | Metaview, SOC 2, "a person makes every call", setup time under "barely hiring" | Cut from the call. Setup time stays once, under answer 8. Version 5 and the flashcards still have the rest. | "You still don't want to sell your product" |
+| "What is it?" | A frame asking leave to ask questions | A one-line answer, then the meeting ask | "at which point you can shoot your shot on booking the meeting" |
+| After the yes | A frame, three questions, a recap, two agenda lines, five lock lines | Two questions, a recap, one line on what the meeting shows, three lock lines | Not the article's ground. One Call Close, Parts 3 to 8. |
+| Live call | 86 steps | 66 steps | |
 
-Four things are left as they are, and you should know them:
+Five things are left as they are, and you should know them:
 
 - **Talk time.** Opener 2 is 62 words. "Appreciate it", the name and proposition A are 94. At 150 words a minute the two come to about 62 seconds, against "The First 60 Seconds" on the map. Proposition A alone is 88 words, about 35 seconds, against the 30 the opener asks for. The article's own example proposition is 87 words.
 - **"Most of the heads of talent think it's ridiculous."** This is the article's frame with the title changed. No BrightHire source backs it as a claim about peers. If Ian asks how you know, the true answer is that it is how 30MPC teaches the line.
 - **"Just so no one calls you again."** The script makes this promise in every objection answer but two. Ask Ian whether BrightHire has a do-not-call list that makes it true.
 - **Two answers bend the three moves.** "Send me an email" swaps the no-more-calls incentive for a useful email, because a promise never to call sits badly beside a promise to write. "How much is it?" has no either/or, because the prospect asked a question and is owed the answer.
+- **The commitment ask in Stage 5.** Two auditors called it one yes-question too many, between the recap and the slots. It is Shahbaz's line and only the discovery detour reaches it, so it stays until he says otherwise.
 
 ## To look up
 
-- A named customer on Greenhouse, and confirmation that Interview Intelligence fills Greenhouse scorecards. The fact file names a Workday customer and an Ashby customer and nobody on Greenhouse.
-- A customer result for Inbound, and one for fraud detection.
+- The account executive's name, two real open slots and Ian's email address.
+- Whether there is a do-not-call list that makes "no one calls you again" true.
+- How many applicants the sales roles pull, and whether they are remote. It decides between A, B and C.
+- Confirmation that Interview Intelligence fills Greenhouse scorecards, and a named customer on Greenhouse.
+- A customer result for Inbound and one for fraud detection.
+- Which products produced OneTrust's 1,800 hours. Opener 1 names OneTrust, so "what did you do for them?" is a fair question.
+- What "My Notes" is in the notetaker quotation behind the held row in answer 3. If it is Zoom's own notes feature, that matters for a Zoom customer like Ian.
 - A source for "ten phone screens a week per role" in proposition B.
-- The account executive's name, two real open slots, Ian's email address, and whether Shahbaz joins the meeting.
 - Any price range an SDR is allowed to say out loud.
-- Whether Shahbaz can keep "no one calls you again", meaning whether there is a do-not-call list that other reps respect.
-- How many applicants Ian's sales roles pull, and whether the roles are remote. The first decides between A and B, and the second makes C more or less relevant.

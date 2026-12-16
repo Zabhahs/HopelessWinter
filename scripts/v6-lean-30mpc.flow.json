@@ -62,34 +62,18 @@
           "goto": "voicemail"
         }
       ],
-      "say": []
+      "say": [],
+      "note": "Before dialing: [AE]'s name, two slots, Ian's email."
     },
     "gatekeeper": {
       "stage": "Dial",
       "title": "Gatekeeper",
       "say": [
-        "Hi, I'm calling for Ian about the 14 sales roles on your careers page. It's Shahbaz from BrightHire. Are they free?"
-      ],
-      "options": [
+        "Hi, I'm calling for Ian about the 14 sales roles on your careers page. It's Shahbaz from BrightHire. Are they free?",
         {
-          "label": "Puts you through",
-          "goto": "pick-opener"
-        },
-        {
-          "label": "\"Are they expecting your call?\"",
-          "goto": "gatekeeper-2"
-        },
-        {
-          "label": "They're not available",
-          "goto": "voicemail"
+          "line": "No, it's a first call, and it'll take them two minutes.",
+          "cue": "Only if they ask whether Ian is expecting the call"
         }
-      ]
-    },
-    "gatekeeper-2": {
-      "stage": "Dial",
-      "title": "Gatekeeper: are they expecting the call?",
-      "say": [
-        "No, it's a first call. It's about the sales hiring, and it'll take them two minutes."
       ],
       "options": [
         {
@@ -109,9 +93,9 @@
         "Ian, I'm calling about the 14 sales roles on your careers page. It's Shahbaz from BrightHire.",
         "Most of the heads of talent filling more than a dozen sales roles think it's ridiculous that they have to chase their own interviewers on Monday for feedback on Thursday's candidate.",
         "We help talent teams stop chasing scorecards by recording the interview and filling in the scorecard.",
-        "No need to call me back. I'm sending you an email right now. The subject line is 14 open sales roles."
+        "No need to call me back. I'm emailing you now, subject line 14 open sales roles."
       ],
-      "note": "About 34 seconds. It asks for nothing.",
+      "note": "About 32 seconds. It asks for nothing.",
       "options": [
         {
           "label": "Voicemail left",
@@ -143,7 +127,7 @@
         "It's Shahbaz from BrightHire …",
         "Heard the name tossed around?"
       ],
-      "note": "Stop and wait. It does not matter whether they have heard of you.",
+      "note": "Wait. Either answer is fine.",
       "options": [
         {
           "label": "No, never heard of you",
@@ -189,7 +173,7 @@
     },
     "o1-ask": {
       "stage": "Opener",
-      "title": "They told you what they heard: go to the ask",
+      "title": "They told you what they heard",
       "say": [
         "Good to know. I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?"
       ],
@@ -267,11 +251,11 @@
       "note": "Three sentences. Stop and wait.",
       "options": [
         {
-          "label": "Yes",
+          "label": "Yes, or \"what is it?\"",
           "goto": "ask-direct"
         },
         {
-          "label": "\"What is it?\", or they start describing how it works today",
+          "label": "They start describing how it works today",
           "goto": "s4"
         },
         {
@@ -303,11 +287,11 @@
       "note": "Three sentences. Stop and wait.",
       "options": [
         {
-          "label": "Yes",
+          "label": "Yes, or \"what is it?\"",
           "goto": "ask-direct"
         },
         {
-          "label": "\"What is it?\", or they start describing how it works today",
+          "label": "They start describing how it works today",
           "goto": "s4"
         },
         {
@@ -317,10 +301,6 @@
         {
           "label": "Their problem is late feedback",
           "goto": "p-a-switch"
-        },
-        {
-          "label": "They bring up fake candidates",
-          "goto": "p-c"
         }
       ]
     },
@@ -328,11 +308,11 @@
       "stage": "Problem",
       "title": "C. The fake candidate (Fraud detection)",
       "say": [
-        "The reason I'm calling you is most of the heads of talent hiring over video think it's ridiculous that they have to wonder whether the candidate pausing before every answer is being fed the lines off-screen.",
+        "The reason I'm calling you is most of the heads of talent filling more than a dozen sales roles over video think it's ridiculous that they have to wonder whether the candidate pausing before every answer is being fed the lines off-screen.",
         "We help other talent teams catch fake candidates before the offer by flagging AI-coached answers, impersonation and deepfakes at every stage.",
         "And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?",
         {
-          "line": "A person on your team reviews each flag. On Zoom you also get identity, device and deepfake checks.",
+          "line": "A person reviews every flag. On Zoom you also get identity, device and deepfake checks.",
           "cue": "Only if they ask how it works"
         },
         {
@@ -343,11 +323,11 @@
       "note": "Three sentences. Stop and wait.",
       "options": [
         {
-          "label": "Yes",
+          "label": "Yes, or \"what is it?\"",
           "goto": "ask-direct"
         },
         {
-          "label": "\"What is it?\", or they start describing how it works today",
+          "label": "They start describing how it works today",
           "goto": "s4"
         },
         {
@@ -362,7 +342,7 @@
     },
     "p-a-switch": {
       "stage": "Problem",
-      "title": "Switch to A: feedback from memory",
+      "title": "Switch to A: late feedback",
       "say": [
         "We help other talent teams stop chasing scorecards by recording the interview and filling in the scorecard, so the interviewer just clicks submit.",
         "And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?",
@@ -374,18 +354,14 @@
       "note": "They named the problem. Say the solution, then the ask.",
       "options": [
         {
-          "label": "Yes",
+          "label": "Yes, or \"what is it?\"",
           "goto": "ask-direct"
-        },
-        {
-          "label": "\"What is it?\", or they start describing how it works today",
-          "goto": "s4"
         }
       ]
     },
     "p-b": {
       "stage": "Problem",
-      "title": "Switch to B: top of funnel (Screen)",
+      "title": "Switch to B: too few phone screens",
       "say": [
         "We help other talent teams give more applicants a conversation by running the first screen with an AI interviewer that works at any hour.",
         "And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?",
@@ -401,12 +377,8 @@
       "note": "They named the problem. Say the solution, then the ask.",
       "options": [
         {
-          "label": "Yes",
+          "label": "Yes, or \"what is it?\"",
           "goto": "ask-direct"
-        },
-        {
-          "label": "\"What is it?\", or they start describing how it works today",
-          "goto": "s4"
         },
         {
           "label": "It's the pile of applications, not the screens",
@@ -416,7 +388,7 @@
     },
     "p-b-inbound": {
       "stage": "Problem",
-      "title": "Switch to the application pile (Inbound)",
+      "title": "Switch to B: too many applications",
       "say": [
         "We help other talent teams get through every application by scoring each one against a rubric the team approves.",
         "And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?",
@@ -428,23 +400,19 @@
       "note": "They named the problem. Say the solution, then the ask.",
       "options": [
         {
-          "label": "Yes",
+          "label": "Yes, or \"what is it?\"",
           "goto": "ask-direct"
-        },
-        {
-          "label": "\"What is it?\", or they start describing how it works today",
-          "goto": "s4"
         }
       ]
     },
     "p-c": {
       "stage": "Problem",
-      "title": "Switch to C: the fake candidate (Fraud detection)",
+      "title": "Switch to C: fake candidates",
       "say": [
         "We help other talent teams catch fake candidates before the offer by flagging AI-coached answers, impersonation and deepfakes at every stage.",
         "And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?",
         {
-          "line": "A person on your team reviews each flag. On Zoom you also get identity, device and deepfake checks.",
+          "line": "A person reviews every flag. On Zoom you also get identity, device and deepfake checks.",
           "cue": "Only if they ask how it works"
         },
         {
@@ -455,12 +423,8 @@
       "note": "They named the problem. Say the solution, then the ask.",
       "options": [
         {
-          "label": "Yes",
+          "label": "Yes, or \"what is it?\"",
           "goto": "ask-direct"
-        },
-        {
-          "label": "\"What is it?\", or they start describing how it works today",
-          "goto": "s4"
         }
       ]
     },
@@ -488,7 +452,7 @@
         "I hear ya. You didn't ask for this call.",
         "Just so no one calls you again, is it that the 14 roles are already in hand, or that a cold call is the wrong way to reach you?"
       ],
-      "note": "They've heard no pitch. Ask, then stop talking.",
+      "note": "They've heard no pitch yet. Don't mention scorecards.",
       "options": [
         {
           "label": "They answer",
@@ -507,7 +471,6 @@
         "I hear ya. Nowadays, it's hard enough to keep your budget, let alone add something new.",
         "Just so no one calls you again, is it that you're out of budget for this fiscal year or you get put through the wringer every time you try to buy something?"
       ],
-      "note": "Ask, then stop talking.",
       "options": [
         {
           "label": "They answer",
@@ -526,7 +489,6 @@
         "I hear ya. I called out of the blue, so there's no reason you would be.",
         "Just so no one calls you again, is it that scorecards already come back the next day, or that this isn't a priority with 14 roles to fill?"
       ],
-      "note": "Ask, then stop talking.",
       "options": [
         {
           "label": "They answer",
@@ -562,7 +524,6 @@
         "Makes sense. If the notes are already getting taken, why add another tool.",
         "Just so no one calls you again, is it that the notetaker fills in the scorecard, or that nobody wants another tool this year?"
       ],
-      "note": "Ask, then stop talking.",
       "options": [
         {
           "label": "They answer",
@@ -602,7 +563,6 @@
         "I hear ya. I called out of the blue, so there's no reason you would be.",
         "Just so no one calls you again, is it that your recruiters already get to everyone worth a call, or that this isn't a priority with 14 roles to fill?"
       ],
-      "note": "Ask, then stop talking.",
       "options": [
         {
           "label": "They answer",
@@ -638,7 +598,6 @@
         "Makes sense. If the notes are already getting taken, why add another tool.",
         "Just so no one calls you again, is it that the notetaker covers phone screens too, or that nobody wants another tool this year?"
       ],
-      "note": "Ask, then stop talking.",
       "options": [
         {
           "label": "They answer",
@@ -674,7 +633,6 @@
         "I hear ya. I called out of the blue, so there's no reason you would be.",
         "Just so no one calls you again, is it that you haven't caught a fake candidate yet, or that this isn't a priority with 14 roles to fill?"
       ],
-      "note": "Ask, then stop talking.",
       "options": [
         {
           "label": "They answer",
@@ -710,7 +668,6 @@
         "Makes sense. If the notes are already getting taken, why add another tool.",
         "Just so no one calls you again, is it that the notetaker covers interviews well enough, or that nobody wants another tool this year?"
       ],
-      "note": "Ask, then stop talking.",
       "options": [
         {
           "label": "They answer",
@@ -746,7 +703,6 @@
         "Sure, happy to.",
         "Just so I don't send you a brochure, is it the late scorecards you'd want to read about, or the phone screens?"
       ],
-      "note": "Ask, then stop talking.",
       "options": [
         {
           "label": "They answer",
@@ -765,7 +721,6 @@
         "Sure, happy to.",
         "Just so I don't send you a brochure, is it the fake candidate checks you'd want to read about, or the late scorecards?"
       ],
-      "note": "Ask, then stop talking.",
       "options": [
         {
           "label": "They answer",
@@ -801,7 +756,6 @@
         "I hear ya. If there aren't many interviews, there's not much to fix.",
         "Just so no one calls you again, is it that those 14 roles are on hold, or that they're live and the team's stretched thin?"
       ],
-      "note": "Ask, then stop talking.",
       "options": [
         {
           "label": "They answer",
@@ -837,7 +791,6 @@
         "They should be. I'd be nervous too if software were deciding who gets hired.",
         "Just so no one calls you again, is it that legal's already said no to AI in hiring, or that nobody's asked them yet?"
       ],
-      "note": "Ask, then stop talking.",
       "options": [
         {
           "label": "They answer",
@@ -886,7 +839,7 @@
         "Go, I won't make you late.",
         "Just so no one calls you again, is it that right now is the problem, or that this isn't a call you'd take any day?"
       ],
-      "note": "Ask, then stop talking. No call back.",
+      "note": "Do not offer a call back.",
       "options": [
         {
           "label": "They answer",
@@ -955,12 +908,8 @@
       ],
       "options": [
         {
-          "label": "Yes to a look",
-          "goto": "ask-direct"
-        },
-        {
-          "label": "\"What is it?\"",
-          "goto": "p-a"
+          "label": "Yes to a look, or \"what is it?\"",
+          "goto": "no30-yes"
         },
         {
           "label": "A real no",
@@ -970,11 +919,18 @@
     },
     "ask-direct": {
       "stage": "Ask",
-      "title": "The meeting ask",
+      "title": "Ask for the meeting: two slots",
       "say": [
-        "Appreciate that. The easiest way is 30 minutes with [AE], one of our account executives, so you can watch it run on a real interview. Would [slot 1] work, or is [slot 2] better?"
+        {
+          "line": "It's hiring software that sits on top of your ATS and Zoom.",
+          "cue": "First, if they asked what it is"
+        },
+        "Appreciate that. The easiest way is 30 minutes with [AE], one of our account executives, so you can watch it run on a real interview. Would [slot 1] work, or is [slot 2] better?",
+        {
+          "line": "Zoom bought us at the end of 2025, and we still run as our own brand.",
+          "cue": "Only if they ask who BrightHire is, or about Zoom"
+        }
       ],
-      "note": "30MPC: after the yes, shoot your shot on the meeting.",
       "options": [
         {
           "label": "They pick a slot",
@@ -987,10 +943,78 @@
         {
           "label": "They hesitate",
           "goto": "s5-hesitate"
+        }
+      ]
+    },
+    "no30-yes": {
+      "stage": "Ask",
+      "title": "Yes after a \"no\" to the 30 seconds",
+      "say": [
+        "Appreciate it. It's Shahbaz from BrightHire.",
+        "We help other talent teams stop chasing scorecards by recording the interview and filling in the scorecard, so the interviewer just clicks submit.",
+        "Appreciate that. The easiest way is 30 minutes with [AE], one of our account executives, so you can watch it run on a real interview. Would [slot 1] work, or is [slot 2] better?"
+      ],
+      "note": "Name, what you do, then the ask.",
+      "options": [
+        {
+          "label": "They pick a slot",
+          "goto": "s6"
         },
         {
-          "label": "\"What is it?\"",
-          "goto": "s4"
+          "label": "Neither slot works",
+          "goto": "s6-no-slot"
+        },
+        {
+          "label": "They hesitate",
+          "goto": "s5-hesitate"
+        }
+      ]
+    },
+    "no30-yes-b": {
+      "stage": "Ask",
+      "title": "Yes after a \"no\" to the 30 seconds",
+      "say": [
+        "Appreciate it. It's Shahbaz from BrightHire.",
+        "We help other talent teams give more applicants a conversation by running the first screen with an AI interviewer that works at any hour.",
+        "Appreciate that. The easiest way is 30 minutes with [AE], one of our account executives, so you can watch it run on a real interview. Would [slot 1] work, or is [slot 2] better?"
+      ],
+      "note": "Name, what you do, then the ask.",
+      "options": [
+        {
+          "label": "They pick a slot",
+          "goto": "s6"
+        },
+        {
+          "label": "Neither slot works",
+          "goto": "s6-no-slot"
+        },
+        {
+          "label": "They hesitate",
+          "goto": "s5-hesitate"
+        }
+      ]
+    },
+    "no30-yes-c": {
+      "stage": "Ask",
+      "title": "Yes after a \"no\" to the 30 seconds",
+      "say": [
+        "Appreciate it. It's Shahbaz from BrightHire.",
+        "We help other talent teams catch fake candidates before the offer by flagging AI-coached answers, impersonation and deepfakes at every stage.",
+        "Appreciate that. The easiest way is 30 minutes with [AE], one of our account executives, so you can watch it run on a real interview. Would [slot 1] work, or is [slot 2] better?"
+      ],
+      "note": "Name, what you do, then the ask.",
+      "options": [
+        {
+          "label": "They pick a slot",
+          "goto": "s6"
+        },
+        {
+          "label": "Neither slot works",
+          "goto": "s6-no-slot"
+        },
+        {
+          "label": "They hesitate",
+          "goto": "s5-hesitate"
         }
       ]
     },
@@ -1000,7 +1024,6 @@
       "say": [
         "I get it. Just so no one calls you again, is it that you're not convinced it'll work, or that now isn't the time?"
       ],
-      "note": "Ask, then stop talking.",
       "options": [
         {
           "label": "They aren't convinced it will work",
@@ -1009,10 +1032,6 @@
         {
           "label": "Now isn't the time",
           "goto": "s5-h-time"
-        },
-        {
-          "label": "They raise cost",
-          "goto": "obj-price"
         },
         {
           "label": "A real no",
@@ -1056,15 +1075,16 @@
     },
     "s4": {
       "stage": "Discovery",
-      "title": "Stage 4: the frame (optional detour)",
+      "title": "Discovery: two questions",
       "say": [
-        "Thanks, Ian. Two or three quick questions, so I get clear on how this works for you today. If I believe we can help, I'll suggest a time with an account executive. If not, that's fine too. Does that sound fair?"
+        "Can you walk me through what's happening right now with scorecards after a sales interview?",
+        "How's that impacting those 14 sales roles?"
       ],
-      "note": "Only if they asked what it is or started talking.",
+      "note": "Skip question 1 if they've already answered it. Write their words down.",
       "options": [
         {
-          "label": "\"Sure\"",
-          "goto": "s4-q1"
+          "label": "They've answered",
+          "goto": "s5"
         },
         {
           "label": "They'd rather just book it",
@@ -1072,107 +1092,104 @@
         }
       ]
     },
-    "s4-q1": {
+    "s4-b": {
       "stage": "Discovery",
-      "title": "Question 1: how it works today",
+      "title": "Discovery: two questions",
       "say": [
-        "Can you walk me through what's happening right now with scorecards after a sales interview?"
-      ],
-      "note": "Write down their words.",
-      "options": [
-        {
-          "label": "They've answered",
-          "goto": "s4-q2"
-        }
-      ]
-    },
-    "s4-q1-b": {
-      "stage": "Discovery",
-      "title": "Question 1: how it works today",
-      "say": [
-        "Can you walk me through what's happening right now with applicants before the first phone screen?"
-      ],
-      "note": "Write down their words.",
-      "options": [
-        {
-          "label": "They've answered",
-          "goto": "s4-q2"
-        }
-      ]
-    },
-    "s4-q1-c": {
-      "stage": "Discovery",
-      "title": "Question 1: how it works today",
-      "say": [
-        "Can you walk me through what's happening right now when an interviewer suspects a candidate isn't who they say they are?"
-      ],
-      "note": "Write down their words.",
-      "options": [
-        {
-          "label": "They've answered",
-          "goto": "s4-q2"
-        }
-      ]
-    },
-    "s4-q2": {
-      "stage": "Discovery",
-      "title": "Question 2: what it costs",
-      "say": [
+        "Can you walk me through what's happening right now with applicants before the first phone screen?",
         "How's that impacting those 14 sales roles?"
       ],
-      "note": "Write down their words.",
-      "options": [
-        {
-          "label": "They've answered, and there's time for one more",
-          "goto": "s4-q3"
-        },
-        {
-          "label": "They've answered, and they're short on time",
-          "goto": "s5"
-        }
-      ]
-    },
-    "s4-q3": {
-      "stage": "Discovery",
-      "title": "Question 3: what fixed looks like",
-      "say": [
-        "If you could wave a magic wand and fix this perfectly, what would that look like?"
-      ],
-      "note": "Write down their words. Never ask a fourth.",
+      "note": "Skip question 1 if they've already answered it. Write their words down.",
       "options": [
         {
           "label": "They've answered",
           "goto": "s5"
+        },
+        {
+          "label": "They'd rather just book it",
+          "goto": "ask-direct"
+        }
+      ]
+    },
+    "s4-c": {
+      "stage": "Discovery",
+      "title": "Discovery: two questions",
+      "say": [
+        "Can you walk me through what's happening right now when an interviewer suspects a candidate isn't who they say they are?",
+        "How's that impacting those 14 sales roles?"
+      ],
+      "note": "Skip question 1 if they've already answered it. Write their words down.",
+      "options": [
+        {
+          "label": "They've answered",
+          "goto": "s5"
+        },
+        {
+          "label": "They'd rather just book it",
+          "goto": "ask-direct"
         }
       ]
     },
     "s5": {
       "stage": "Ask",
-      "title": "Stage 5: recap in their words",
+      "title": "Recap in their words",
       "say": [
-        "So right now you're dealing with [their words for the problem], it's costing you [their words for the cost], and your goal is to [their words for the fix]. That gap is the reason we're talking, would you agree?"
+        "So right now you're dealing with [their words for the problem], and it's costing you [their words for the cost]. That's the reason we're talking, would you agree?"
       ],
-      "note": "Fill the slots from the box below.",
+      "note": "Slots come from the box. If they correct you, say it again.",
       "options": [
         {
           "label": "\"Yes, that's right\"",
           "goto": "s5-ask"
-        },
-        {
-          "label": "They correct it: fix the recap and say it again",
-          "goto": "s5"
         }
       ]
     },
     "s5-ask": {
       "stage": "Ask",
-      "title": "Stage 5: the meeting ask",
+      "title": "What the meeting shows, then the ask",
       "say": [
         "Based on what you've told me, here's how I'd use 30 minutes with [AE], one of our account executives.",
-        "You said [their first problem], so [AE] will show you how that gets fixed. You mentioned [their second point], so they'll cover that too.",
+        "You'd watch one interview go from the recording to a filled-in scorecard.",
         "Given what we've covered, do you feel a move like that is the right next step for your needs?"
       ],
-      "note": "Stop and wait.",
+      "options": [
+        {
+          "label": "Yes",
+          "goto": "s5-slots"
+        },
+        {
+          "label": "They hesitate",
+          "goto": "s5-hesitate"
+        }
+      ]
+    },
+    "s5-ask-b": {
+      "stage": "Ask",
+      "title": "What the meeting shows, then the ask",
+      "say": [
+        "Based on what you've told me, here's how I'd use 30 minutes with [AE], one of our account executives.",
+        "You'd watch an AI first screen run on the questions your recruiter approves.",
+        "Given what we've covered, do you feel a move like that is the right next step for your needs?"
+      ],
+      "options": [
+        {
+          "label": "Yes",
+          "goto": "s5-slots"
+        },
+        {
+          "label": "They hesitate",
+          "goto": "s5-hesitate"
+        }
+      ]
+    },
+    "s5-ask-c": {
+      "stage": "Ask",
+      "title": "What the meeting shows, then the ask",
+      "say": [
+        "Based on what you've told me, here's how I'd use 30 minutes with [AE], one of our account executives.",
+        "You'd see how a fake application or a deepfake gets flagged, and what your team reviews.",
+        "Given what we've covered, do you feel a move like that is the right next step for your needs?"
+      ],
       "options": [
         {
           "label": "Yes",
@@ -1203,15 +1220,13 @@
     },
     "s6": {
       "stage": "Lock",
-      "title": "Stage 6: lock it",
+      "title": "Send the invite now",
       "say": [
-        "I'm sending the invite now, while we're on the phone. Is [Ian's email] the right address?",
+        "I'm sending the invite now. Is [Ian's email] the right address?",
         "It should be in your inbox. Can you accept it while I've got you?",
-        "Is there anyone who should be in the room with you, like whoever runs recruiting operations?",
-        "Tomorrow I'll send you a short note with what you told me today, so [AE] walks in already knowing it.",
         "Thanks, Ian. [AE] will see you [day]."
       ],
-      "note": "Send the invite before you say the second line. The invite is the deposit.",
+      "note": "Send the invite before you say the second line.",
       "options": [
         {
           "label": "Invite accepted, call ended",
@@ -1221,9 +1236,9 @@
     },
     "s6-no-slot": {
       "stage": "Lock",
-      "title": "They want the meeting and no slot works",
+      "title": "Neither slot works",
       "say": [
-        "No problem, let's not force it. What does work this week? I'll send the invite while you're still on the line."
+        "No problem. What does work this week?"
       ],
       "options": [
         {
@@ -1240,35 +1255,37 @@
       "stage": "Done",
       "title": "Meeting booked",
       "end": true,
-      "note": "Tomorrow, send the short note with what they told you. Copy their words out of the box below before you start a new call.",
+      "note": "If discovery ran, send the short note tomorrow. Copy their words first.",
       "say": []
     },
     "end-email": {
       "stage": "Done",
       "title": "Email promised",
       "end": true,
-      "note": "Send it within the hour, on the problem they picked, without the voicemail sentence. The email is in the Call script tab.",
+      "note": "Send it within the hour, on the problem they picked.",
       "say": []
     },
     "end-voicemail": {
       "stage": "Done",
       "title": "Voicemail left",
       "end": true,
-      "note": "Send the follow-up email now. Subject: 14 open sales roles. The text is in the Call script tab.",
+      "note": "Send the follow-up email now. It is in the Call script tab.",
       "say": []
     },
     "end-no": {
       "stage": "Done",
       "title": "A real no",
       "end": true,
-      "note": "Thank them, end the call and take them off the list. The script promised no one would call again.",
-      "say": []
+      "note": "Take them off the list. The script promised no more calls.",
+      "say": [
+        "Understood. I'll take you off our list. Thanks, Ian."
+      ]
     },
     "end-open": {
       "stage": "Done",
       "title": "No time agreed",
       "end": true,
-      "note": "Send the follow-up email now, without its voicemail sentence. It is in the Call script tab. Do not promise a call back.",
+      "note": "Send the follow-up email without its voicemail sentence. No call back.",
       "say": []
     }
   },
@@ -1287,7 +1304,9 @@
         "obj-interest-look": "obj-interest-look-b",
         "obj-notetaker": "obj-notetaker-b",
         "obj-notetaker-look": "obj-notetaker-look-b",
-        "s4-q1": "s4-q1-b"
+        "s4": "s4-b",
+        "s5-ask": "s5-ask-b",
+        "no30-yes": "no30-yes-b"
       }
     },
     {
@@ -1300,7 +1319,9 @@
         "obj-notetaker": "obj-notetaker-c",
         "obj-notetaker-look": "obj-notetaker-look-c",
         "obj-email": "obj-email-c",
-        "s4-q1": "s4-q1-c"
+        "s4": "s4-c",
+        "s5-ask": "s5-ask-c",
+        "no30-yes": "no30-yes-c"
       }
     }
   ]
