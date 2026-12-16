@@ -3,11 +3,11 @@
 | | |
 |---|---|
 | Version | v4 |
-| Originator | Shahbaz. Version 3 with two lines rewritten by hand: the ask that ends each problem proposition, and the commitment ask in Stage 5. |
+| Originator | Shahbaz. Version 3 with one line rewritten by hand, the commitment ask in Stage 5. A second line Shahbaz wrote, a direct ask for time, is held in the Reserve lines section and is not part of the call. |
 | Date | 2026-12-16 |
 | Basis | Version 3 |
 | Status | In revision |
-| Audit | Not audited. The ask line is Shahbaz's own and replaces 30MPC's Interest-Based CTA, so the third part of the problem proposition no longer follows the article. Version 3 keeps the article's line. |
+| Audit | Not audited as a file. The opener, the problem proposition and the objection answers are word for word those of version 3, which was audited. The Stage 5 commitment ask is Shahbaz's own. |
 
 Shahbaz, a sales development rep at BrightHire, is calling Ian, Head of Talent at a 2,000-person software company that uses Greenhouse and runs interviews on Zoom. Their careers page lists 14 open sales roles. The call is for one thing, a 30-minute meeting with an account executive, and it pitches one problem. Ian runs the mock call and plays this prospect, so the script uses that name.
 
@@ -30,7 +30,7 @@ Both talk tracks in the article end with "Scan the QR code to hear the tone". Th
 | "Ha! Guess I'm not as popular as I thought. Well, the reason for my call is…" | If no. Carry on into Stage 2 from the word "most". | **[30MPC]** verbatim |
 | "Oh! Well, we'd normally be working with someone like you by now. I guess, what'd you hear?" | If yes. You don't need to pitch. | **[30MPC]** verbatim |
 | *(wait, and let them finish)* | Pause | |
-| "Good to know. When is your schedule open for a real discovery when I'm not completely calling you out of the blue?" | After they tell you what they heard. Skip the problem and go to the ask. | **[New]** bridge, then **[You]** the ask |
+| "Good to know. I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?" | After they tell you what they heard. Skip the problem and go to the ask. | **[New]** bridge, then **[30MPC]** Interest-Based CTA adapted ("And" dropped) |
 | "Fair enough. Well, the reason for my call is…" | If they can't say what they heard. Carry on into Stage 2 from the word "most". | **[New]** "Fair enough", then **[30MPC]** verbatim phrase |
 
 The article says this opener "leads with the context about how you work with people like them", and that the context is "something familiar to them like competitors you work with, peers you know in their region, or a connection to their investor". Toast and OneTrust are peers. It also says "it does not matter if they've heard your name tossed around", and that "It's about acting like they should have".
@@ -52,13 +52,13 @@ The article gives no line for what follows their answer on the yes branch. It on
 
 ## Stage 2: the problem proposition
 
-Three versions follow. Pick one before dialing and stay on it for the whole call. Each has the article's Triggering Problem and One-Sentence Solution, in that order, and ends on Shahbaz's ask. The article ends on an Interest-Based CTA, which asks only whether they are open to learning more.
+Three versions follow. Pick one before dialing and stay on it for the whole call. Each has the article's three parts in order: Triggering Problem, One-Sentence Solution, Interest-Based CTA.
 
 The default for Ian is A, feedback written from memory. Fourteen open sales roles tell us one thing for certain: a lot of interview loops are running, most of them with sales managers as interviewers, and each one ends in a scorecard somebody has to chase. The careers page says nothing about how many people applied, so B rests on a guess about volume. Nothing in the research points to fraud, so C would arrive with no context behind it. The proof also fits best on A, because the fact file files Toast under large tech with late feedback.
 
-Switch to B if Ian says their problem is the number of applicants or the phone screens. Use C only if they bring up fake candidates themselves. On a switch, skip the "reason I'm calling" sentence, because they have heard it. Say the scene, the solution and then the ask again. They said yes to nothing about this problem yet.
+Switch to B if Ian says their problem is the number of applicants or the phone screens. Use C only if they bring up fake candidates themselves. On a switch, skip the "reason I'm calling" sentence, because they have heard it. Say the scene, the solution and then the ask again. They said yes to nothing about this problem yet, and the article's proposition always ends on the Interest-Based CTA.
 
-After they name a time or say yes to the ask, go to the direct meeting ask, which opens the section on Stages 4 to 6. The article says that after the first yes "you can shoot your shot on booking the meeting". This script takes the shot straight away.
+After a yes to the Interest-Based CTA, go to the direct meeting ask, which opens the section on Stages 4 to 6. The article says that after the first yes "you can shoot your shot on booking the meeting". This script takes the shot straight away.
 
 ### A. Feedback from memory (Interview Intelligence), the default
 
@@ -67,7 +67,7 @@ After they name a time or say yes to the ask, go to the direct meeting ask, whic
 | "The reason I'm calling you is most of the heads of talent filling more than a dozen sales roles think it's ridiculous that they have to chase interviewers for feedback." | Triggering problem | **[30MPC]** adapted from "most of the CFOs of insurance defense law firms think it's ridiculous that they have to", **[BH]** "Never chase down interviewer feedback", trigger from the request |
 | "The onsite was Thursday. On Monday the recruiter's still chasing scorecards, and what shows up is three lines written from memory." | Triggering problem, the scene | **[BH]** scene: feedback from memory |
 | "We help talent teams like Toast get scorecards back in 18 hours on average, by recording the interview and filling in the scorecard so the interviewer just clicks submit." | One-sentence solution | **[30MPC]** structure, **[BH]** Toast, Interview Intelligence |
-| "When is your schedule open for a real discovery when I'm not completely calling you out of the blue?" | The ask | **[You]**. Replaces 30MPC's Interest-Based CTA. |
+| "And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?" | Interest-Based CTA | **[30MPC]** verbatim |
 | *(wait for an answer)* | Pause | |
 
 ### B. Top of funnel (Screen)
@@ -77,7 +77,7 @@ After they name a time or say yes to the ask, go to the direct meeting ask, whic
 | "The reason I'm calling you is most of the heads of talent filling more than a dozen sales roles think it's ridiculous that they have to pass on people they never spoke to." | Triggering problem | **[30MPC]** adapted from the same line as A: the title changed and everything after "they have to" replaced. Trigger from the request. |
 | "A recruiter can phone-screen about ten people a week for each role. Everyone else who applied never gets a conversation." | Triggering problem, the scene | **[BH]** scene: screen bottleneck |
 | "We run the first screen with an AI interviewer that works at any hour and asks the questions your recruiter approved, so the people a recruiter can't get to still get a conversation." | One-sentence solution | **[30MPC]** structure ("we do X so that the problem goes away"), **[BH]** Screen |
-| "When is your schedule open for a real discovery when I'm not completely calling you out of the blue?" | The ask | **[You]**. Replaces 30MPC's Interest-Based CTA. |
+| "And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?" | Interest-Based CTA | **[30MPC]** verbatim |
 | *(wait for an answer)* | Pause | |
 | "Included Health ran over 600 of these in three months." | Only if they ask who uses it | **[BH]** Included Health |
 
@@ -95,7 +95,7 @@ If Ian's problem turns out to be the pile of applications and not the screens, s
 | "The reason I'm calling you is most of the heads of talent hiring over video think it's ridiculous that they have to wonder whether the candidate is real." | Triggering problem | **[30MPC]** adapted from the same line as A: the title changed and everything after "they have to" replaced |
 | "The candidate pauses before every answer while something off-screen feeds the lines. Or a different person shows up on day one." | Triggering problem, the scene | **[BH]** scene: the fake candidate |
 | "We flag fake applications, impersonation and deepfakes at every stage, so you see it before the offer and not on day one." | One-sentence solution | **[30MPC]** structure, **[BH]** Fraud detection |
-| "When is your schedule open for a real discovery when I'm not completely calling you out of the blue?" | The ask | **[You]**. Replaces 30MPC's Interest-Based CTA. |
+| "And I'm wondering if you might be open to learning more when I'm not completely calling you out of the blue?" | Interest-Based CTA | **[30MPC]** verbatim |
 | *(wait for an answer)* | Pause | |
 | "A person on your team reviews each flag. And since you're on Zoom, you'd get the identity, device and deepfake checks. Those only run on Zoom." | Only if they ask how it works | **[BH]** Fraud detection, Zoom-only signals |
 
@@ -205,7 +205,7 @@ They have heard no pitch yet, so these lines do not mention scorecards.
 
 ## Stages 4 to 6: qualify, ask and lock
 
-Ian has named a time or said yes to the ask, or yes to a look. The article says what can come next: "Starting with a small ask increases your chances of an initial yes, at which point you can shoot your shot on booking the meeting." So the default is the direct meeting ask below, then Stage 6. The article gives no words for the meeting ask, so the wording comes from One Call Close.
+Ian has said yes to the Interest-Based CTA, or yes to a look. The article says what can come next: "Starting with a small ask increases your chances of an initial yes, at which point you can shoot your shot on booking the meeting." So the default is the direct meeting ask below, then Stage 6. The article gives no words for the meeting ask, so the wording comes from One Call Close.
 
 Stages 4 and 5 are a detour, not a toll. Take them only if they ask "what is it?" or start describing how things work today. Never make them sit through questions to earn a meeting they have already agreed to.
 
@@ -316,6 +316,14 @@ Send it right after the voicemail. If you spoke to them and the call ended with 
 | "The onsite was Thursday" to "from memory." | Triggering problem | **[30MPC]** structure, **[BH]** scene: feedback from memory |
 | "We help teams like Toast" to "clicks submit." | One-sentence solution | **[30MPC]** structure, **[BH]** Toast, Interview Intelligence |
 | "Open to learning more?" | Interest-Based CTA | **[30MPC]** structure |
+
+## Reserve lines
+
+Shahbaz wrote the line below and took it out of the call. No step in the Live call tab leads to it.
+
+| What to say | Where it could go | Source |
+|---|---|---|
+| "When is your schedule open for a real discovery when I'm not completely calling you out of the blue?" | Written as the ask that ends the problem proposition. It came out because it asks for time before Ian has said they are interested. It could come back after the yes to the Interest-Based CTA, in place of the two-slot meeting ask. | **[You]** |
 
 ## What the audit changed in version 3
 

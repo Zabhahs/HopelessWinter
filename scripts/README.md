@@ -11,7 +11,7 @@ Each file in this folder is one version of the BrightHire cold call script. A ve
 | `v1-claude-by-hand.md` | Claude, written by hand before the `call-script` skill existed |
 | `v2-call-script-skill.md` | The `call-script` skill, run fresh from its own reference files |
 | `v3-30mpc-audit.md` | Version 2, corrected after an audit against the 30MPC article |
-| `v4-shahbaz-from-v3.md` | Shahbaz, two lines of version 3 rewritten by hand and tagged `[You]` |
+| `v4-shahbaz-from-v3.md` | Shahbaz, one line of version 3 rewritten by hand and tagged `[You]`, plus one line held in reserve |
 
 The next file would be `v5-shahbaz-from-v4.md`, or whichever version it starts from.
 
